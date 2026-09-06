@@ -22,7 +22,7 @@
     "elsewhere": "Ailleurs",
     "navigate": "Navigation",
     "builtIn": "© {year} {name} · Réalisé à {location}",
-    "colophon": "Composé en Newsreader & Hanken Grotesk · construit avec Next.js"
+    "colophon": "Composé en IBM Plex · construit avec Next.js"
   },
   "home": {
     "featuredWork": "Travaux sélectionnés",

@@ -22,7 +22,7 @@
     "elsewhere": "Anderswo",
     "navigate": "Navigation",
     "builtIn": "© {year} {name} · Gebaut in {location}",
-    "colophon": "Gesetzt in Newsreader & Hanken Grotesk · gebaut mit Next.js"
+    "colophon": "Gesetzt in IBM Plex · gebaut mit Next.js"
   },
   "home": {
     "featuredWork": "Ausgewählte Arbeiten",

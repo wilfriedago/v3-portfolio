@@ -3,8 +3,8 @@ import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 import type { ReactNode } from 'react'
 
-import { Container } from '~/components/container'
-import { PageHeader } from '~/components/page-header'
+import { Container } from '~/components/atoms/container'
+import { PageHeader } from '~/components/organisms/page-header'
 import { NOW_DATE, site } from '~/config/site'
 import { routing, type Locale } from '~/i18n/routing'
 

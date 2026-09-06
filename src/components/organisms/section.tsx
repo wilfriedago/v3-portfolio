@@ -1,7 +1,7 @@
 import * as stylex from '@stylexjs/stylex'
 import type { ReactNode } from 'react'
 
-import { Container } from '~/components/container'
+import { Container } from '~/components/atoms/container'
 import { media } from '~/styles/media.stylex'
 import { color, font, fontSize, fontWeight, letterSpacing, motion, space } from '~/styles/tokens.stylex'
 

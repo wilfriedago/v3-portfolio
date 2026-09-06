@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 
 import { media } from '~/styles/media.stylex'
-import { color, motion, radius, shadow, space } from '~/styles/tokens.stylex'
+import { button, color, motion, shadow, space } from '~/styles/tokens.stylex'
 
 const styles = stylex.create({
   button: {
@@ -18,7 +18,7 @@ const styles = stylex.create({
     display: 'inline-flex',
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: radius.full,
+    borderRadius: button.radius,
     borderWidth: '1px',
     borderStyle: 'solid',
     borderColor: { default: color.border, ':hover': color.accentBorder },

@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react'
 
-import { ErrorFallback } from '~/components/error-fallback'
+import { ErrorFallback } from '~/components/organisms/error-fallback'
 
 /**
  * The App Router's error boundary for this segment. Client-only by definition —

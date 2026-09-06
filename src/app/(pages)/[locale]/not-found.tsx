@@ -2,7 +2,7 @@ import * as stylex from '@stylexjs/stylex'
 import { useTranslations } from 'next-intl'
 import { Link } from '~/i18n/navigation'
 
-import { Container } from '~/components/container'
+import { Container } from '~/components/atoms/container'
 import { color, font, fontSize, fontWeight, letterSpacing, lineHeight, motion, space } from '~/styles/tokens.stylex'
 
 const styles = stylex.create({

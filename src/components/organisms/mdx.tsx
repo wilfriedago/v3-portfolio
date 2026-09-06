@@ -1,6 +1,6 @@
 import * as runtime from 'react/jsx-runtime'
 
-import * as diagrams from '~/components/mdx-diagrams'
+import * as diagrams from '~/components/organisms/mdx-diagrams'
 
 /**
  * Velite compiles each MDX body to a function body string. Evaluating it with

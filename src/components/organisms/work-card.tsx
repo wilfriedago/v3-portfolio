@@ -2,7 +2,7 @@ import * as stylex from '@stylexjs/stylex'
 import type { ReactNode } from 'react'
 import { Link } from '~/i18n/navigation'
 
-import { WorkDiagram } from '~/components/work-diagram'
+import { WorkDiagram } from '~/components/molecules/work-diagram'
 import type { Work } from '~/lib/content'
 import { media } from '~/styles/media.stylex'
 import {

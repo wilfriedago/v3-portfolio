@@ -1,11 +1,14 @@
 import * as stylex from '@stylexjs/stylex'
 import { useTranslations } from 'next-intl'
+
+import { Button } from '~/components/atoms/button'
+import { Icon } from '~/components/atoms/icon'
 import type { ReactNode } from 'react'
 import { Link } from '~/i18n/navigation'
 
-import { Container } from '~/components/container'
-import { PhotoFrame } from '~/components/photo-frame'
-import { StatusCard } from '~/components/status-card'
+import { Container } from '~/components/atoms/container'
+import { PhotoFrame } from '~/components/atoms/photo-frame'
+import { StatusCard } from '~/components/molecules/status-card'
 import { site } from '~/config/site'
 import type { Writing } from '~/lib/content'
 import { media } from '~/styles/media.stylex'
@@ -18,7 +21,6 @@ import {
   letterSpacing,
   lineHeight,
   motion,
-  radius,
   space
 } from '~/styles/tokens.stylex'
 
@@ -76,41 +78,6 @@ const styles = stylex.create({
     gap: space.x3,
     marginBottom: space.x8
   },
-  btn: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: space.x2,
-    paddingBlock: space.x3,
-    paddingInline: space.x6,
-    borderRadius: radius.full,
-    fontFamily: font.mono,
-    fontSize: fontSize.sm,
-    borderWidth: '1px',
-    borderStyle: 'solid',
-    transitionProperty: 'color, background-color, border-color, transform',
-    transitionDuration: motion.fast,
-    transitionTimingFunction: motion.ease,
-    transform: { default: 'none', ':hover': 'translateY(-1px)' }
-  },
-  btnPrimary: {
-    backgroundColor: { default: color.accent, ':hover': color.accentHover },
-    borderColor: { default: color.accent, ':hover': color.accentHover },
-    color: color.fgOnAccent
-  },
-  btnSecondary: {
-    backgroundColor: { default: 'transparent', ':hover': color.surface },
-    borderColor: { default: color.border, ':hover': color.borderStrong },
-    color: color.fg
-  },
-  arrow: {
-    width: '12px',
-    height: '12px',
-    stroke: 'currentColor',
-    strokeWidth: 1.6,
-    strokeLinecap: 'round',
-    strokeLinejoin: 'round',
-    fill: 'none'
-  },
   latest: {
     display: 'inline-flex',
     alignItems: 'center',
@@ -130,14 +97,6 @@ const styles = stylex.create({
     maxWidth: layout.proseWidth
   }
 })
-
-function ArrowIcon() {
-  return (
-    <svg viewBox="0 0 12 12" aria-hidden="true" {...stylex.props(styles.arrow)}>
-      <path d="M3 3h6v6M3 9l6-6" />
-    </svg>
-  )
-}
 
 interface HeroProps {
   /** The most recent post, surfaced as a "Latest:" link. Passed in by the page. */
@@ -164,18 +123,13 @@ export function Hero({ latest }: HeroProps) {
             <p {...stylex.props(styles.description)}>{t('description')}</p>
 
             <div {...stylex.props(styles.ctas)}>
-              <a
-                href={site.resumeUrl}
-                target="_blank"
-                rel="noreferrer"
-                {...stylex.props(styles.btn, styles.btnPrimary)}
-              >
+              <Button href={site.resumeUrl} external variant="primary">
                 {t('viewResume')}
-                <ArrowIcon />
-              </a>
-              <a href={`mailto:${site.email}`} {...stylex.props(styles.btn, styles.btnSecondary)}>
+                <Icon name="arrowUpRight" />
+              </Button>
+              <Button href={`mailto:${site.email}`} external variant="secondary">
                 {t('getInTouch')}
-              </a>
+              </Button>
             </div>
 
             {latest ? (

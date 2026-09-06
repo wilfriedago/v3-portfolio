@@ -4,8 +4,10 @@ import * as stylex from '@stylexjs/stylex'
 import { useTranslations } from 'next-intl'
 import { useEffect, useRef, useState } from 'react'
 
-import { LanguageSwitcher } from '~/components/language-switcher'
-import { Monogram } from '~/components/monogram'
+import { Button } from '~/components/atoms/button'
+import { Icon } from '~/components/atoms/icon'
+import { LanguageSwitcher } from '~/components/molecules/language-switcher'
+import { Monogram } from '~/components/atoms/monogram'
 import { site } from '~/config/site'
 import { Link, usePathname } from '~/i18n/navigation'
 import type { Project } from '~/lib/content'
@@ -96,25 +98,6 @@ const styles = stylex.create({
   },
   chevronOpen: {
     transform: 'rotate(180deg)'
-  },
-  resume: {
-    marginLeft: space.x2,
-    paddingBlock: space.x2,
-    paddingInline: space.x4,
-    borderRadius: radius.full,
-    borderWidth: '1px',
-    borderStyle: 'solid',
-    borderColor: { default: color.accentBorder, ':hover': color.accent },
-    backgroundColor: { default: color.accentSurface, ':hover': 'transparent' },
-    color: color.accent,
-    fontFamily: font.mono,
-    fontSize: fontSize.xs,
-    display: { default: 'inline-flex', [media.sm]: 'none' },
-    alignItems: 'center',
-    gap: space.x1,
-    transitionProperty: 'color, background-color, border-color',
-    transitionDuration: motion.fast,
-    transitionTimingFunction: motion.ease
   },
 
   dropdownRoot: {
@@ -364,16 +347,10 @@ export function Nav({ liveProjects }: NavProps) {
           ))}
 
           <li>
-            <a
-              href={site.resumeUrl}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={t('resumeAria')}
-              {...stylex.props(styles.resume)}
-            >
+            <Button href={site.resumeUrl} external variant="outline" size="sm" label={t('resumeAria')}>
               {t('resume')}
-              <span aria-hidden="true">↗</span>
-            </a>
+              <Icon name="arrowUpRight" />
+            </Button>
           </li>
 
           <li>

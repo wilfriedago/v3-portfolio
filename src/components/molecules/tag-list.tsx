@@ -1,7 +1,7 @@
 import * as stylex from '@stylexjs/stylex'
-import { Link } from '~/i18n/navigation'
 
-import { color, font, motion, radius, space } from '~/styles/tokens.stylex'
+import { Badge } from '~/components/atoms/badge'
+import { space } from '~/styles/tokens.stylex'
 
 const styles = stylex.create({
   list: {
@@ -11,19 +11,6 @@ const styles = stylex.create({
     listStyle: 'none',
     margin: 0,
     padding: 0
-  },
-  tag: {
-    display: 'inline-block',
-    paddingBlock: space.x1,
-    paddingInline: space.x3,
-    borderRadius: radius.full,
-    backgroundColor: { default: color.surfaceOverlay, ':hover': color.accentSurface },
-    fontFamily: font.mono,
-    fontSize: '11px',
-    color: { default: color.fgMuted, ':hover': color.accent },
-    transitionProperty: 'color, background-color',
-    transitionDuration: motion.fast,
-    transitionTimingFunction: motion.ease
   }
 })
 
@@ -43,10 +30,10 @@ export function TagList({ tags, hrefFor, prefix = '' }: TagListProps) {
     <ul {...stylex.props(styles.list)}>
       {tags.map((tag) => (
         <li key={tag}>
-          <Link href={hrefFor(tag)} {...stylex.props(styles.tag)}>
+          <Badge href={hrefFor(tag)}>
             {prefix}
             {tag}
-          </Link>
+          </Badge>
         </li>
       ))}
     </ul>

@@ -33,7 +33,7 @@
       }
     },
     {
-      "files": ["src/components/mdx.tsx"],
+      "files": ["src/components/organisms/mdx.tsx"],
       "rules": {
         "no-new-func": "off",
         "react/static-components": "off"

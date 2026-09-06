@@ -2,8 +2,8 @@ import * as stylex from '@stylexjs/stylex'
 import type { Metadata } from 'next'
 import { getTranslations, setRequestLocale } from 'next-intl/server'
 
-import { Container } from '~/components/container'
-import { PageHeader } from '~/components/page-header'
+import { Container } from '~/components/atoms/container'
+import { PageHeader } from '~/components/organisms/page-header'
 import { site, socials } from '~/config/site'
 import { routing, type Locale } from '~/i18n/routing'
 
