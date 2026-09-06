@@ -25,13 +25,13 @@ const styles = stylex.create({
     fontWeight: fontWeight.regular,
     letterSpacing: letterSpacing.tighter,
     lineHeight: lineHeight.tight,
-    color: color.text,
+    color: color.fg,
     marginBottom: space.x5
   },
   description: {
     fontSize: fontSize.lg,
     lineHeight: lineHeight.relaxed,
-    color: color.textSecondary,
+    color: color.fgMuted,
     maxWidth: '62ch'
   },
   diagram: {

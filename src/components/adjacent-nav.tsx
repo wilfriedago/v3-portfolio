@@ -42,7 +42,7 @@ const styles = stylex.create({
     fontFamily: font.display,
     fontSize: fontSize.lg,
     lineHeight: lineHeight.snug,
-    color: color.text
+    color: color.fg
   }
 })
 

@@ -32,7 +32,7 @@ const styles = stylex.create({
     whiteSpace: 'nowrap'
   },
   separator: {
-    color: color.textTertiary
+    color: color.fgSubtle
   },
   caption: {
     marginTop: space.x1,
@@ -44,7 +44,7 @@ const styles = stylex.create({
     borderRadius: radius.sm,
     fontFamily: font.mono,
     fontSize: '9px',
-    color: color.textTertiary,
+    color: color.fgSubtle,
     textAlign: 'center'
   }
 })

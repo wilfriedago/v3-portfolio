@@ -38,7 +38,7 @@ const styles = stylex.create({
     fontSize: fontSize.xl2,
     fontWeight: fontWeight.regular,
     letterSpacing: letterSpacing.tight,
-    color: color.text,
+    color: color.fg,
     marginBottom: space.x3
   },
   italic: {
@@ -48,7 +48,7 @@ const styles = stylex.create({
   date: {
     fontFamily: font.mono,
     fontSize: fontSize.xs,
-    color: color.textTertiary
+    color: color.fgSubtle
   },
   list: {
     display: 'grid',
@@ -74,19 +74,19 @@ const styles = stylex.create({
   label: {
     fontFamily: font.mono,
     fontSize: fontSize.xs,
-    color: color.textTertiary,
+    color: color.fgSubtle,
     textTransform: 'uppercase',
     letterSpacing: letterSpacing.wider
   },
   value: {
-    color: color.text,
+    color: color.fg,
     fontSize: fontSize.base,
     lineHeight: lineHeight.normal
   },
   footerLink: {
     fontFamily: font.mono,
     fontSize: fontSize.xs,
-    color: { default: color.accent, ':hover': color.accentBright },
+    color: { default: color.accent, ':hover': color.accentHover },
     transitionProperty: 'color',
     transitionDuration: motion.fast,
     transitionTimingFunction: motion.ease

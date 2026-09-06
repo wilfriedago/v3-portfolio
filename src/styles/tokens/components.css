@@ -1,0 +1,131 @@
+/*
+ * Layer 3 — component tokens.
+ *
+ * Values owned by one component family. They exist so a component never
+ * hard-codes a raw number, and so "make buttons less round" is a one-line
+ * change here rather than a search across every variant.
+ *
+ * Everything below resolves to a semantic or primitive token, never a literal.
+ */
+
+:root {
+  /* ---- Button -------------------------------------------------------- */
+
+  /*
+   * Deliberately small. Buttons used to be full pills (999px); a tight radius
+   * reads as more considered next to the serif display type, and it matches the
+   * hairline rectangles used by cards and inputs.
+   */
+  --button-radius: var(--radius-sm);
+
+  --button-height-sm: 2rem; /* 32px */
+  --button-height-md: 2.5rem; /* 40px */
+  --button-height-lg: 3rem; /* 48px */
+
+  --button-padding-inline-sm: var(--space-3);
+  --button-padding-inline-md: var(--space-5);
+  --button-padding-inline-lg: var(--space-6);
+
+  --button-gap: var(--space-2);
+  --button-font-family: var(--font-mono);
+  --button-font-size: var(--font-size-sm);
+  --button-font-size-sm: var(--font-size-xs);
+  --button-border-width: var(--border-width-thin);
+
+  /* Primary — solid accent, inverse label. */
+  --button-primary-bg: var(--color-accent);
+  --button-primary-bg-hover: var(--color-accent-hover);
+  --button-primary-fg: var(--color-fg-on-accent);
+  --button-primary-border: var(--color-accent);
+  --button-primary-border-hover: var(--color-accent-hover);
+
+  /* Secondary — quiet surface with a hairline. */
+  --button-secondary-bg: transparent;
+  --button-secondary-bg-hover: var(--color-surface);
+  --button-secondary-fg: var(--color-fg);
+  --button-secondary-border: var(--color-border);
+  --button-secondary-border-hover: var(--color-border-strong);
+
+  /* Outline — accent hairline, accent label, no fill. */
+  --button-outline-bg: transparent;
+  --button-outline-bg-hover: var(--color-accent-surface);
+  --button-outline-fg: var(--color-accent);
+  --button-outline-border: var(--color-accent-border);
+  --button-outline-border-hover: var(--color-accent);
+
+  /* Ghost — no chrome until hovered. */
+  --button-ghost-bg: transparent;
+  --button-ghost-bg-hover: var(--color-surface);
+  --button-ghost-fg: var(--color-fg-muted);
+  --button-ghost-fg-hover: var(--color-fg);
+  --button-ghost-border: transparent;
+
+  /* ---- Card ---------------------------------------------------------- */
+
+  --card-radius: var(--radius-lg);
+  --card-radius-lg: var(--radius-xl);
+  --card-padding: var(--space-6);
+  --card-padding-lg: var(--space-8);
+  --card-gap: var(--space-4);
+  --card-bg: var(--color-surface);
+  --card-bg-hover: var(--color-surface-raised);
+  --card-border: var(--color-border);
+  --card-border-hover: var(--color-border-accent);
+  --card-shadow-hover: var(--elevation-high);
+
+  /* ---- Navigation ---------------------------------------------------- */
+
+  --nav-height: 4.5rem; /* 72px */
+  --nav-gap: var(--space-1);
+  --nav-item-padding-block: var(--space-2);
+  --nav-item-padding-inline: var(--space-3);
+  --nav-item-radius: var(--radius-md);
+  --nav-item-fg: var(--color-fg-muted);
+  --nav-item-fg-hover: var(--color-fg);
+  --nav-item-fg-active: var(--color-accent);
+  --nav-item-bg-hover: var(--color-surface);
+  --nav-bg: color-mix(in srgb, var(--color-bg) 82%, transparent);
+  --nav-border: var(--color-border);
+  --nav-blur: blur(12px) saturate(1.4);
+
+  /* ---- Input --------------------------------------------------------- */
+
+  --input-height: var(--button-height-md);
+  --input-radius: var(--radius-sm);
+  --input-padding-inline: var(--space-3);
+  --input-bg: var(--color-surface);
+  --input-fg: var(--color-fg);
+  --input-placeholder: var(--color-fg-subtle);
+  --input-border: var(--color-border);
+  --input-border-hover: var(--color-border-strong);
+  --input-border-focus: var(--color-accent);
+
+  /* ---- Badge / tag --------------------------------------------------- */
+
+  --badge-radius: var(--radius-full);
+  --badge-padding-block: var(--space-1);
+  --badge-padding-inline: var(--space-3);
+  --badge-font-size: var(--font-size-2xs);
+  --badge-bg: var(--color-surface-overlay);
+  --badge-bg-hover: var(--color-accent-surface);
+  --badge-fg: var(--color-fg-muted);
+  --badge-fg-hover: var(--color-accent);
+
+  /* ---- Hero ---------------------------------------------------------- */
+
+  --hero-padding-block-start: var(--space-24);
+  --hero-padding-block-end: var(--space-20);
+  --hero-gap: var(--space-16);
+  --hero-column-gap: var(--space-6);
+
+  /* ---- Section ------------------------------------------------------- */
+
+  --section-padding-block: var(--space-24);
+  --section-header-gap: var(--space-8);
+  --section-header-margin: var(--space-16);
+
+  /* ---- Cursor -------------------------------------------------------- */
+
+  /* The custom cursor hides the native pointer once it has taken over. */
+  --cursor-interactive: none;
+}

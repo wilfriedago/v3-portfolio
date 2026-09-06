@@ -28,7 +28,7 @@ const styles = stylex.create({
     fontSize: '10px',
     letterSpacing: letterSpacing.wider,
     textTransform: 'uppercase',
-    color: color.textTertiary,
+    color: color.fgSubtle,
     marginBottom: space.x3
   },
   dot: {
@@ -41,7 +41,7 @@ const styles = stylex.create({
     animationIterationCount: 'infinite'
   },
   body: {
-    color: color.text,
+    color: color.fg,
     fontSize: fontSize.base,
     lineHeight: lineHeight.normal
   }

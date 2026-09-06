@@ -31,7 +31,7 @@ const styles = stylex.create({
   date: {
     fontFamily: font.mono,
     fontSize: fontSize.xs,
-    color: color.textTertiary,
+    color: color.fgSubtle,
     letterSpacing: letterSpacing.wide,
     whiteSpace: 'nowrap'
   },
@@ -42,19 +42,19 @@ const styles = stylex.create({
     fontWeight: fontWeight.regular,
     lineHeight: lineHeight.snug,
     letterSpacing: letterSpacing.tight,
-    color: color.text,
+    color: color.fg,
     marginBottom: space.x2
   },
   excerpt: {
     display: 'block',
     fontSize: fontSize.base,
-    color: color.textSecondary,
+    color: color.fgMuted,
     maxWidth: '62ch'
   },
   meta: {
     fontFamily: font.mono,
     fontSize: fontSize.xs,
-    color: color.textTertiary,
+    color: color.fgSubtle,
     whiteSpace: 'nowrap'
   }
 })

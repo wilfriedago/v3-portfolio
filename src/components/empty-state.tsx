@@ -11,7 +11,7 @@ const styles = stylex.create({
     borderRadius: radius.lg,
     fontFamily: font.mono,
     fontSize: fontSize.sm,
-    color: color.textTertiary,
+    color: color.fgSubtle,
     textAlign: 'center'
   }
 })

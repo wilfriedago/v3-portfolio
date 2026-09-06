@@ -25,7 +25,7 @@ const styles = stylex.create({
     inset: 0,
     borderWidth: 0,
     borderStyle: 'solid',
-    borderColor: color.textSecondary,
+    borderColor: color.fgMuted,
     transitionProperty: 'border-color',
     transitionDuration: motion.fast,
     transitionTimingFunction: motion.ease

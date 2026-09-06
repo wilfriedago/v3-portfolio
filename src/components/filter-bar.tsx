@@ -19,7 +19,7 @@ const styles = stylex.create({
     backgroundColor: { default: 'transparent', ':hover': color.surface },
     fontFamily: font.mono,
     fontSize: fontSize.xs,
-    color: { default: color.textSecondary, ':hover': color.text },
+    color: { default: color.fgMuted, ':hover': color.fg },
     transitionProperty: 'color, background-color, border-color',
     transitionDuration: motion.fast,
     transitionTimingFunction: motion.ease

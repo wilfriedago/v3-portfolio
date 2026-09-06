@@ -29,7 +29,11 @@ const nextConfig = {
   },
 
   async redirects() {
-    return [{ source: '/rss.xml', destination: '/feed.xml', permanent: true }]
+    // Both legacy paths point at the current feed route.
+    return [
+      { source: '/rss.xml', destination: '/feed', permanent: true },
+      { source: '/feed.xml', destination: '/feed', permanent: true }
+    ]
   }
 }
 

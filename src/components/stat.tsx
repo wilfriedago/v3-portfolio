@@ -16,7 +16,7 @@ const styles = stylex.create({
   label: {
     fontFamily: font.mono,
     fontSize: fontSize.xs,
-    color: color.textTertiary
+    color: color.fgSubtle
   }
 })
 

@@ -51,7 +51,7 @@ const styles = stylex.create({
     fontWeight: fontWeight.regular,
     lineHeight: lineHeight.tight,
     letterSpacing: letterSpacing.tighter,
-    color: color.text,
+    color: color.fg,
     marginBottom: space.x6
   },
   accent: {
@@ -60,13 +60,13 @@ const styles = stylex.create({
   role: {
     fontSize: { default: fontSize.xl, [media.sm]: fontSize.lg },
     lineHeight: lineHeight.snug,
-    color: color.text,
+    color: color.fg,
     maxWidth: '34ch',
     marginBottom: space.x5
   },
   description: {
     fontSize: fontSize.lg,
-    color: color.textSecondary,
+    color: color.fgMuted,
     maxWidth: '52ch',
     marginBottom: space.x8
   },
@@ -93,14 +93,14 @@ const styles = stylex.create({
     transform: { default: 'none', ':hover': 'translateY(-1px)' }
   },
   btnPrimary: {
-    backgroundColor: { default: color.accent, ':hover': color.accentBright },
-    borderColor: { default: color.accent, ':hover': color.accentBright },
-    color: color.textInverse
+    backgroundColor: { default: color.accent, ':hover': color.accentHover },
+    borderColor: { default: color.accent, ':hover': color.accentHover },
+    color: color.fgOnAccent
   },
   btnSecondary: {
     backgroundColor: { default: 'transparent', ':hover': color.surface },
     borderColor: { default: color.border, ':hover': color.borderStrong },
-    color: color.text
+    color: color.fg
   },
   arrow: {
     width: '12px',
@@ -117,7 +117,7 @@ const styles = stylex.create({
     gap: space.x2,
     fontFamily: font.mono,
     fontSize: fontSize.sm,
-    color: { default: color.textSecondary, ':hover': color.accent },
+    color: { default: color.fgMuted, ':hover': color.accent },
     transitionProperty: 'color',
     transitionDuration: motion.fast,
     transitionTimingFunction: motion.ease

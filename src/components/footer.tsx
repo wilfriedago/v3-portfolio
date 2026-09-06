@@ -35,7 +35,7 @@ const styles = stylex.create({
     fontSize: { default: fontSize.xl, [media.sm]: fontSize.lg },
     lineHeight: lineHeight.snug,
     letterSpacing: letterSpacing.tight,
-    color: color.textSecondary,
+    color: color.fgMuted,
     maxWidth: '42ch'
   },
   accent: {
@@ -47,7 +47,7 @@ const styles = stylex.create({
     fontWeight: fontWeight.medium,
     letterSpacing: letterSpacing.wider,
     textTransform: 'uppercase',
-    color: color.textTertiary,
+    color: color.fgSubtle,
     marginBottom: space.x4
   },
   list: {
@@ -63,7 +63,7 @@ const styles = stylex.create({
     alignItems: 'center',
     gap: space.x1,
     fontSize: fontSize.base,
-    color: { default: color.textSecondary, ':hover': color.accent },
+    color: { default: color.fgMuted, ':hover': color.accent },
     transitionProperty: 'color',
     transitionDuration: motion.fast,
     transitionTimingFunction: motion.ease
@@ -81,7 +81,7 @@ const styles = stylex.create({
     gap: space.x4,
     fontFamily: font.mono,
     fontSize: fontSize.xs,
-    color: color.textTertiary
+    color: color.fgSubtle
   },
   colophon: {
     display: 'inline-flex',
@@ -91,7 +91,7 @@ const styles = stylex.create({
   mark: {
     width: '16px',
     height: '16px',
-    color: color.textTertiary
+    color: color.fgSubtle
   }
 })
 

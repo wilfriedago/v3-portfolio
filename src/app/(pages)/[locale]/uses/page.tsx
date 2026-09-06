@@ -44,7 +44,7 @@ const styles = stylex.create({
     fontSize: fontSize.xs,
     letterSpacing: letterSpacing.wider,
     textTransform: 'uppercase',
-    color: color.textTertiary,
+    color: color.fgSubtle,
     paddingTop: space.x2
   },
   items: { display: 'flex', flexDirection: 'column', gap: space.x1, listStyle: 'none', margin: 0, padding: 0 },
@@ -61,9 +61,9 @@ const styles = stylex.create({
     transitionDuration: motion.fast,
     transitionTimingFunction: motion.ease
   },
-  name: { color: color.text, fontSize: fontSize.md },
+  name: { color: color.fg, fontSize: fontSize.md },
   link: {
-    color: { default: color.text, ':hover': color.accent },
+    color: { default: color.fg, ':hover': color.accent },
     textDecorationLine: 'underline',
     textDecorationColor: color.accentBorder,
     textUnderlineOffset: '3px',
@@ -71,7 +71,7 @@ const styles = stylex.create({
     transitionDuration: motion.fast,
     transitionTimingFunction: motion.ease
   },
-  note: { color: color.textSecondary, fontSize: fontSize.base, lineHeight: lineHeight.normal },
+  note: { color: color.fgMuted, fontSize: fontSize.base, lineHeight: lineHeight.normal },
   footer: {
     marginTop: space.x16,
     paddingTop: space.x6,
@@ -80,7 +80,7 @@ const styles = stylex.create({
     borderTopColor: color.border,
     fontFamily: font.mono,
     fontSize: fontSize.xs,
-    color: color.textTertiary
+    color: color.fgSubtle
   }
 })
 

@@ -49,11 +49,11 @@ const styles = stylex.create({
     gap: space.x5,
     fontSize: fontSize.lg,
     lineHeight: lineHeight.relaxed,
-    color: color.textSecondary
+    color: color.fgMuted
   },
-  strong: { color: color.text, fontWeight: fontWeight.semibold },
+  strong: { color: color.fg, fontWeight: fontWeight.semibold },
   link: {
-    color: { default: color.accent, ':hover': color.accentBright },
+    color: { default: color.accent, ':hover': color.accentHover },
     textDecorationLine: 'underline',
     textUnderlineOffset: '3px',
     transitionProperty: 'color',
@@ -67,7 +67,7 @@ const styles = stylex.create({
     fontSize: fontSize.xs,
     letterSpacing: letterSpacing.wider,
     textTransform: 'uppercase',
-    color: color.textTertiary
+    color: color.fgSubtle
   },
   facts: {
     display: 'grid',
@@ -81,7 +81,7 @@ const styles = stylex.create({
     fontSize: fontSize.xs,
     letterSpacing: letterSpacing.wide,
     textTransform: 'uppercase',
-    color: color.textTertiary,
+    color: color.fgSubtle,
     borderTopWidth: '1px',
     borderTopStyle: 'solid',
     borderTopColor: color.border
@@ -89,7 +89,7 @@ const styles = stylex.create({
   value: {
     paddingBlock: space.x4,
     margin: 0,
-    color: color.text,
+    color: color.fg,
     fontSize: fontSize.base,
     borderTopWidth: { default: '1px', [media.sm]: 0 },
     borderTopStyle: 'solid',

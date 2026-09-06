@@ -61,7 +61,7 @@ const styles = stylex.create({
     fontSize: '10px',
     letterSpacing: letterSpacing.wide,
     textTransform: 'uppercase',
-    color: color.textTertiary,
+    color: color.fgSubtle,
     marginBottom: space.x4,
     pointerEvents: 'none'
   },
@@ -76,7 +76,7 @@ const styles = stylex.create({
     fontWeight: fontWeight.regular,
     lineHeight: lineHeight.snug,
     letterSpacing: letterSpacing.tight,
-    color: color.text,
+    color: color.fg,
     marginBottom: space.x2,
     pointerEvents: 'none'
   },
@@ -84,7 +84,7 @@ const styles = stylex.create({
     position: 'relative',
     zIndex: 1,
     fontSize: fontSize.base,
-    color: color.textSecondary,
+    color: color.fgMuted,
     marginBottom: space.x5,
     pointerEvents: 'none'
   },
@@ -107,7 +107,7 @@ const styles = stylex.create({
     backgroundColor: { default: color.surfaceOverlay, ':hover': color.accentSurface },
     fontFamily: font.mono,
     fontSize: '10px',
-    color: { default: color.textSecondary, ':hover': color.accent },
+    color: { default: color.fgMuted, ':hover': color.accent },
     transitionProperty: 'color, background-color',
     transitionDuration: motion.fast,
     transitionTimingFunction: motion.ease
@@ -136,7 +136,7 @@ const styles = stylex.create({
   statLabel: {
     fontFamily: font.mono,
     fontSize: '10px',
-    color: color.textTertiary
+    color: color.fgSubtle
   },
   actions: {
     display: 'flex',
@@ -149,7 +149,7 @@ const styles = stylex.create({
     display: 'inline-flex',
     alignItems: 'center',
     gap: space.x1,
-    color: { default: color.textSecondary, ':hover': color.accent },
+    color: { default: color.fgMuted, ':hover': color.accent },
     transitionProperty: 'color',
     transitionDuration: motion.fast,
     transitionTimingFunction: motion.ease

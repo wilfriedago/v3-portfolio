@@ -29,7 +29,7 @@ export function buildWritingFeed(): Feed {
     // tells readers something happened when nothing did.
     updated: entries[0] ? new Date(entries[0].date) : undefined,
     feedLinks: {
-      rss: `${site.origin}/feed.xml`
+      rss: `${site.origin}/feed`
     },
     author
   })

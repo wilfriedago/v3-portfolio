@@ -35,12 +35,12 @@ const styles = stylex.create({
     gap: space.x2,
     fontFamily: font.mono,
     fontSize: fontSize.sm,
-    color: { default: color.textSecondary, ':hover': color.accent },
+    color: { default: color.fgMuted, ':hover': color.accent },
     transitionProperty: 'color',
     transitionDuration: motion.fast,
     transitionTimingFunction: motion.ease
   },
-  muted: { color: color.textSecondary }
+  muted: { color: color.fgMuted }
 })
 
 export function generateStaticParams() {

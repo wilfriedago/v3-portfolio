@@ -25,7 +25,7 @@ const styles = stylex.create({
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    color: color.textTertiary,
+    color: color.fgSubtle,
     fontFamily: font.mono,
     fontSize: fontSize.xs,
     letterSpacing: letterSpacing.wide

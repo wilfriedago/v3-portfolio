@@ -29,13 +29,13 @@ const styles = stylex.create({
     gap: space.x4,
     fontFamily: font.mono,
     fontSize: fontSize.xs,
-    color: color.textTertiary
+    color: color.fgSubtle
   },
   link: {
     display: 'inline-flex',
     alignItems: 'center',
     gap: space.x1,
-    color: { default: color.textSecondary, ':hover': color.accent },
+    color: { default: color.fgMuted, ':hover': color.accent },
     transitionProperty: 'color',
     transitionDuration: motion.fast,
     transitionTimingFunction: motion.ease

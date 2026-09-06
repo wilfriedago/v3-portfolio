@@ -59,7 +59,7 @@ const styles = stylex.create({
     fontSize: { default: fontSize.xl3, [media.sm]: fontSize.xl2 },
     fontWeight: fontWeight.regular,
     letterSpacing: letterSpacing.tighter,
-    color: color.text
+    color: color.fg
   },
   num: {
     fontFamily: font.mono,
@@ -71,7 +71,7 @@ const styles = stylex.create({
   meta: {
     fontFamily: font.mono,
     fontSize: fontSize.xs,
-    color: color.textTertiary,
+    color: color.fgSubtle,
     letterSpacing: letterSpacing.wide
   }
 })

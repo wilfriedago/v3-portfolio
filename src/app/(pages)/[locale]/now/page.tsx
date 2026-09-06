@@ -35,7 +35,7 @@ const styles = stylex.create({
   page: { paddingBlock: space.x20 },
   date: { marginTop: space.x4, fontFamily: font.mono, fontSize: fontSize.xs, color: color.accent },
   link: {
-    color: { default: color.accent, ':hover': color.accentBright },
+    color: { default: color.accent, ':hover': color.accentHover },
     textDecorationLine: 'underline',
     textUnderlineOffset: '3px',
     transitionProperty: 'color',
@@ -57,10 +57,10 @@ const styles = stylex.create({
     fontSize: fontSize.xs,
     letterSpacing: letterSpacing.wider,
     textTransform: 'uppercase',
-    color: color.textTertiary
+    color: color.fgSubtle
   },
-  body: { fontSize: fontSize.md, lineHeight: lineHeight.relaxed, color: color.textSecondary },
-  footer: { marginTop: space.x12, fontFamily: font.mono, fontSize: fontSize.xs, color: color.textTertiary }
+  body: { fontSize: fontSize.md, lineHeight: lineHeight.relaxed, color: color.fgMuted },
+  footer: { marginTop: space.x12, fontFamily: font.mono, fontSize: fontSize.xs, color: color.fgSubtle }
 })
 
 export default async function NowPage({ params }: { params: Promise<{ locale: Locale }> }) {

@@ -21,7 +21,7 @@ const styles = stylex.create({
     borderStyle: 'solid',
     borderColor: { default: 'transparent', ':hover': color.border },
     backgroundColor: { default: 'transparent', ':hover': color.surface },
-    color: { default: color.textSecondary, ':hover': color.text },
+    color: { default: color.fgMuted, ':hover': color.fg },
     fontFamily: font.mono,
     fontSize: fontSize.xs,
     cursor: 'inherit',
@@ -33,7 +33,7 @@ const styles = stylex.create({
     position: 'absolute',
     right: space.x2,
     fontSize: '9px',
-    color: color.textTertiary,
+    color: color.fgSubtle,
     pointerEvents: 'none'
   }
 })

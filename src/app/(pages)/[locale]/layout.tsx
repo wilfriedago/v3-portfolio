@@ -4,7 +4,7 @@ import '@fontsource/newsreader/latin-500.css'
 import '@fontsource-variable/hanken-grotesk/index.css'
 import '@fontsource-variable/jetbrains-mono/index.css'
 
-import '../globals.css'
+import '../../globals.css'
 
 import * as stylex from '@stylexjs/stylex'
 import type { Metadata, Viewport } from 'next'
@@ -33,7 +33,7 @@ const styles = stylex.create({
     paddingBlock: space.x3,
     paddingInline: space.x4,
     backgroundColor: color.accent,
-    color: color.textInverse,
+    color: color.fgOnAccent,
     borderRadius: radius.sm,
     fontFamily: font.mono,
     fontSize: fontSize.xs,
@@ -67,7 +67,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     creator: site.name,
     alternates: {
       ...localizedAlternates(locale),
-      types: { 'application/rss+xml': '/feed.xml' }
+      types: { 'application/rss+xml': '/feed' }
     },
     openGraph: {
       type: 'website',

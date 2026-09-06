@@ -31,7 +31,7 @@ const styles = stylex.create({
     fontFamily: font.mono,
     fontSize: fontSize.xs,
     lineHeight: lineHeight.normal,
-    color: color.textTertiary,
+    color: color.fgSubtle,
     textAlign: 'center'
   },
 
@@ -53,13 +53,13 @@ const styles = stylex.create({
     fontSize: '10px',
     letterSpacing: letterSpacing.wider,
     textTransform: 'uppercase',
-    color: color.textTertiary,
+    color: color.fgSubtle,
     marginBottom: space.x3
   },
   body: {
     fontSize: fontSize.sm,
     lineHeight: lineHeight.normal,
-    color: color.textSecondary
+    color: color.fgMuted
   },
 
   flow: {
@@ -76,7 +76,7 @@ const styles = stylex.create({
   arrow: {
     fontFamily: font.mono,
     fontSize: fontSize.xs,
-    color: color.textTertiary
+    color: color.fgSubtle
   },
 
   loopGrid: {
@@ -106,7 +106,7 @@ const styles = stylex.create({
     backgroundColor: color.surfaceOverlay,
     fontFamily: font.mono,
     fontSize: '10px',
-    color: color.textSecondary
+    color: color.fgMuted
   },
   loopDecision: {
     padding: space.x4,
@@ -118,13 +118,13 @@ const styles = stylex.create({
   decisionTitle: {
     fontFamily: font.mono,
     fontSize: fontSize.xs,
-    color: color.text,
+    color: color.fg,
     marginBottom: space.x2
   },
   decisionMeta: {
     fontFamily: font.mono,
     fontSize: '10px',
-    color: color.textTertiary
+    color: color.fgSubtle
   },
 
   hub: {
@@ -149,12 +149,12 @@ const styles = stylex.create({
   hubTitle: {
     fontFamily: font.mono,
     fontSize: fontSize.xs,
-    color: color.text
+    color: color.fg
   },
   hubBody: {
     marginTop: space.x1,
     fontSize: fontSize.sm,
-    color: color.textSecondary
+    color: color.fgMuted
   },
   hubCenter: {
     padding: space.x5,
@@ -184,7 +184,7 @@ const styles = stylex.create({
     fontSize: '10px',
     letterSpacing: letterSpacing.wide,
     textTransform: 'uppercase',
-    color: color.textTertiary,
+    color: color.fgSubtle,
     paddingBottom: space.x2,
     borderBottomWidth: '1px',
     borderBottomStyle: 'solid',
@@ -198,7 +198,7 @@ const styles = stylex.create({
     borderStyle: 'solid',
     borderColor: color.border,
     fontSize: fontSize.sm,
-    color: color.textSecondary
+    color: color.fgMuted
   },
   eventSpacer: {
     minHeight: '20px'
@@ -234,7 +234,7 @@ const styles = stylex.create({
     padding: 0,
     fontFamily: font.mono,
     fontSize: fontSize.xs,
-    color: color.textSecondary
+    color: color.fgMuted
   },
 
   comparison: {
@@ -259,14 +259,14 @@ const styles = stylex.create({
     fontSize: '10px',
     letterSpacing: letterSpacing.wider,
     textTransform: 'uppercase',
-    color: color.textTertiary,
+    color: color.fgSubtle,
     marginBottom: space.x2
   },
   comparisonTitle: {
     fontFamily: font.display,
     fontSize: fontSize.lg,
     fontWeight: fontWeight.regular,
-    color: color.text,
+    color: color.fg,
     marginBottom: space.x3
   },
   comparisonItems: {
@@ -277,7 +277,7 @@ const styles = stylex.create({
     margin: 0,
     padding: 0,
     fontSize: fontSize.sm,
-    color: color.textSecondary
+    color: color.fgMuted
   },
 
   timeline: {
@@ -312,13 +312,13 @@ const styles = stylex.create({
   timelineTitle: {
     fontFamily: font.mono,
     fontSize: fontSize.xs,
-    color: color.text,
+    color: color.fg,
     marginBottom: space.x1
   },
   timelineBody: {
     fontSize: fontSize.sm,
     lineHeight: lineHeight.normal,
-    color: color.textSecondary
+    color: color.fgMuted
   }
 })
 

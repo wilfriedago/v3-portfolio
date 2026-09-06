@@ -28,10 +28,10 @@ const styles = stylex.create({
     fontWeight: fontWeight.regular,
     letterSpacing: letterSpacing.tighter,
     lineHeight: lineHeight.tight,
-    color: color.text,
+    color: color.fg,
     marginBottom: space.x5
   },
-  subtitle: { fontSize: fontSize.lg, color: color.textSecondary, maxWidth: '52ch', marginBottom: space.x10 },
+  subtitle: { fontSize: fontSize.lg, color: color.fgMuted, maxWidth: '52ch', marginBottom: space.x10 },
   actions: { display: 'flex', flexWrap: 'wrap', gap: space.x8 },
   link: {
     display: 'inline-flex',
@@ -39,7 +39,7 @@ const styles = stylex.create({
     gap: space.x2,
     fontFamily: font.mono,
     fontSize: fontSize.sm,
-    color: { default: color.textSecondary, ':hover': color.accent },
+    color: { default: color.fgMuted, ':hover': color.accent },
     transitionProperty: 'color',
     transitionDuration: motion.fast,
     transitionTimingFunction: motion.ease

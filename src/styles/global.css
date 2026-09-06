@@ -88,7 +88,7 @@
   html {
     scroll-behavior: smooth;
     /* Keeps anchor-jumped headings clear of the sticky nav. */
-    scroll-padding-top: calc(var(--layout-nav-height) + var(--space-8));
+    scroll-padding-top: calc(var(--nav-height) + var(--space-8));
     scrollbar-color: var(--color-scrollbar-thumb) var(--color-scrollbar-track);
     scrollbar-width: thin;
   }
@@ -97,7 +97,7 @@
     min-height: 100svh;
     min-width: 320px;
     background-color: var(--color-bg);
-    color: var(--color-text);
+    color: var(--color-fg);
     font-family: var(--font-body);
     font-size: var(--font-size-md);
     font-weight: var(--font-weight-regular);
@@ -150,7 +150,7 @@
 
   ::selection {
     background: var(--color-selection-bg);
-    color: var(--color-selection-text);
+    color: var(--color-selection-fg);
   }
 
   :focus-visible {

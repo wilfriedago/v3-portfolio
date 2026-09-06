@@ -23,7 +23,7 @@ const styles = stylex.create({
     borderStyle: 'solid',
     borderColor: { default: color.border, ':hover': color.accentBorder },
     backgroundColor: { default: color.surfaceRaised, ':hover': color.surfaceOverlay },
-    color: { default: color.textSecondary, ':hover': color.accent },
+    color: { default: color.fgMuted, ':hover': color.accent },
     boxShadow: shadow.md,
     transitionProperty: 'opacity, transform, background-color, border-color, color',
     transitionDuration: motion.base,

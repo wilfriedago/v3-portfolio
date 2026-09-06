@@ -29,12 +29,12 @@ const styles = stylex.create({
     borderBottomStyle: 'solid',
     borderBottomColor: color.border
   },
-  groupTitle: { fontFamily: font.display, fontSize: fontSize.xl, color: color.text },
+  groupTitle: { fontFamily: font.display, fontSize: fontSize.xl, color: color.fg },
   groupCount: {
     fontFamily: font.mono,
     fontSize: fontSize.xs,
     letterSpacing: letterSpacing.wide,
-    color: color.textTertiary
+    color: color.fgSubtle
   },
   featuredGrid: {
     display: 'grid',

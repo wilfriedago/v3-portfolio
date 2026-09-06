@@ -20,7 +20,7 @@ const styles = stylex.create({
     backgroundColor: { default: color.surfaceOverlay, ':hover': color.accentSurface },
     fontFamily: font.mono,
     fontSize: '11px',
-    color: { default: color.textSecondary, ':hover': color.accent },
+    color: { default: color.fgMuted, ':hover': color.accent },
     transitionProperty: 'color, background-color',
     transitionDuration: motion.fast,
     transitionTimingFunction: motion.ease

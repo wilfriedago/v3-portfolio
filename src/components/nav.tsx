@@ -51,7 +51,7 @@ const styles = stylex.create({
     gap: space.x3,
     fontFamily: font.display,
     fontSize: fontSize.lg,
-    color: { default: color.text, ':hover': color.accent },
+    color: { default: color.fg, ':hover': color.accent },
     letterSpacing: letterSpacing.tight,
     transitionProperty: 'color',
     transitionDuration: motion.fast,
@@ -78,7 +78,7 @@ const styles = stylex.create({
     borderRadius: radius.md,
     fontFamily: font.mono,
     fontSize: { default: fontSize.sm, [media.md]: fontSize.xs },
-    color: { default: color.textSecondary, ':hover': color.text },
+    color: { default: color.fgMuted, ':hover': color.fg },
     backgroundColor: { default: 'transparent', ':hover': color.surface },
     transitionProperty: 'color, background-color',
     transitionDuration: motion.fast,
@@ -142,7 +142,7 @@ const styles = stylex.create({
     fontSize: '10px',
     letterSpacing: letterSpacing.wider,
     textTransform: 'uppercase',
-    color: color.textTertiary
+    color: color.fgSubtle
   },
   dropdownItem: {
     display: 'flex',
@@ -153,7 +153,7 @@ const styles = stylex.create({
     paddingInline: space.x3,
     borderRadius: radius.md,
     fontSize: fontSize.base,
-    color: { default: color.textSecondary, ':hover': color.text },
+    color: { default: color.fgMuted, ':hover': color.fg },
     backgroundColor: { default: 'transparent', ':hover': color.surfaceOverlay },
     transitionProperty: 'color, background-color',
     transitionDuration: motion.fast,

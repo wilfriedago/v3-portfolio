@@ -1,0 +1,92 @@
+/*
+ * Layer 2 — semantics.
+ *
+ * Purpose, not value. Every token here resolves to a primitive and answers
+ * "what is this for", so a palette change happens in `primitives.css` alone.
+ *
+ * This is also the layer a light theme would override: redefine this block
+ * under `[data-theme='light']` and nothing else in the codebase changes.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* ---- Surfaces ------------------------------------------------------ */
+
+  --color-bg: var(--ink-950);
+  --color-bg-subtle: var(--ink-900);
+  --color-surface: var(--ink-800);
+  --color-surface-raised: var(--ink-700);
+  --color-surface-overlay: var(--ink-600);
+
+  /* ---- Foreground ---------------------------------------------------- */
+
+  --color-fg: var(--ink-100);
+  --color-fg-muted: var(--ink-300);
+  --color-fg-subtle: var(--ink-400);
+  --color-fg-on-accent: var(--ink-950);
+
+  /* ---- Borders ------------------------------------------------------- */
+
+  --color-border: var(--alpha-ink-09);
+  --color-border-strong: var(--alpha-ink-16);
+  --color-border-accent: var(--alpha-matcha-38);
+
+  /* ---- Accent -------------------------------------------------------- */
+
+  --color-accent: var(--matcha-500);
+  --color-accent-hover: var(--matcha-400);
+  --color-accent-dim: var(--matcha-600);
+  --color-accent-surface: var(--alpha-matcha-10);
+  --color-accent-border: var(--alpha-matcha-30);
+
+  /* ---- Feedback ------------------------------------------------------ */
+
+  --color-success: var(--leaf-500);
+  --color-warning: var(--amber-500);
+  --color-error: var(--clay-500);
+
+  /* ---- Interaction --------------------------------------------------- */
+
+  --color-focus-ring: var(--matcha-500);
+  --focus-ring-width: var(--border-width-thick);
+  --focus-ring-offset: 2px;
+
+  --color-selection-bg: var(--alpha-matcha-28);
+  --color-selection-fg: var(--ink-50);
+
+  --color-scrollbar-track: var(--alpha-ink-04);
+  --color-scrollbar-thumb: var(--alpha-ink-14);
+  --color-scrollbar-thumb-hover: var(--alpha-matcha-45);
+
+  /* Opacity applied to a disabled control, so every component fades alike. */
+  --disabled-opacity: 0.45;
+
+  /* ---- Type roles ---------------------------------------------------- */
+
+  /* Serif for display and headings, sans for reading, mono for metadata. */
+  --font-display: var(--font-family-serif);
+  --font-body: var(--font-family-sans);
+  --font-mono: var(--font-family-mono);
+
+  /* ---- Motion -------------------------------------------------------- */
+
+  --motion-fast: var(--duration-fast);
+  --motion-base: var(--duration-base);
+  --motion-slow: var(--duration-slow);
+  --motion-ease: var(--easing-standard);
+  --motion-ease-out: var(--easing-decelerate);
+
+  /* ---- Layout -------------------------------------------------------- */
+
+  --layout-max-width: var(--size-content-max);
+  --layout-prose-width: var(--size-content-prose);
+  --layout-gutter: var(--space-6);
+
+  /* ---- Elevation ----------------------------------------------------- */
+
+  --elevation-low: var(--shadow-sm);
+  --elevation-medium: var(--shadow-md);
+  --elevation-high: var(--shadow-lg);
+  --elevation-accent: var(--shadow-glow);
+}

@@ -11,7 +11,7 @@ const styles = stylex.create({
     marginBottom: space.x10,
     fontFamily: font.mono,
     fontSize: fontSize.xs,
-    color: { default: color.textTertiary, ':hover': color.accent },
+    color: { default: color.fgSubtle, ':hover': color.accent },
     transitionProperty: 'color',
     transitionDuration: motion.fast,
     transitionTimingFunction: motion.ease

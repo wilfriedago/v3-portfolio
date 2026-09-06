@@ -34,7 +34,7 @@ const styles = stylex.create({
   eyebrow: {
     fontFamily: font.mono,
     fontSize: fontSize.xs,
-    color: color.critical,
+    color: color.error,
     letterSpacing: letterSpacing.wider,
     textTransform: 'uppercase',
     marginBottom: space.x3
@@ -45,19 +45,19 @@ const styles = stylex.create({
     fontSize: 'clamp(28px, 5vw, 42px)',
     letterSpacing: letterSpacing.tighter,
     lineHeight: lineHeight.tight,
-    color: color.text,
+    color: color.fg,
     marginBottom: space.x4
   },
   message: {
-    color: color.textSecondary,
+    color: color.fgMuted,
     marginBottom: space.x8
   },
   button: {
     fontFamily: font.mono,
     fontSize: fontSize.sm,
     fontWeight: fontWeight.medium,
-    color: color.textInverse,
-    backgroundColor: { default: color.accent, ':hover': color.accentBright },
+    color: color.fgOnAccent,
+    backgroundColor: { default: color.accent, ':hover': color.accentHover },
     borderRadius: radius.sm,
     paddingBlock: space.x3,
     paddingInline: space.x5,

@@ -74,12 +74,12 @@ const styles = stylex.create({
     fontWeight: fontWeight.regular,
     lineHeight: lineHeight.snug,
     letterSpacing: letterSpacing.tight,
-    color: color.text,
+    color: color.fg,
     marginBottom: space.x3
   },
   description: {
     fontSize: fontSize.base,
-    color: color.textSecondary,
+    color: color.fgMuted,
     marginBottom: space.x5
   },
   tags: {
@@ -98,7 +98,7 @@ const styles = stylex.create({
     backgroundColor: color.surfaceOverlay,
     fontFamily: font.mono,
     fontSize: '10px',
-    color: color.textSecondary
+    color: color.fgMuted
   },
   stat: {
     display: 'flex',
@@ -114,7 +114,7 @@ const styles = stylex.create({
   statLabel: {
     fontFamily: font.mono,
     fontSize: fontSize.xs,
-    color: color.textTertiary
+    color: color.fgSubtle
   },
   link: {
     marginTop: 'auto',
