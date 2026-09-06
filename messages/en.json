@@ -1,0 +1,159 @@
+{
+  "nav": {
+    "label": "Primary navigation",
+    "home": "{name} home",
+    "work": "Work",
+    "projects": "Projects",
+    "writing": "Writing",
+    "about": "About",
+    "now": "Now",
+    "uses": "Uses",
+    "resume": "Resume",
+    "resumeAria": "Resume (opens in new tab)",
+    "allProjects": "All projects",
+    "live": "Live",
+    "language": "Language",
+    "skipToContent": "Skip to content"
+  },
+  "footer": {
+    "statementBefore": "Always happy to talk about",
+    "statementAccent": "the craft",
+    "statementAfter": "— systems, tooling, and software worth building carefully.",
+    "elsewhere": "Elsewhere",
+    "navigate": "Navigate",
+    "builtIn": "© {year} {name} · Built in {location}",
+    "colophon": "Set in Newsreader & Hanken Grotesk · built with Next.js"
+  },
+  "home": {
+    "featuredWork": "Featured work",
+    "caseStudies": "Case studies",
+    "openSource": "Open source & projects",
+    "publicWork": "Public work",
+    "writing": "Writing",
+    "notes": "Notes",
+    "now": "Now",
+    "focusedOn": "What I'm focused on",
+    "viewAllWork": "View all work",
+    "viewAllProjects": "View all projects",
+    "allWriting": "All writing",
+    "latest": "Latest: {title}"
+  },
+  "hero": {
+    "roleLine": "I build <strong>software that holds up</strong> — the systems, the tooling, and the interfaces on top of them.",
+    "viewResume": "View resume",
+    "getInTouch": "Get in touch",
+    "photoPlaceholder": "your photo here",
+    "currently": "Currently",
+    "currentlyBody": "Reworking this site, and building things worth writing about.",
+    "description": "Software engineer. Placeholder description — one or two sentences on what you build and what you care about."
+  },
+  "work": {
+    "title": "Case studies",
+    "intro": "Selected work, written up at length: the problem, the constraints, the design, and what it actually moved.",
+    "description": "Selected case studies and the systems behind them.",
+    "filterLabel": "Filter case studies by technology",
+    "empty": "No case studies yet.",
+    "emptyFiltered": "No case studies using {tech}.",
+    "backToAll": "All work",
+    "adjacent": "Adjacent case studies",
+    "readCaseStudy": "Read the case study",
+    "caseStudy": "Case study"
+  },
+  "projects": {
+    "title": "Open source & projects",
+    "intro": "Side projects and public contributions outside of work. Some are reusable tools; others are workbench repos for thinking in public.",
+    "description": "Side projects and open source contributions — tools, experiments, and public work.",
+    "filterKind": "Filter projects by kind",
+    "filterTag": "Filter projects by tag",
+    "all": "All",
+    "allTags": "All tags",
+    "personal": "Personal",
+    "contribution": "Open source",
+    "featured": "Featured",
+    "empty": "No projects match this filter.",
+    "backToAll": "All projects",
+    "adjacent": "Adjacent projects",
+    "viewRepo": "View repo",
+    "viewPr": "View PR",
+    "liveDemo": "Live demo",
+    "picks": "{count, plural, one {# pick} other {# picks}}",
+    "repos": "{count, plural, one {# repo} other {# repos}}",
+    "contributions": "{count, plural, one {# contribution} other {# contributions}}",
+    "kind": {
+      "personal": "Personal project",
+      "contribution": "Open source contribution"
+    },
+    "status": {
+      "active": "Active",
+      "merged": "Merged",
+      "open": "Open",
+      "closed": "Closed",
+      "released": "Released",
+      "wip": "In progress"
+    }
+  },
+  "writing": {
+    "title": "Notes",
+    "intro": "Working notes on the things worth explaining properly — systems, tooling, and the engineering choices behind them.",
+    "description": "Long-form notes on building software. No listicles.",
+    "filterLabel": "Filter writing by tag",
+    "all": "All",
+    "empty": "Nothing published yet.",
+    "emptyFiltered": "No posts tagged #{tag}.",
+    "backToAll": "All writing",
+    "adjacent": "Adjacent posts",
+    "newer": "← Newer",
+    "older": "Older →",
+    "readTime": "{minutes} min read"
+  },
+  "about": {
+    "title": "About",
+    "facts": "The facts",
+    "role": "Role",
+    "stack": "Stack",
+    "elsewhere": "Elsewhere",
+    "resume": "Resume",
+    "body1": "A few paragraphs about what you work on and why. What problems you find interesting, what you have shipped, and what you would want someone to know before working with you.",
+    "body2": "This is the place to be specific rather than impressive — the concrete details of what you build are more convincing than adjectives about them.",
+    "body3Before": "If you are building something interesting,",
+    "body3Link": "get in touch"
+  },
+  "now": {
+    "title": "What I'm working on",
+    "introBefore": "A snapshot of what is holding my attention right now. Following",
+    "introLink": "Derek Sivers' /now page",
+    "introAfter": "convention.",
+    "lastUpdated": "Last updated {date}",
+    "building": "Building",
+    "learning": "Learning",
+    "reading": "Reading",
+    "outsideWork": "Outside work",
+    "fullPage": "Full /now page",
+    "buildingBody": "This site, and the things it will eventually describe.",
+    "learningBody": "Placeholder — what you are digging into right now.",
+    "readingBody": "Placeholder — what is on the pile.",
+    "outsideBody": "Placeholder — what you do away from a screen."
+  },
+  "uses": {
+    "title": "What I use",
+    "introBefore": "The tools behind the work — hardware, software, and the small choices that add up. Part of the",
+    "introAfter": "directory.",
+    "disclaimer": "Not sponsored, not affiliate-linked — just what is actually on the machine."
+  },
+  "notFound": {
+    "eyebrow": "Page not found",
+    "title": "This page doesn't exist.",
+    "body": "It may have moved, or it may never have been here at all. Either way, there is nothing at this address.",
+    "home": "Return home",
+    "writing": "Browse the writing"
+  },
+  "error": {
+    "eyebrow": "Runtime error",
+    "title": "This page failed to render.",
+    "retry": "Try again",
+    "fallback": "Something unexpected happened."
+  },
+  "common": {
+    "backToTop": "Back to top"
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "nav": {
+    "label": "Navigation principale",
+    "home": "Accueil de {name}",
+    "work": "Travaux",
+    "projects": "Projets",
+    "writing": "Écrits",
+    "about": "À propos",
+    "now": "Maintenant",
+    "uses": "Outils",
+    "resume": "CV",
+    "resumeAria": "CV (ouvre dans un nouvel onglet)",
+    "allProjects": "Tous les projets",
+    "live": "En ligne",
+    "language": "Langue",
+    "skipToContent": "Aller au contenu"
+  },
+  "footer": {
+    "statementBefore": "Toujours partant pour parler",
+    "statementAccent": "du métier",
+    "statementAfter": "— systèmes, outillage, et logiciels construits avec soin.",
+    "elsewhere": "Ailleurs",
+    "navigate": "Navigation",
+    "builtIn": "© {year} {name} · Réalisé à {location}",
+    "colophon": "Composé en Newsreader & Hanken Grotesk · construit avec Next.js"
+  },
+  "home": {
+    "featuredWork": "Travaux sélectionnés",
+    "caseStudies": "Études de cas",
+    "openSource": "Open source & projets",
+    "publicWork": "Travaux publics",
+    "writing": "Écrits",
+    "notes": "Notes",
+    "now": "Maintenant",
+    "focusedOn": "Ce qui m'occupe",
+    "viewAllWork": "Voir tous les travaux",
+    "viewAllProjects": "Voir tous les projets",
+    "allWriting": "Tous les écrits",
+    "latest": "Dernier : {title}"
+  },
+  "hero": {
+    "roleLine": "Je construis des <strong>logiciels qui tiennent</strong> — les systèmes, l'outillage, et les interfaces au-dessus.",
+    "viewResume": "Voir le CV",
+    "getInTouch": "Me contacter",
+    "photoPlaceholder": "votre photo ici",
+    "currently": "En ce moment",
+    "currentlyBody": "Je refais ce site, et je construis des choses qui méritent d'être racontées.",
+    "description": "Ingénieur logiciel. Description d'exemple — une ou deux phrases sur ce que vous construisez et ce qui compte pour vous."
+  },
+  "work": {
+    "title": "Études de cas",
+    "intro": "Une sélection de travaux, racontés en détail : le problème, les contraintes, la conception, et ce que cela a réellement changé.",
+    "description": "Une sélection d'études de cas et les systèmes qui les sous-tendent.",
+    "filterLabel": "Filtrer les études de cas par technologie",
+    "empty": "Aucune étude de cas pour l'instant.",
+    "emptyFiltered": "Aucune étude de cas utilisant {tech}.",
+    "backToAll": "Tous les travaux",
+    "adjacent": "Études de cas voisines",
+    "readCaseStudy": "Lire l'étude de cas",
+    "caseStudy": "Étude de cas"
+  },
+  "projects": {
+    "title": "Open source & projets",
+    "intro": "Projets personnels et contributions publiques en dehors du travail. Certains sont des outils réutilisables ; d'autres des dépôts d'expérimentation.",
+    "description": "Projets personnels et contributions open source — outils, expériences et travaux publics.",
+    "filterKind": "Filtrer les projets par type",
+    "filterTag": "Filtrer les projets par étiquette",
+    "all": "Tous",
+    "allTags": "Toutes les étiquettes",
+    "personal": "Personnel",
+    "contribution": "Open source",
+    "featured": "En vedette",
+    "empty": "Aucun projet ne correspond à ce filtre.",
+    "backToAll": "Tous les projets",
+    "adjacent": "Projets voisins",
+    "viewRepo": "Voir le dépôt",
+    "viewPr": "Voir la PR",
+    "liveDemo": "Démo",
+    "picks": "{count, plural, one {# sélection} other {# sélections}}",
+    "repos": "{count, plural, one {# dépôt} other {# dépôts}}",
+    "contributions": "{count, plural, one {# contribution} other {# contributions}}",
+    "kind": {
+      "personal": "Projet personnel",
+      "contribution": "Contribution open source"
+    },
+    "status": {
+      "active": "Actif",
+      "merged": "Fusionné",
+      "open": "Ouvert",
+      "closed": "Fermé",
+      "released": "Publié",
+      "wip": "En cours"
+    }
+  },
+  "writing": {
+    "title": "Notes",
+    "intro": "Des notes de travail sur ce qui mérite une vraie explication — systèmes, outillage, et les choix d'ingénierie derrière.",
+    "description": "Des notes longues sur la construction de logiciels. Pas de listicles.",
+    "filterLabel": "Filtrer les écrits par étiquette",
+    "all": "Tous",
+    "empty": "Rien de publié pour l'instant.",
+    "emptyFiltered": "Aucun article étiqueté #{tag}.",
+    "backToAll": "Tous les écrits",
+    "adjacent": "Articles voisins",
+    "newer": "← Plus récent",
+    "older": "Plus ancien →",
+    "readTime": "{minutes} min de lecture"
+  },
+  "about": {
+    "title": "À propos",
+    "facts": "Les faits",
+    "role": "Rôle",
+    "stack": "Stack",
+    "elsewhere": "Ailleurs",
+    "resume": "CV",
+    "body1": "Quelques paragraphes sur ce que vous faites et pourquoi. Les problèmes qui vous intéressent, ce que vous avez livré, et ce qu'il faut savoir avant de travailler avec vous.",
+    "body2": "C'est l'endroit où être précis plutôt qu'impressionnant — les détails concrets convainquent mieux que les adjectifs.",
+    "body3Before": "Si vous construisez quelque chose d'intéressant,",
+    "body3Link": "écrivez-moi"
+  },
+  "now": {
+    "title": "Ce sur quoi je travaille",
+    "introBefore": "Un instantané de ce qui retient mon attention. D'après la convention",
+    "introLink": "de la page /now de Derek Sivers",
+    "introAfter": ".",
+    "lastUpdated": "Mis à jour en {date}",
+    "building": "Je construis",
+    "learning": "J'apprends",
+    "reading": "Je lis",
+    "outsideWork": "Hors travail",
+    "fullPage": "Page /now complète",
+    "buildingBody": "Ce site, et les choses qu'il décrira un jour.",
+    "learningBody": "Exemple — ce que vous creusez en ce moment.",
+    "readingBody": "Exemple — ce qui est sur la pile.",
+    "outsideBody": "Exemple — ce que vous faites loin d'un écran."
+  },
+  "uses": {
+    "title": "Ce que j'utilise",
+    "introBefore": "Les outils derrière le travail — matériel, logiciels, et les petits choix qui s'accumulent. Fait partie de l'annuaire",
+    "introAfter": ".",
+    "disclaimer": "Sans sponsor ni lien affilié — juste ce qui tourne vraiment sur la machine."
+  },
+  "notFound": {
+    "eyebrow": "Page introuvable",
+    "title": "Cette page n'existe pas.",
+    "body": "Elle a peut-être été déplacée, ou n'a jamais existé. Dans tous les cas, il n'y a rien à cette adresse.",
+    "home": "Retour à l'accueil",
+    "writing": "Parcourir les écrits"
+  },
+  "error": {
+    "eyebrow": "Erreur d'exécution",
+    "title": "Cette page n'a pas pu s'afficher.",
+    "retry": "Réessayer",
+    "fallback": "Une erreur inattendue s'est produite."
+  },
+  "common": {
+    "backToTop": "Retour en haut"
+  }
+}

@@ -1,0 +1,12 @@
+/*
+ * The stylesheet entry point.
+ *
+ * `@stylex` is the marker the StyleX PostCSS plugin replaces with every atomic
+ * rule it collected from the app. It must come after the token and reset layers
+ * so component styles win over element defaults.
+ */
+@import '../styles/theme.css';
+@import '../styles/global.css';
+@import '../styles/prose.css';
+
+@stylex;

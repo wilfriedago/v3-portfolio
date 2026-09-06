@@ -1,0 +1,35 @@
+# Dependencies
+node_modules
+
+# Build output
+.next/
+out/
+dist/
+next-env.d.ts
+
+# Generated content layer (rebuilt by `next dev` / `next build`)
+.velite/
+public/static/
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Env
+.env
+.env.local
+.env*.local
+
+# Editors and OS
+.DS_Store
+.idea
+*.swp
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Tooling caches
+*.tsbuildinfo
+.turbo/
+tsconfig.tsbuildinfo

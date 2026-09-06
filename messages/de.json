@@ -1,0 +1,159 @@
+{
+  "nav": {
+    "label": "Hauptnavigation",
+    "home": "Startseite von {name}",
+    "work": "Arbeit",
+    "projects": "Projekte",
+    "writing": "Texte",
+    "about": "Über mich",
+    "now": "Jetzt",
+    "uses": "Werkzeuge",
+    "resume": "Lebenslauf",
+    "resumeAria": "Lebenslauf (öffnet in neuem Tab)",
+    "allProjects": "Alle Projekte",
+    "live": "Live",
+    "language": "Sprache",
+    "skipToContent": "Zum Inhalt springen"
+  },
+  "footer": {
+    "statementBefore": "Immer bereit, über",
+    "statementAccent": "das Handwerk",
+    "statementAfter": "zu sprechen — Systeme, Werkzeuge und sorgfältig gebaute Software.",
+    "elsewhere": "Anderswo",
+    "navigate": "Navigation",
+    "builtIn": "© {year} {name} · Gebaut in {location}",
+    "colophon": "Gesetzt in Newsreader & Hanken Grotesk · gebaut mit Next.js"
+  },
+  "home": {
+    "featuredWork": "Ausgewählte Arbeiten",
+    "caseStudies": "Fallstudien",
+    "openSource": "Open Source & Projekte",
+    "publicWork": "Öffentliche Arbeit",
+    "writing": "Texte",
+    "notes": "Notizen",
+    "now": "Jetzt",
+    "focusedOn": "Woran ich gerade arbeite",
+    "viewAllWork": "Alle Arbeiten ansehen",
+    "viewAllProjects": "Alle Projekte ansehen",
+    "allWriting": "Alle Texte",
+    "latest": "Neuestes: {title}"
+  },
+  "hero": {
+    "roleLine": "Ich baue <strong>Software, die hält</strong> — die Systeme, die Werkzeuge und die Oberflächen darüber.",
+    "viewResume": "Lebenslauf ansehen",
+    "getInTouch": "Kontakt aufnehmen",
+    "photoPlaceholder": "dein Foto hier",
+    "currently": "Aktuell",
+    "currentlyBody": "Ich überarbeite diese Seite und baue Dinge, über die sich zu schreiben lohnt.",
+    "description": "Softwareentwickler. Platzhaltertext — ein bis zwei Sätze darüber, was du baust und was dir wichtig ist."
+  },
+  "work": {
+    "title": "Fallstudien",
+    "intro": "Ausgewählte Arbeiten, ausführlich beschrieben: das Problem, die Randbedingungen, der Entwurf und was er tatsächlich bewegt hat.",
+    "description": "Ausgewählte Fallstudien und die Systeme dahinter.",
+    "filterLabel": "Fallstudien nach Technologie filtern",
+    "empty": "Noch keine Fallstudien.",
+    "emptyFiltered": "Keine Fallstudien mit {tech}.",
+    "backToAll": "Alle Arbeiten",
+    "adjacent": "Benachbarte Fallstudien",
+    "readCaseStudy": "Fallstudie lesen",
+    "caseStudy": "Fallstudie"
+  },
+  "projects": {
+    "title": "Open Source & Projekte",
+    "intro": "Nebenprojekte und öffentliche Beiträge außerhalb der Arbeit. Manches sind wiederverwendbare Werkzeuge, anderes Werkbank-Repos zum lauten Denken.",
+    "description": "Nebenprojekte und Open-Source-Beiträge — Werkzeuge, Experimente und öffentliche Arbeit.",
+    "filterKind": "Projekte nach Art filtern",
+    "filterTag": "Projekte nach Schlagwort filtern",
+    "all": "Alle",
+    "allTags": "Alle Schlagwörter",
+    "personal": "Persönlich",
+    "contribution": "Open Source",
+    "featured": "Hervorgehoben",
+    "empty": "Keine Projekte passen zu diesem Filter.",
+    "backToAll": "Alle Projekte",
+    "adjacent": "Benachbarte Projekte",
+    "viewRepo": "Repository ansehen",
+    "viewPr": "PR ansehen",
+    "liveDemo": "Live-Demo",
+    "picks": "{count, plural, one {# Auswahl} other {# Auswahlen}}",
+    "repos": "{count, plural, one {# Repository} other {# Repositories}}",
+    "contributions": "{count, plural, one {# Beitrag} other {# Beiträge}}",
+    "kind": {
+      "personal": "Persönliches Projekt",
+      "contribution": "Open-Source-Beitrag"
+    },
+    "status": {
+      "active": "Aktiv",
+      "merged": "Zusammengeführt",
+      "open": "Offen",
+      "closed": "Geschlossen",
+      "released": "Veröffentlicht",
+      "wip": "In Arbeit"
+    }
+  },
+  "writing": {
+    "title": "Notizen",
+    "intro": "Arbeitsnotizen zu den Dingen, die eine ordentliche Erklärung verdienen — Systeme, Werkzeuge und die Entscheidungen dahinter.",
+    "description": "Lange Notizen über das Bauen von Software. Keine Listicles.",
+    "filterLabel": "Texte nach Schlagwort filtern",
+    "all": "Alle",
+    "empty": "Noch nichts veröffentlicht.",
+    "emptyFiltered": "Keine Beiträge mit #{tag}.",
+    "backToAll": "Alle Texte",
+    "adjacent": "Benachbarte Beiträge",
+    "newer": "← Neuer",
+    "older": "Älter →",
+    "readTime": "{minutes} Min. Lesezeit"
+  },
+  "about": {
+    "title": "Über mich",
+    "facts": "Die Fakten",
+    "role": "Rolle",
+    "stack": "Stack",
+    "elsewhere": "Anderswo",
+    "resume": "Lebenslauf",
+    "body1": "Ein paar Absätze darüber, woran du arbeitest und warum. Welche Probleme dich interessieren, was du geliefert hast, und was man vor einer Zusammenarbeit wissen sollte.",
+    "body2": "Hier ist der Ort, konkret statt beeindruckend zu sein — die Details dessen, was du baust, überzeugen mehr als Adjektive darüber.",
+    "body3Before": "Wenn du etwas Interessantes baust,",
+    "body3Link": "melde dich"
+  },
+  "now": {
+    "title": "Woran ich arbeite",
+    "introBefore": "Eine Momentaufnahme dessen, was mich gerade beschäftigt. Nach der Konvention",
+    "introLink": "von Derek Sivers' /now-Seite",
+    "introAfter": ".",
+    "lastUpdated": "Zuletzt aktualisiert {date}",
+    "building": "Ich baue",
+    "learning": "Ich lerne",
+    "reading": "Ich lese",
+    "outsideWork": "Außerhalb der Arbeit",
+    "fullPage": "Vollständige /now-Seite",
+    "buildingBody": "Diese Seite, und die Dinge, die sie einmal beschreiben wird.",
+    "learningBody": "Platzhalter — worin du dich gerade vertiefst.",
+    "readingBody": "Platzhalter — was auf dem Stapel liegt.",
+    "outsideBody": "Platzhalter — was du fernab eines Bildschirms tust."
+  },
+  "uses": {
+    "title": "Was ich benutze",
+    "introBefore": "Die Werkzeuge hinter der Arbeit — Hardware, Software und die kleinen Entscheidungen, die sich summieren. Teil des Verzeichnisses",
+    "introAfter": ".",
+    "disclaimer": "Nicht gesponsert, keine Affiliate-Links — nur das, was wirklich auf der Maschine läuft."
+  },
+  "notFound": {
+    "eyebrow": "Seite nicht gefunden",
+    "title": "Diese Seite existiert nicht.",
+    "body": "Sie wurde vielleicht verschoben, oder war nie hier. So oder so: unter dieser Adresse ist nichts.",
+    "home": "Zur Startseite",
+    "writing": "Texte durchsehen"
+  },
+  "error": {
+    "eyebrow": "Laufzeitfehler",
+    "title": "Diese Seite konnte nicht gerendert werden.",
+    "retry": "Erneut versuchen",
+    "fallback": "Etwas Unerwartetes ist passiert."
+  },
+  "common": {
+    "backToTop": "Nach oben"
+  }
+}

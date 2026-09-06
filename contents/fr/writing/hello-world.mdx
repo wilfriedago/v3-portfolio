@@ -1,0 +1,23 @@
+---
+title: Bonjour le monde
+date: 2026-09-06
+slug: hello-world
+excerpt: Un article d'exemple qui garde la collection typée et la compilation honnête. Remplacez-le par la première chose que vous voulez vraiment dire.
+tags:
+  - meta
+---
+
+Chaque collection conserve une entrée d'exemple par langue, afin que son schéma
+reste vérifié et que le site compile sur un dépôt neuf. Supprimez ce fichier dès
+que vous avez de vrais articles à publier.
+
+## Le frontmatter est validé
+
+Les schémas vivent dans `velite.config.ts`. `title`, `date`, `slug` et `excerpt`
+sont obligatoires ; la compilation échoue bruyamment sur un champ manquant ou mal
+formé — c'est précisément le but.
+
+## Champs optionnels
+
+`liveUrl`, `liveLabel`, `repo` et `pypiUrl` attachent des liens à un article.
+`draft: true` masque une entrée sans la supprimer.

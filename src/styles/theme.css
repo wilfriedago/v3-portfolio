@@ -1,0 +1,130 @@
+/*
+ * The single source of truth for every raw design value on the site.
+ *
+ * Why plain CSS rather than the StyleX token file: three consumers need these
+ * values and only one of them can read StyleX. Components read them through the
+ * typed handles in `tokens.stylex.ts`; `global.css` and `prose.css` need
+ * descendant selectors StyleX cannot express; and the Node build scripts
+ * (favicon, Open Graph images) parse this file directly via `scripts/lib/theme.ts`.
+ * Keeping the literals here means none of the three keeps its own copy.
+ *
+ * The palette is dark-first: a cool near-black ground, warm off-white text so
+ * long-form reading never glares, and a single matcha-green accent carrying
+ * every interactive and emphatic state. A light theme, if it ever arrives, overrides
+ * this block and nothing else.
+ */
+
+:root {
+  color-scheme: dark;
+
+  /* Ground and surfaces. Each step is a real elevation, not a tint of the last. */
+  --color-bg: #0b0d10;
+  --color-bg-subtle: #0f1216;
+  --color-surface: #14181d;
+  --color-surface-raised: #1b2027;
+  --color-surface-overlay: #22282f;
+
+  /* Hairlines: light-on-dark at very low alpha, never solid greys. */
+  --color-border: rgba(232, 230, 225, 0.09);
+  --color-border-strong: rgba(232, 230, 225, 0.16);
+  --color-border-accent: rgba(163, 196, 107, 0.38);
+
+  /* Warm off-white, not pure white — pure white on near-black vibrates. */
+  --color-text: #e8e6e1;
+  --color-text-secondary: #a9a49b;
+  --color-text-tertiary: #726d65;
+  --color-text-inverse: #0b0d10;
+
+  /* One accent: links, focus, and emphasis all draw from it. */
+  --color-accent: #a3c46b;
+  --color-accent-bright: #bcd98a;
+  --color-accent-dim: #5f7a3c;
+  --color-accent-surface: rgba(163, 196, 107, 0.1);
+  --color-accent-border: rgba(163, 196, 107, 0.3);
+
+  /* Status, reserved for project and work badges. */
+  --color-positive: #7fb069;
+  --color-notice: #d0a84e;
+  --color-critical: #d9705e;
+
+  --color-selection-bg: rgba(163, 196, 107, 0.28);
+  --color-selection-text: #f5f3ef;
+  --color-scrollbar-track: rgba(232, 230, 225, 0.04);
+  --color-scrollbar-thumb: rgba(232, 230, 225, 0.14);
+  --color-scrollbar-thumb-hover: rgba(163, 196, 107, 0.45);
+
+  /* A single focus token so the ring can never drift between components. */
+  --color-focus-ring: #a3c46b;
+
+  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-body: 'Hanken Grotesk Variable', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --font-size-xs: 12px;
+  --font-size-sm: 13px;
+  --font-size-base: 15px;
+  --font-size-md: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 21px;
+  --font-size-2xl: 26px;
+  --font-size-3xl: 32px;
+  --font-size-4xl: 42px;
+  --font-size-5xl: 56px;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  --line-height-tight: 1.15;
+  --line-height-snug: 1.3;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.7;
+
+  --letter-spacing-tighter: -0.03em;
+  --letter-spacing-tight: -0.015em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide: 0.04em;
+  --letter-spacing-wider: 0.12em;
+
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  --radius-none: 0;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 18px;
+  --radius-full: 999px;
+
+  /* Dark UI reads elevation from hairlines and glow more than from drop shadow. */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 8px 24px -12px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 18px 44px -20px rgba(0, 0, 0, 0.8);
+  --shadow-accent-glow: 0 0 0 1px rgba(163, 196, 107, 0.28), 0 12px 34px -18px rgba(163, 196, 107, 0.4);
+
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --motion-slow: 320ms;
+  --motion-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --layout-max-width: 1120px;
+  --layout-prose-width: 680px;
+  --layout-nav-height: 72px;
+  --layout-gutter: 24px;
+
+  /* The kento cursor hides the native pointer over interactive elements. */
+  --cursor-interactive: none;
+}
