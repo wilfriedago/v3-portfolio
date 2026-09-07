@@ -94,11 +94,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   )
 }
 
-async function UserMenu({
-  cookiePromise,
-}: {
-  cookiePromise: ReturnType<typeof cookies>
-}) {
+async function UserMenu({ cookiePromise }: { cookiePromise: ReturnType<typeof cookies> }) {
   const theme = (await cookiePromise).get('theme')?.value
   return <div data-theme={theme}>…</div>
 }
@@ -181,11 +177,7 @@ export default function Page(props: PageProps<'/search'>) {
     </>
   )
 }
-async function Results({
-  searchParams,
-}: {
-  searchParams: Promise<{ q?: string }>
-}) {
+async function Results({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const { q } = await searchParams
   return <ResultList query={q} />
 }
@@ -301,11 +293,7 @@ A single boundary in the **root** layout passes a page-load check but leaves sib
 ```tsx
 // app/store/layout.tsx — boundary below the /store shared layout covers
 //   client navs like /store/shoes → /store/hats (the root boundary does not)
-export default function StoreLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function StoreLayout({ children }: { children: React.ReactNode }) {
   return (
     <section>
       <StoreNav /> {/* shell */}

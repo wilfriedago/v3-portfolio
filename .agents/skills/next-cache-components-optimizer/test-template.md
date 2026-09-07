@@ -139,9 +139,7 @@ the false RED the C-gate exists to prevent.
 
 ```ts
 // soft-nav baseline: mirror the soft-nav instant() test
-test('dev-only: navigating to <b> renders its shell (no lock)', async ({
-  page,
-}) => {
+test('dev-only: navigating to <b> renders its shell (no lock)', async ({ page }) => {
   await page.goto(testUrl('/'))
   const trigger = page.getByRole('link', { name: '<Trigger>', exact: true })
   await expect(trigger).toBeVisible({ timeout: 20000 })

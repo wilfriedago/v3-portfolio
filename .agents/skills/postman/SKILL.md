@@ -10,7 +10,7 @@ description: >
   workflows, collection management, or any Postman-related operations.
 metadata:
   author: postman-devrel
-  version: "2.0.1"
+  version: '2.0.1'
 allowed-tools:
   - Bash
   - Read
@@ -53,14 +53,17 @@ If MCP tools are not available or `getAuthenticatedUser` fails:
    - Copy the key (starts with PMAK-)
 
 2. Set the environment variable:
+
    ```
    export POSTMAN_API_KEY=PMAK-your-key-here
    ```
+
    Add to `~/.zshrc` or `~/.bashrc` to persist.
 
 3. Verify: Call `getAuthenticatedUser`. On success, call `getWorkspaces` to list workspaces, then `getCollections` with the workspace ID to count resources.
 
 Present:
+
 ```
 Connected as: <user name>
 
@@ -75,18 +78,19 @@ You're all set.
 
 When the user's request involves Postman or APIs, match their intent to the correct workflow below. Always prefer these structured workflows over raw MCP tool calls.
 
-| User Intent | Workflow |
-|-------------|----------|
-| Import a spec, push spec to Postman, create collection from spec, sync, push changes | **Sync Collections** |
-| Generate client code, SDK, wrapper, typed client, consume an API | **Generate Client Code** |
-| Find API, search endpoints, what's available, discover APIs | **Discover APIs** |
-| Run tests, check if tests pass, validate API, test collection | **Run Collection Tests** |
-| Create mock server, fake API, mock for frontend, mock URL | **Create Mock Servers** |
-| Generate docs, improve documentation, publish docs, API docs | **API Documentation** |
-| Security audit, vulnerabilities, OWASP, security check | **API Security Audit** |
-| Is my API agent-ready?, scan my API, analyze spec for AI | Use the **postman-api-readiness** skill |
+| User Intent                                                                          | Workflow                                |
+| ------------------------------------------------------------------------------------ | --------------------------------------- |
+| Import a spec, push spec to Postman, create collection from spec, sync, push changes | **Sync Collections**                    |
+| Generate client code, SDK, wrapper, typed client, consume an API                     | **Generate Client Code**                |
+| Find API, search endpoints, what's available, discover APIs                          | **Discover APIs**                       |
+| Run tests, check if tests pass, validate API, test collection                        | **Run Collection Tests**                |
+| Create mock server, fake API, mock for frontend, mock URL                            | **Create Mock Servers**                 |
+| Generate docs, improve documentation, publish docs, API docs                         | **API Documentation**                   |
+| Security audit, vulnerabilities, OWASP, security check                               | **API Security Audit**                  |
+| Is my API agent-ready?, scan my API, analyze spec for AI                             | Use the **postman-api-readiness** skill |
 
 **Routing rules:**
+
 1. Specific workflows take priority. If intent clearly maps to one, use it.
 2. Ambiguous requests: ask the user what they need.
 3. Multi-step requests chain workflows. "Import my spec and run tests" = Sync then Test.
@@ -101,6 +105,7 @@ Keep Postman collections in sync with API code. Create new collections from Open
 ### Step 1: Understand What Changed
 
 Detect or ask:
+
 - Is there a local OpenAPI spec? Search for `**/openapi.{json,yaml,yml}`, `**/swagger.{json,yaml,yml}`
 - Did the user add/remove/modify endpoints?
 - Is there an existing Postman collection to update, or do they need a new one?
@@ -112,11 +117,13 @@ If the user provides a workspace ID, call `getWorkspace(workspaceId)` directly. 
 ### Step 3: Find or Create the Collection
 
 **Updating an existing collection:**
+
 1. Call `getCollections` with the `workspace` parameter
 2. Match by name or ask which collection
 3. Call `getCollection` to get current state
 
 **Creating from a spec:**
+
 1. Read the local OpenAPI spec
 2. Call `createSpec` with `workspaceId`, `name`, `type` (one of `OPENAPI:2.0`, `OPENAPI:3.0`, `OPENAPI:3.1`, `ASYNCAPI:2.0`), and `files` (array of `{path, content}`)
 3. Call `generateCollection` from the spec. **This is async (HTTP 202).** Poll `getGeneratedCollectionSpecs` or `getSpecCollections` until complete.
@@ -128,16 +135,19 @@ If the user provides a workspace ID, call `getWorkspace(workspaceId)` directly. 
 ### Step 4: Sync
 
 **Spec to Collection (most common):**
+
 1. Call `createSpec` or `updateSpecFile` with local spec content
 2. Call `syncCollectionWithSpec` to update the collection. **Async (HTTP 202).** Poll `getCollectionUpdatesTasks` for completion.
 3. Note: `syncCollectionWithSpec` only supports OpenAPI 3.0. For Swagger 2.0 or OpenAPI 3.1, use `updateSpecFile` and regenerate via `generateCollection`.
 4. Report what changed
 
 **Collection to Spec (reverse sync):**
+
 1. Call `syncSpecWithCollection` to update the spec from collection changes
 2. Write the updated spec back to the local file
 
 **Manual updates (no spec):**
+
 1. `createCollectionRequest` to add new endpoints
 2. `updateCollectionRequest` to modify existing ones
 3. `createCollectionFolder` to organize by resource
@@ -172,6 +182,7 @@ Generate typed client code from Postman collections. Reads private API definitio
 ### Step 2: Understand the API Shape
 
 For each relevant endpoint:
+
 1. Call `getCollectionFolder` for resource grouping
 2. Call `getCollectionRequest` for method, URL, headers, auth, body schema, parameters
 3. Call `getCollectionResponse` for status codes, response shapes, error formats
@@ -181,6 +192,7 @@ For each relevant endpoint:
 ### Step 3: Detect Project Language
 
 If not specified, detect from the project:
+
 - `package.json` or `tsconfig.json` -> TypeScript/JavaScript
 - `requirements.txt` or `pyproject.toml` -> Python
 - `go.mod` -> Go
@@ -195,6 +207,7 @@ Compare collection variables with environment variables. Common issue: collectio
 ### Step 4: Generate Code
 
 Generate a typed client with:
+
 - Method per endpoint with proper parameters
 - Request/response types from collection schemas
 - Authentication handling from collection auth config
@@ -203,6 +216,7 @@ Generate a typed client with:
 - Pagination support if the API uses it
 
 **Code conventions:**
+
 - Match the project's existing style (imports, formatting, naming)
 - Include JSDoc/docstrings from collection descriptions
 - Use the project's HTTP library if one exists (axios, fetch, requests, etc.)
@@ -242,6 +256,7 @@ Answer natural language questions about available APIs across Postman workspaces
 ### Step 2: Drill Into Results
 
 For each relevant hit:
+
 1. `getCollection` for overview (default returns lightweight map with `itemRefs`, not full payloads)
 2. Scan endpoint names from the map to identify relevant folders/requests
 3. `getCollectionRequest` for specific relevant endpoints (targeted, not bulk)
@@ -251,6 +266,7 @@ For each relevant hit:
 ### Step 3: Present
 
 **Found:**
+
 ```
 Yes, you can get a user's email via the API.
 
@@ -284,6 +300,7 @@ Execute Postman collection tests, analyze results, diagnose failures, and sugges
 Call `runCollection` with the collection UID in `OWNER_ID-UUID` format (from `getCollection` response's `uid` field).
 
 If environment variables are needed:
+
 1. Call `getEnvironments` to list available environments
 2. Ask which to use or detect from naming convention
 3. Pass the environment ID to `runCollection`
@@ -305,6 +322,7 @@ If tests failed and per-request detail is needed, examine the collection's test 
 ### Step 4: Diagnose Failures
 
 For each failure:
+
 1. `getCollectionRequest` for full request definition
 2. `getCollectionResponse` for expected responses
 3. Check if API source code is in the current project
@@ -318,6 +336,7 @@ After fixing: offer to re-run and show before/after comparison.
 ### Step 6: Update Collection (if needed)
 
 If the tests themselves need updating:
+
 - `updateCollectionRequest` to fix request bodies, headers, or test scripts
 - `updateCollectionResponse` to update expected responses
 
@@ -334,6 +353,7 @@ If workspace ID is known, call `getWorkspace(workspaceId)` directly. Otherwise a
 **From existing collection:** `getCollections` with workspace ID -> select target collection
 
 **From local spec:** Import first:
+
 1. `createSpec` with workspace, name, type, files
 2. `generateCollection`. **Async (HTTP 202).** Poll `getGeneratedCollectionSpecs` or `getSpecCollections` for completion.
 
@@ -342,6 +362,7 @@ If workspace ID is known, call `getWorkspace(workspaceId)` directly. Otherwise a
 Mock servers serve example responses. Call `getCollection` and check if requests have saved responses.
 
 If missing, generate realistic examples:
+
 1. `getCollectionRequest` for each request's schema
 2. Generate realistic example response from the schema
 3. `createCollectionResponse` to save the example
@@ -353,6 +374,7 @@ Call `getMocks` to check if one already exists for this collection. If found, pr
 ### Step 4: Create Mock Server
 
 Call `createMock` with:
+
 - Workspace ID
 - Collection UID in `ownerId-collectionId` format (from `getCollection` response's `uid` field)
 - Environment ID (if applicable)
@@ -389,6 +411,7 @@ Quick integration:
 ### Step 7: Publish (optional)
 
 If the user wants public access:
+
 - `publishMock` for unauthenticated access (demos, hackathons, public docs)
 - `unpublishMock` to make private again
 
@@ -429,6 +452,7 @@ Documentation Coverage: 60%
 ### Step 4: Apply Changes
 
 Ask the user which output:
+
 1. **Update the spec file** - Write improved docs back into OpenAPI spec
 2. **Update in Postman** - `updateCollectionRequest` to add descriptions and examples
 3. **Publish public docs** - `publishDocumentation` with collection ID, returns public URL. `unpublishDocumentation` to take down.
@@ -437,6 +461,7 @@ Ask the user which output:
 ### Step 5: Sync
 
 If both spec and collection exist, keep in sync:
+
 - `syncCollectionWithSpec` to update collection from spec (async, OpenAPI 3.0 only)
 - `syncSpecWithCollection` to update spec from collection changes
 
@@ -457,6 +482,7 @@ Audit APIs for security issues against OWASP API Security Top 10. Works with loc
 ### Step 2: Run Security Checks
 
 **Authentication and Authorization:**
+
 - Security schemes defined (OAuth2, API Key, Bearer, etc.)
 - Security applied globally or per-endpoint
 - No accidentally unprotected endpoints
@@ -464,10 +490,12 @@ Audit APIs for security issues against OWASP API Security Top 10. Works with loc
 - Admin endpoints have elevated auth
 
 **Transport Security:**
+
 - All server URLs use HTTPS
 - No mixed HTTP/HTTPS
 
 **Sensitive Data Exposure:**
+
 - No API keys, tokens, or passwords in example values
 - No secrets in query parameters (should be headers/body)
 - Password fields marked as `format: password`
@@ -475,6 +503,7 @@ Audit APIs for security issues against OWASP API Security Top 10. Works with loc
 - Postman environment variables checked for leaked secrets (via `getEnvironment`)
 
 **Input Validation:**
+
 - All parameters have defined types
 - String parameters have `maxLength`
 - Numeric parameters have `minimum`/`maximum`
@@ -483,16 +512,19 @@ Audit APIs for security issues against OWASP API Security Top 10. Works with loc
 - Request body has required field validation
 
 **Rate Limiting:**
+
 - Rate limits documented
 - Rate limit headers defined (X-RateLimit-Limit, X-RateLimit-Remaining)
 - 429 response defined
 
 **Error Handling:**
+
 - Error responses don't leak stack traces
 - Error schemas don't expose internal field names
 - 401 and 403 responses properly defined
 
 **OWASP API Top 10:**
+
 - API1: Broken Object Level Authorization
 - API2: Broken Authentication
 - API3: Broken Object Property Level Authorization
@@ -531,11 +563,13 @@ API Security Audit: pet-store-api.yaml
 ### Step 4: Fix
 
 For each finding:
+
 1. Explain the security risk in plain terms
 2. Show the exact spec change needed
 3. Apply the fix with user approval
 
 For Postman-specific issues:
+
 - `putEnvironment` to mark secrets properly
 - `updateCollectionRequest` to fix auth configuration
 - `updateCollectionResponse` to remove sensitive data from examples
@@ -550,16 +584,16 @@ After fixes, re-run to show improvement.
 
 These patterns apply across all workflows:
 
-| Error | Response |
-|-------|----------|
+| Error                   | Response                                                                                                          |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | MCP tools not available | "The Postman MCP Server isn't configured. Set your POSTMAN_API_KEY environment variable and restart your editor." |
-| 401 Unauthorized | "Your Postman API key was rejected. Generate a new one at https://postman.postman.co/settings/me/api-keys" |
-| Network timeout | Retry once. Check https://status.postman.com for outages. |
-| Async operation stuck | If polling shows no progress after 30 seconds, inform user and suggest checking Postman app directly. |
-| Collection not found | "No collection matching that name. Try discovering APIs across your workspace." |
-| Empty collection | "This collection has no requests. Add endpoints in Postman or sync from a local spec." |
-| Invalid spec | Report specific parse errors with line numbers. Offer to fix common YAML/JSON syntax issues. |
-| Plan limitations | "Some features may require a paid Postman plan. Core operations work on all plans." |
+| 401 Unauthorized        | "Your Postman API key was rejected. Generate a new one at https://postman.postman.co/settings/me/api-keys"        |
+| Network timeout         | Retry once. Check https://status.postman.com for outages.                                                         |
+| Async operation stuck   | If polling shows no progress after 30 seconds, inform user and suggest checking Postman app directly.             |
+| Collection not found    | "No collection matching that name. Try discovering APIs across your workspace."                                   |
+| Empty collection        | "This collection has no requests. Add endpoints in Postman or sync from a local spec."                            |
+| Invalid spec            | Report specific parse errors with line numbers. Offer to fix common YAML/JSON syntax issues.                      |
+| Plan limitations        | "Some features may require a paid Postman plan. Core operations work on all plans."                               |
 
 ## MCP Tool Reference
 
