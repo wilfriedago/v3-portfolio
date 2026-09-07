@@ -1,8 +1,9 @@
+import  { type Locale } from '~/i18n/routing'
+
 // The only module that reaches into Velite's generated output directly. A
-// relative path rather than an alias so bundler resolution can never be
-// ambiguous; everything else imports from here.
+// Relative path rather than an alias so bundler resolution can never be
+// Ambiguous; everything else imports from here.
 import { projects as rawProjects, work as rawWork, writing as rawWriting } from '../../.velite'
-import type { Locale } from '~/i18n/routing'
 
 export type Writing = (typeof rawWriting)[number]
 export type Work = (typeof rawWork)[number]
@@ -18,18 +19,23 @@ const published = <T extends { draft: boolean }>(entries: T[]): T[] => entries.f
  */
 function byOrderThen<T extends { order?: number }>(entries: T[], fallback: (a: T, b: T) => number): T[] {
   return entries.toSorted((a, b) => {
-    if (a.order !== undefined && b.order !== undefined) return a.order - b.order
-    if (a.order !== undefined) return -1
-    if (b.order !== undefined) return 1
+    if (a.order !== undefined && b.order !== undefined) {
+      return a.order - b.order
+    }
+    if (a.order !== undefined) {
+      return -1
+    }
+    if (b.order !== undefined) {
+      return 1
+    }
     return fallback(a, b)
   })
 }
 
 const newestFirst = (a: { date: string }, b: { date: string }) =>
-  new Date(b.date).valueOf() - new Date(a.date).valueOf()
-
-const forLocale = <T extends { locale: string }>(entries: T[], locale: Locale): T[] =>
-  entries.filter((e) => e.locale === locale)
+    new Date(b.date).valueOf() - new Date(a.date).valueOf(),
+  forLocale = <T extends { locale: string }>(entries: T[], locale: Locale): T[] =>
+    entries.filter((e) => e.locale === locale)
 
 export function getWritingEntries(locale: Locale): Writing[] {
   return forLocale(published(rawWriting), locale).toSorted(newestFirst)
@@ -57,13 +63,20 @@ export type CollectionName = 'writing' | 'work' | 'projects'
  * before combining them keeps TypeScript from widening the union of full entry
  * shapes, which have nothing else in common.
  */
-type Identity = { locale: string; slug: string }
+interface Identity {
+  locale: string
+  slug: string
+}
 
 const pick = ({ locale, slug }: Identity): Identity => ({ locale, slug })
 
 function identities(collection: CollectionName): Identity[] {
-  if (collection === 'writing') return published(rawWriting).map(pick)
-  if (collection === 'work') return published(rawWork).map(pick)
+  if (collection === 'writing') {
+    return published(rawWriting).map(pick)
+  }
+  if (collection === 'work') {
+    return published(rawWork).map(pick)
+  }
   return published(rawProjects).map(pick)
 }
 
@@ -103,8 +116,10 @@ export interface Adjacent<T> {
 
 export function getAdjacent<T extends { slug: string }>(entries: T[], slug: string): Adjacent<T> {
   const index = entries.findIndex((e) => e.slug === slug)
-  if (index === -1) return {}
-  return { prev: entries[index - 1], next: entries[index + 1] }
+  if (index === -1) {
+    return {}
+  }
+  return { next: entries[index + 1], prev: entries[index - 1] }
 }
 
 /** Dates render in the reader's language, not always in English. */

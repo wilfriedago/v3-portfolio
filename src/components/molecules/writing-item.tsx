@@ -1,6 +1,6 @@
 import * as stylex from '@stylexjs/stylex'
-import { Link } from '~/i18n/navigation'
 
+import { Link } from '~/i18n/navigation'
 import { media } from '~/styles/media.stylex'
 import {
   color,
@@ -15,47 +15,47 @@ import {
 } from '~/styles/tokens.stylex'
 
 const styles = stylex.create({
-  item: {
-    display: 'grid',
-    gridTemplateColumns: { default: '104px 1fr auto', [media.sm]: '1fr' },
-    gap: { default: space.x6, [media.sm]: space.x2 },
-    alignItems: 'baseline',
-    paddingBlock: space.x6,
-    paddingInline: { default: space.x4, [media.sm]: space.x3 },
-    borderRadius: radius.lg,
-    backgroundColor: { default: 'transparent', ':hover': color.surface },
-    transitionProperty: 'background-color',
-    transitionDuration: motion.fast,
-    transitionTimingFunction: motion.ease
-  },
   date: {
+    color: color.fgSubtle,
     fontFamily: font.mono,
     fontSize: fontSize.xs,
-    color: color.fgSubtle,
     letterSpacing: letterSpacing.wide,
     whiteSpace: 'nowrap'
   },
+  excerpt: {
+    color: color.fgMuted,
+    display: 'block',
+    fontSize: fontSize.base,
+    maxWidth: '62ch'
+  },
+  item: {
+    alignItems: 'baseline',
+    backgroundColor: { ':hover': color.surface, default: 'transparent' },
+    borderRadius: radius.lg,
+    display: 'grid',
+    gap: { default: space.x6, [media.sm]: space.x2 },
+    gridTemplateColumns: { default: '104px 1fr auto', [media.sm]: '1fr' },
+    paddingBlock: space.x6,
+    paddingInline: { default: space.x4, [media.sm]: space.x3 },
+    transitionDuration: motion.fast,
+    transitionProperty: 'background-color',
+    transitionTimingFunction: motion.ease
+  },
+  meta: {
+    color: color.fgSubtle,
+    fontFamily: font.mono,
+    fontSize: fontSize.xs,
+    whiteSpace: 'nowrap'
+  },
   title: {
+    color: color.fg,
     display: 'block',
     fontFamily: font.display,
     fontSize: fontSize.xl,
     fontWeight: fontWeight.regular,
-    lineHeight: lineHeight.snug,
     letterSpacing: letterSpacing.tight,
-    color: color.fg,
+    lineHeight: lineHeight.snug,
     marginBottom: space.x2
-  },
-  excerpt: {
-    display: 'block',
-    fontSize: fontSize.base,
-    color: color.fgMuted,
-    maxWidth: '62ch'
-  },
-  meta: {
-    fontFamily: font.mono,
-    fontSize: fontSize.xs,
-    color: color.fgSubtle,
-    whiteSpace: 'nowrap'
   }
 })
 

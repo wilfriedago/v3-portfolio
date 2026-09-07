@@ -1,17 +1,17 @@
-import type { MetadataRoute } from 'next'
+import  { type MetadataRoute } from 'next'
 
 import { site } from '~/config/site'
 import { routing } from '~/i18n/routing'
 import { getProjectEntries, getWorkEntries, getWritingEntries } from '~/lib/content'
 
 const STATIC_PATHS = [
-  { path: '', changeFrequency: 'weekly' as const, priority: 1 },
-  { path: '/work', changeFrequency: 'monthly' as const, priority: 0.8 },
-  { path: '/projects', changeFrequency: 'monthly' as const, priority: 0.7 },
-  { path: '/writing', changeFrequency: 'weekly' as const, priority: 0.8 },
-  { path: '/about', changeFrequency: 'yearly' as const, priority: 0.5 },
-  { path: '/now', changeFrequency: 'monthly' as const, priority: 0.6 },
-  { path: '/uses', changeFrequency: 'yearly' as const, priority: 0.4 }
+  { changeFrequency: 'weekly' as const, path: '', priority: 1 },
+  { changeFrequency: 'monthly' as const, path: '/work', priority: 0.8 },
+  { changeFrequency: 'monthly' as const, path: '/projects', priority: 0.7 },
+  { changeFrequency: 'weekly' as const, path: '/writing', priority: 0.8 },
+  { changeFrequency: 'yearly' as const, path: '/about', priority: 0.5 },
+  { changeFrequency: 'monthly' as const, path: '/now', priority: 0.6 },
+  { changeFrequency: 'yearly' as const, path: '/uses', priority: 0.4 }
 ]
 
 /** The default locale is served unprefixed; the others carry their prefix. */
@@ -32,47 +32,47 @@ function alternates(path: string) {
  * translation is in the sitemap the moment it exists.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date()
-  const entries: MetadataRoute.Sitemap = []
+  const now = new Date(),
+    entries: MetadataRoute.Sitemap = []
 
   for (const locale of routing.locales) {
     for (const route of STATIC_PATHS) {
       entries.push({
-        url: url(locale, route.path),
-        lastModified: now,
+        alternates: alternates(route.path),
         changeFrequency: route.changeFrequency,
+        lastModified: now,
         priority: route.priority,
-        alternates: alternates(route.path)
+        url: url(locale, route.path)
       })
     }
 
     for (const entry of getWorkEntries(locale)) {
       entries.push({
-        url: url(locale, entry.permalink),
-        lastModified: new Date(entry.date),
+        alternates: alternates(entry.permalink),
         changeFrequency: 'monthly',
+        lastModified: new Date(entry.date),
         priority: 0.7,
-        alternates: alternates(entry.permalink)
+        url: url(locale, entry.permalink)
       })
     }
 
     for (const entry of getWritingEntries(locale)) {
       entries.push({
-        url: url(locale, entry.permalink),
-        lastModified: new Date(entry.date),
+        alternates: alternates(entry.permalink),
         changeFrequency: 'monthly',
+        lastModified: new Date(entry.date),
         priority: 0.6,
-        alternates: alternates(entry.permalink)
+        url: url(locale, entry.permalink)
       })
     }
 
     for (const entry of getProjectEntries(locale)) {
       entries.push({
-        url: url(locale, entry.permalink),
-        lastModified: now,
+        alternates: alternates(entry.permalink),
         changeFrequency: 'monthly',
+        lastModified: now,
         priority: 0.5,
-        alternates: alternates(entry.permalink)
+        url: url(locale, entry.permalink)
       })
     }
   }

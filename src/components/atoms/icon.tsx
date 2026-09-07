@@ -1,21 +1,20 @@
 import * as stylex from '@stylexjs/stylex'
 
 const styles = stylex.create({
-  glyph: {
-    // Inherits colour and sits on the text baseline, so it never needs styling
-    // at the call site.
-    display: 'inline-block',
-    lineHeight: 1
-  }
-})
-
-/** The small directional glyphs used across links and buttons. */
-const GLYPHS = {
-  arrowRight: '→',
-  arrowLeft: '←',
-  arrowUpRight: '↗',
-  chevronDown: '▾'
-} as const
+    glyph: {
+      // Inherits colour and sits on the text baseline, so it never needs styling
+      // At the call site.
+      display: 'inline-block',
+      lineHeight: 1
+    }
+  }),
+  /** The small directional glyphs used across links and buttons. */
+  GLYPHS = {
+    arrowLeft: '←',
+    arrowRight: '→',
+    arrowUpRight: '↗',
+    chevronDown: '▾'
+  } as const
 
 export type IconName = keyof typeof GLYPHS
 

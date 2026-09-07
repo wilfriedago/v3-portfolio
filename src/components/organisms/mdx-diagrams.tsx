@@ -1,5 +1,7 @@
+import { Fragment } from 'react'
+import  { type ReactNode } from 'react'
+
 import * as stylex from '@stylexjs/stylex'
-import { Fragment, type ReactNode } from 'react'
 
 import { media } from '~/styles/media.stylex'
 import { color, font, fontSize, fontWeight, letterSpacing, lineHeight, radius, space } from '~/styles/tokens.stylex'
@@ -15,123 +17,134 @@ import { color, font, fontSize, fontWeight, letterSpacing, lineHeight, radius, s
  */
 
 const styles = stylex.create({
-  figure: {
-    margin: 0,
-    marginBlock: space.x10,
-    padding: { default: space.x6, [media.sm]: space.x4 },
-    borderWidth: '1px',
-    borderStyle: 'solid',
-    borderColor: color.border,
-    borderRadius: radius.lg,
-    backgroundColor: color.bgSubtle,
-    overflowX: 'auto'
+  arrow: {
+    color: color.fgSubtle,
+    fontFamily: font.mono,
+    fontSize: fontSize.xs
+  },
+  body: {
+    color: color.fgMuted,
+    fontSize: fontSize.sm,
+    lineHeight: lineHeight.normal
   },
   caption: {
-    marginTop: space.x5,
+    color: color.fgSubtle,
     fontFamily: font.mono,
     fontSize: fontSize.xs,
     lineHeight: lineHeight.normal,
-    color: color.fgSubtle,
+    marginTop: space.x5,
     textAlign: 'center'
   },
-
-  node: {
-    paddingBlock: space.x2,
-    paddingInline: space.x3,
-    borderWidth: '1px',
+  comparison: {
+    display: 'grid',
+    gap: space.x5,
+    gridTemplateColumns: { default: '1fr 1fr', [media.sm]: '1fr' }
+  },
+  comparisonColumn: {
+    backgroundColor: color.surface,
+    borderColor: color.border,
+    borderRadius: radius.md,
     borderStyle: 'solid',
-    borderColor: color.accentBorder,
-    borderRadius: radius.sm,
-    backgroundColor: color.accentSurface,
-    fontFamily: font.mono,
-    fontSize: fontSize.xs,
-    color: color.accent,
-    textAlign: 'center'
+    borderWidth: '1px',
+    padding: space.x5
   },
-  label: {
+  comparisonEyebrow: {
+    color: color.fgSubtle,
     fontFamily: font.mono,
     fontSize: fontSize.xs3,
     letterSpacing: letterSpacing.wider,
-    textTransform: 'uppercase',
-    color: color.fgSubtle,
+    marginBottom: space.x2,
+    textTransform: 'uppercase'
+  },
+  comparisonItems: {
+    color: color.fgMuted,
+    display: 'flex',
+    flexDirection: 'column',
+    fontSize: fontSize.sm,
+    gap: space.x2,
+    listStyle: 'none',
+    margin: 0,
+    padding: 0
+  },
+  comparisonStrong: {
+    backgroundColor: color.accentSurface,
+    borderColor: color.accentBorder
+  },
+  comparisonTitle: {
+    color: color.fg,
+    fontFamily: font.display,
+    fontSize: fontSize.lg,
+    fontWeight: fontWeight.regular,
     marginBottom: space.x3
   },
-  body: {
-    fontSize: fontSize.sm,
-    lineHeight: lineHeight.normal,
-    color: color.fgMuted
-  },
-
-  flow: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    flexWrap: 'wrap',
-    gap: space.x3
-  },
-  flowVertical: {
-    flexDirection: 'column',
-    alignItems: 'stretch'
-  },
-  arrow: {
+  decisionMeta: {
+    color: color.fgSubtle,
     fontFamily: font.mono,
-    fontSize: fontSize.xs,
-    color: color.fgSubtle
-  },
-
-  loopGrid: {
-    display: 'grid',
-    gridTemplateColumns: { default: '2fr 1fr', [media.sm]: '1fr' },
-    gap: space.x6,
-    alignItems: 'start'
-  },
-  loopSteps: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: space.x3
-  },
-  loopStep: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: space.x3
-  },
-  stepNumber: {
-    flexShrink: 0,
-    width: '22px',
-    height: '22px',
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: radius.full,
-    backgroundColor: color.surfaceOverlay,
-    fontFamily: font.mono,
-    fontSize: fontSize.xs3,
-    color: color.fgMuted
-  },
-  loopDecision: {
-    padding: space.x4,
-    borderWidth: '1px',
-    borderStyle: 'dashed',
-    borderColor: color.borderStrong,
-    borderRadius: radius.md
+    fontSize: fontSize.xs3
   },
   decisionTitle: {
+    color: color.fg,
     fontFamily: font.mono,
     fontSize: fontSize.xs,
-    color: color.fg,
     marginBottom: space.x2
   },
-  decisionMeta: {
-    fontFamily: font.mono,
-    fontSize: fontSize.xs3,
-    color: color.fgSubtle
+  event: {
+    backgroundColor: color.surface,
+    borderColor: color.border,
+    borderRadius: radius.sm,
+    borderStyle: 'solid',
+    borderWidth: '1px',
+    color: color.fgMuted,
+    fontSize: fontSize.sm,
+    padding: space.x3
   },
-
+  eventSpacer: {
+    minHeight: '20px'
+  },
+  figure: {
+    backgroundColor: color.bgSubtle,
+    borderColor: color.border,
+    borderRadius: radius.lg,
+    borderStyle: 'solid',
+    borderWidth: '1px',
+    margin: 0,
+    marginBlock: space.x10,
+    overflowX: 'auto',
+    padding: { default: space.x6, [media.sm]: space.x4 }
+  },
+  flow: {
+    alignItems: 'center',
+    display: 'flex',
+    flexWrap: 'wrap',
+    gap: space.x3,
+    justifyContent: 'center'
+  },
+  flowVertical: {
+    alignItems: 'stretch',
+    flexDirection: 'column'
+  },
   hub: {
+    alignItems: 'center',
     display: 'grid',
-    gridTemplateColumns: { default: '1fr auto 1fr', [media.md]: '1fr' },
     gap: space.x5,
-    alignItems: 'center'
+    gridTemplateColumns: { default: '1fr auto 1fr', [media.md]: '1fr' }
+  },
+  hubBody: {
+    color: color.fgMuted,
+    fontSize: fontSize.sm,
+    marginTop: space.x1
+  },
+  hubCenter: {
+    backgroundColor: color.accentSurface,
+    borderColor: color.accentBorder,
+    borderRadius: radius.md,
+    borderStyle: 'solid',
+    borderWidth: '1px',
+    color: color.accent,
+    fontFamily: font.mono,
+    fontSize: fontSize.xs,
+    padding: space.x5,
+    textAlign: 'center'
   },
   hubColumn: {
     display: 'flex',
@@ -139,40 +152,25 @@ const styles = stylex.create({
     gap: space.x3
   },
   hubItem: {
-    padding: space.x4,
-    borderWidth: '1px',
-    borderStyle: 'solid',
+    backgroundColor: color.surface,
     borderColor: color.border,
     borderRadius: radius.md,
-    backgroundColor: color.surface
+    borderStyle: 'solid',
+    borderWidth: '1px',
+    padding: space.x4
   },
   hubTitle: {
+    color: color.fg,
     fontFamily: font.mono,
-    fontSize: fontSize.xs,
-    color: color.fg
+    fontSize: fontSize.xs
   },
-  hubBody: {
-    marginTop: space.x1,
-    fontSize: fontSize.sm,
-    color: color.fgMuted
-  },
-  hubCenter: {
-    padding: space.x5,
-    borderRadius: radius.md,
-    backgroundColor: color.accentSurface,
-    borderWidth: '1px',
-    borderStyle: 'solid',
-    borderColor: color.accentBorder,
+  label: {
+    color: color.fgSubtle,
     fontFamily: font.mono,
-    fontSize: fontSize.xs,
-    color: color.accent,
-    textAlign: 'center'
-  },
-
-  sequence: {
-    display: 'grid',
-    gridTemplateColumns: '1fr 1fr',
-    gap: space.x5
+    fontSize: fontSize.xs3,
+    letterSpacing: letterSpacing.wider,
+    marginBottom: space.x3,
+    textTransform: 'uppercase'
   },
   lane: {
     display: 'flex',
@@ -180,106 +178,102 @@ const styles = stylex.create({
     gap: space.x3
   },
   laneTitle: {
+    borderBottomColor: color.border,
+    borderBottomStyle: 'solid',
+    borderBottomWidth: '1px',
+    color: color.fgSubtle,
     fontFamily: font.mono,
     fontSize: fontSize.xs3,
     letterSpacing: letterSpacing.wide,
-    textTransform: 'uppercase',
-    color: color.fgSubtle,
     paddingBottom: space.x2,
-    borderBottomWidth: '1px',
-    borderBottomStyle: 'solid',
-    borderBottomColor: color.border
+    textTransform: 'uppercase'
   },
-  event: {
-    padding: space.x3,
-    borderRadius: radius.sm,
+  layer: {
     backgroundColor: color.surface,
-    borderWidth: '1px',
-    borderStyle: 'solid',
     borderColor: color.border,
-    fontSize: fontSize.sm,
-    color: color.fgMuted
+    borderRadius: radius.md,
+    borderStyle: 'solid',
+    borderWidth: '1px',
+    padding: space.x4
   },
-  eventSpacer: {
-    minHeight: '20px'
+  layerItems: {
+    color: color.fgMuted,
+    display: 'flex',
+    flexWrap: 'wrap',
+    fontFamily: font.mono,
+    fontSize: fontSize.xs,
+    gap: space.x2,
+    listStyle: 'none',
+    margin: 0,
+    padding: 0
   },
-
+  layerTitle: {
+    color: color.accent,
+    fontFamily: font.mono,
+    fontSize: fontSize.xs3,
+    letterSpacing: letterSpacing.wider,
+    marginBottom: space.x3,
+    textTransform: 'uppercase'
+  },
   layers: {
     display: 'flex',
     flexDirection: 'column',
     gap: space.x3
   },
-  layer: {
-    padding: space.x4,
-    borderWidth: '1px',
-    borderStyle: 'solid',
-    borderColor: color.border,
+  loopDecision: {
+    borderColor: color.borderStrong,
     borderRadius: radius.md,
-    backgroundColor: color.surface
+    borderStyle: 'dashed',
+    borderWidth: '1px',
+    padding: space.x4
   },
-  layerTitle: {
-    fontFamily: font.mono,
-    fontSize: fontSize.xs3,
-    letterSpacing: letterSpacing.wider,
-    textTransform: 'uppercase',
-    color: color.accent,
-    marginBottom: space.x3
-  },
-  layerItems: {
-    display: 'flex',
-    flexWrap: 'wrap',
-    gap: space.x2,
-    listStyle: 'none',
-    margin: 0,
-    padding: 0,
-    fontFamily: font.mono,
-    fontSize: fontSize.xs,
-    color: color.fgMuted
-  },
-
-  comparison: {
+  loopGrid: {
+    alignItems: 'start',
     display: 'grid',
-    gridTemplateColumns: { default: '1fr 1fr', [media.sm]: '1fr' },
-    gap: space.x5
+    gap: space.x6,
+    gridTemplateColumns: { default: '2fr 1fr', [media.sm]: '1fr' }
   },
-  comparisonColumn: {
-    padding: space.x5,
-    borderWidth: '1px',
-    borderStyle: 'solid',
-    borderColor: color.border,
-    borderRadius: radius.md,
-    backgroundColor: color.surface
+  loopStep: {
+    alignItems: 'center',
+    display: 'flex',
+    gap: space.x3
   },
-  comparisonStrong: {
-    borderColor: color.accentBorder,
-    backgroundColor: color.accentSurface
-  },
-  comparisonEyebrow: {
-    fontFamily: font.mono,
-    fontSize: fontSize.xs3,
-    letterSpacing: letterSpacing.wider,
-    textTransform: 'uppercase',
-    color: color.fgSubtle,
-    marginBottom: space.x2
-  },
-  comparisonTitle: {
-    fontFamily: font.display,
-    fontSize: fontSize.lg,
-    fontWeight: fontWeight.regular,
-    color: color.fg,
-    marginBottom: space.x3
-  },
-  comparisonItems: {
+  loopSteps: {
     display: 'flex',
     flexDirection: 'column',
-    gap: space.x2,
-    listStyle: 'none',
-    margin: 0,
-    padding: 0,
-    fontSize: fontSize.sm,
-    color: color.fgMuted
+    gap: space.x3
   },
-
+  node: {
+    backgroundColor: color.accentSurface,
+    borderColor: color.accentBorder,
+    borderRadius: radius.sm,
+    borderStyle: 'solid',
+    borderWidth: '1px',
+    color: color.accent,
+    fontFamily: font.mono,
+    fontSize: fontSize.xs,
+    paddingBlock: space.x2,
+    paddingInline: space.x3,
+    textAlign: 'center'
+  },
+  sequence: {
+    display: 'grid',
+    gap: space.x5,
+    gridTemplateColumns: '1fr 1fr'
+  },
+  stepNumber: {
+    alignItems: 'center',
+    backgroundColor: color.surfaceOverlay,
+    borderRadius: radius.full,
+    color: color.fgMuted,
+    display: 'inline-flex',
+    flexShrink: 0,
+    fontFamily: font.mono,
+    fontSize: fontSize.xs3,
+    height: '22px',
+    justifyContent: 'center',
+    width: '22px'
+  },
   timeline: {
     display: 'flex',
     flexDirection: 'column',
@@ -288,37 +282,37 @@ const styles = stylex.create({
     margin: 0,
     padding: 0
   },
-  timelineStep: {
-    display: 'flex',
-    alignItems: 'flex-start',
-    gap: space.x4
+  timelineBody: {
+    color: color.fgMuted,
+    fontSize: fontSize.sm,
+    lineHeight: lineHeight.normal
   },
   timelineMarker: {
-    flexShrink: 0,
-    width: '26px',
-    height: '26px',
-    display: 'inline-flex',
     alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: radius.full,
-    borderWidth: '1px',
-    borderStyle: 'solid',
-    borderColor: color.accentBorder,
     backgroundColor: color.accentSurface,
+    borderColor: color.accentBorder,
+    borderRadius: radius.full,
+    borderStyle: 'solid',
+    borderWidth: '1px',
+    color: color.accent,
+    display: 'inline-flex',
+    flexShrink: 0,
     fontFamily: font.mono,
     fontSize: fontSize.xs3,
-    color: color.accent
+    height: '26px',
+    justifyContent: 'center',
+    width: '26px'
+  },
+  timelineStep: {
+    alignItems: 'flex-start',
+    display: 'flex',
+    gap: space.x4
   },
   timelineTitle: {
+    color: color.fg,
     fontFamily: font.mono,
     fontSize: fontSize.xs,
-    color: color.fg,
     marginBottom: space.x1
-  },
-  timelineBody: {
-    fontSize: fontSize.sm,
-    lineHeight: lineHeight.normal,
-    color: color.fgMuted
   }
 })
 

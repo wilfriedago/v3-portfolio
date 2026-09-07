@@ -3,23 +3,23 @@ import * as stylex from '@stylexjs/stylex'
 import { color, motion } from '~/styles/tokens.stylex'
 
 const styles = stylex.create({
-  mark: {
-    width: '26px',
-    height: '26px',
-    flexShrink: 0,
-    color: color.accent,
-    transitionProperty: 'color, transform',
-    transitionDuration: motion.base,
-    transitionTimingFunction: motion.ease
-  },
   bracket: {
+    fill: 'none',
     stroke: 'currentColor',
-    strokeWidth: 1.6,
     strokeLinecap: 'round',
-    fill: 'none'
+    strokeWidth: 1.6
   },
   dot: {
     fill: 'currentColor'
+  },
+  mark: {
+    color: color.accent,
+    flexShrink: 0,
+    height: '26px',
+    transitionDuration: motion.base,
+    transitionProperty: 'color, transform',
+    transitionTimingFunction: motion.ease,
+    width: '26px'
   }
 })
 

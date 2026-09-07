@@ -106,6 +106,15 @@ never respecify size, weight, line height and tracking in a component.
 
 Serif for display and headings, sans for reading, mono for metadata.
 
+The three families load through `next/font` in `src/styles/fonts.ts`. Next
+downloads the faces at build time and serves them from our own domain, so the
+browser never contacts Google, and it derives a metric-matched fallback per
+family so the swap costs no layout shift. `<html>` carries the CSS variables
+that `tokens/primitives.css` reads, which leaves the fallback stacks in the
+token layer, and only the faces the design uses are requested. The
+`@fontsource/*` packages stay on as devDependencies solely for the resume build
+below, which needs font files on disk.
+
 ## Global stylesheets
 
 `src/styles/global.css` and `prose.css` hold the reset, document chrome and MDX

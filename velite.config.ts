@@ -21,13 +21,13 @@ import { defineCollection, defineConfig, s } from 'velite'
  * collection folder rather than the content root, so renaming the root does not
  * silently make everything fall back to the default locale.
  */
-const LOCALES = new Set(['en', 'fr', 'de'])
-const COLLECTION_DIRS = new Set(['writing', 'work', 'projects'])
+const LOCALES = new Set(['en', 'fr', 'de']),
+  COLLECTION_DIRS = new Set(['writing', 'work', 'projects'])
 
 function localeFrom(path: string): string {
-  const segments = path.replaceAll('\\', '/').split('/')
-  const collectionIndex = segments.findLastIndex((segment) => COLLECTION_DIRS.has(segment))
-  const candidate = collectionIndex > 0 ? segments[collectionIndex - 1] : undefined
+  const segments = path.replaceAll('\\', '/').split('/'),
+    collectionIndex = segments.findLastIndex((segment) => COLLECTION_DIRS.has(segment)),
+    candidate = collectionIndex > 0 ? segments[collectionIndex - 1] : undefined
 
   if (candidate === undefined || !LOCALES.has(candidate)) {
     throw new Error(
@@ -39,115 +39,110 @@ function localeFrom(path: string): string {
 }
 
 const stat = s
-  .object({
-    number: s.string(),
-    label: s.string()
+    .object({
+      label: s.string(),
+      number: s.string()
+    })
+    .optional(),
+  diagram = s
+    .object({
+      caption: s.string().optional(),
+      nodes: s.array(s.string()).min(1),
+      separator: s.string().optional(),
+      separators: s.array(s.string()).optional()
+    })
+    .optional(),
+  /** Fields every collection carries, so sorting and routing behave the same everywhere. */
+  shared = {
+    /** Compiled MDX, rendered by `<Mdx />`. */
+    code: s.mdx(),
+    draft: s.boolean().default(false),
+    featured: s.boolean().default(false),
+    order: s.number().optional(),
+    title: s.string().max(120)
+  },
+  writing = defineCollection({
+    name: 'Writing',
+    pattern: '*/writing/**/*.mdx',
+    schema: s
+      .object({
+        ...shared,
+        date: s.isodate(),
+        excerpt: s.string().max(400),
+        liveLabel: s.string().optional(),
+        liveUrl: s.string().url().optional(),
+        /** Derived, so "8 min read" can never drift from the actual text. */
+        metadata: s.metadata(),
+        pypiUrl: s.string().url().optional(),
+        repo: s.string().url().optional(),
+        slug: s.string(),
+        tags: s.array(s.string()).default([])
+      })
+      .transform((data, { meta }) => {
+        const locale = localeFrom(meta.path)
+        return { ...data, locale, permalink: `/writing/${data.slug}` }
+      })
+  }),
+  work = defineCollection({
+    name: 'Work',
+    pattern: '*/work/**/*.mdx',
+    schema: s
+      .object({
+        ...shared,
+        date: s.isodate(),
+        description: s.string().max(600),
+        diagram,
+        eyebrow: s.string(),
+        slug: s.string(),
+        stat,
+        tech: s.array(s.string()).default([])
+      })
+      .transform((data, { meta }) => {
+        const locale = localeFrom(meta.path)
+        return { ...data, locale, permalink: `/work/${data.slug}` }
+      })
+  }),
+  projects = defineCollection({
+    name: 'Project',
+    pattern: '*/projects/**/*.mdx',
+    schema: s
+      .object({
+        ...shared,
+        description: s.string().max(600),
+        diagram,
+        kind: s.enum(['personal', 'contribution']),
+        link: s.string().url(),
+        liveLabel: s.string().optional(),
+        liveUrl: s.string().url().optional(),
+        prNumber: s.number().optional(),
+        prUrl: s.string().url().optional(),
+        pypiUrl: s.string().url().optional(),
+        repo: s.string().url().optional(),
+        slug: s.string(),
+        stat,
+        status: s.enum(['active', 'merged', 'open', 'closed', 'released', 'wip']).optional(),
+        tags: s.array(s.string()).default([]),
+        upstream: s.string().optional(),
+        year: s.number()
+      })
+      .transform((data, { meta }) => {
+        const locale = localeFrom(meta.path)
+        return { ...data, locale, permalink: `/projects/${data.slug}` }
+      })
   })
-  .optional()
-
-const diagram = s
-  .object({
-    nodes: s.array(s.string()).min(1),
-    separator: s.string().optional(),
-    separators: s.array(s.string()).optional(),
-    caption: s.string().optional()
-  })
-  .optional()
-
-/** Fields every collection carries, so sorting and routing behave the same everywhere. */
-const shared = {
-  title: s.string().max(120),
-  draft: s.boolean().default(false),
-  featured: s.boolean().default(false),
-  order: s.number().optional(),
-  /** Compiled MDX, rendered by `<Mdx />`. */
-  code: s.mdx()
-}
-
-const writing = defineCollection({
-  name: 'Writing',
-  pattern: '*/writing/**/*.mdx',
-  schema: s
-    .object({
-      ...shared,
-      slug: s.string(),
-      date: s.isodate(),
-      excerpt: s.string().max(400),
-      tags: s.array(s.string()).default([]),
-      liveUrl: s.string().url().optional(),
-      liveLabel: s.string().optional(),
-      repo: s.string().url().optional(),
-      pypiUrl: s.string().url().optional(),
-      /** Derived, so "8 min read" can never drift from the actual text. */
-      metadata: s.metadata()
-    })
-    .transform((data, { meta }) => {
-      const locale = localeFrom(meta.path)
-      return { ...data, locale, permalink: `/writing/${data.slug}` }
-    })
-})
-
-const work = defineCollection({
-  name: 'Work',
-  pattern: '*/work/**/*.mdx',
-  schema: s
-    .object({
-      ...shared,
-      slug: s.string(),
-      eyebrow: s.string(),
-      description: s.string().max(600),
-      date: s.isodate(),
-      tech: s.array(s.string()).default([]),
-      stat,
-      diagram
-    })
-    .transform((data, { meta }) => {
-      const locale = localeFrom(meta.path)
-      return { ...data, locale, permalink: `/work/${data.slug}` }
-    })
-})
-
-const projects = defineCollection({
-  name: 'Project',
-  pattern: '*/projects/**/*.mdx',
-  schema: s
-    .object({
-      ...shared,
-      slug: s.string(),
-      description: s.string().max(600),
-      kind: s.enum(['personal', 'contribution']),
-      status: s.enum(['active', 'merged', 'open', 'closed', 'released', 'wip']).optional(),
-      link: s.string().url(),
-      repo: s.string().url().optional(),
-      liveUrl: s.string().url().optional(),
-      liveLabel: s.string().optional(),
-      pypiUrl: s.string().url().optional(),
-      upstream: s.string().optional(),
-      prUrl: s.string().url().optional(),
-      prNumber: s.number().optional(),
-      tags: s.array(s.string()).default([]),
-      year: s.number(),
-      stat,
-      diagram
-    })
-    .transform((data, { meta }) => {
-      const locale = localeFrom(meta.path)
-      return { ...data, locale, permalink: `/projects/${data.slug}` }
-    })
-})
 
 export default defineConfig({
-  root: 'contents',
-  output: {
-    data: '.velite',
-    assets: 'public/static',
-    base: '/static/',
-    clean: true
-  },
-  collections: { writing, work, projects },
+  collections: { projects, work, writing },
   mdx: {
     // Headings get ids and become linkable; `prose.css` reveals the anchor on hover.
     remarkPlugins: [remarkGfm],
     rehypePlugins: [rehypeSlug, [rehypeAutolinkHeadings, { behavior: 'wrap' }]]
-  }
+  },
+  output: {
+    assets: 'public/static',
+    base: '/static/',
+    clean: true,
+    data: '.velite'
+  },
+  root: 'contents'
 })

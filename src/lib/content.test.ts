@@ -1,5 +1,4 @@
-import { describe, expect, it } from 'vitest'
-
+import { describe, expect, it } from 'vitest';
 import { routing } from '~/i18n/routing'
 import {
   collectTags,
@@ -25,19 +24,19 @@ describe('content layer', () => {
   })
 
   it('translates the same slug across every locale', () => {
-    expect(localesFor('writing', 'hello-world').toSorted()).toEqual([...routing.locales].toSorted())
+    expect(localesFor('writing', 'hello-world').toSorted()).toStrictEqual([...routing.locales].toSorted())
   })
 
   it('builds static params per locale, not per locale-pair', () => {
     const params = slugParams('writing', 'fr')
     expect(params.length).toBeGreaterThan(0)
     // A nested generateStaticParams must return only its own segment.
-    expect(Object.keys(params[0]!)).toEqual(['slug'])
+    expect(Object.keys(params[0]!)).toStrictEqual(['slug'])
   })
 
   it('titles differ between locales, proving content is not shared', () => {
-    const en = getWritingEntries('en')[0]
-    const fr = getWritingEntries('fr')[0]
+    const en = getWritingEntries('en')[0],
+      fr = getWritingEntries('fr')[0]
     expect(en?.slug).toBe(fr?.slug)
     expect(en?.title).not.toBe(fr?.title)
   })
@@ -51,11 +50,11 @@ describe('content layer', () => {
   })
 })
 
-describe('getAdjacent', () => {
+describe(getAdjacent, () => {
   const entries = [{ slug: 'a' }, { slug: 'b' }, { slug: 'c' }]
 
   it('returns both neighbours in the middle', () => {
-    expect(getAdjacent(entries, 'b')).toEqual({ prev: { slug: 'a' }, next: { slug: 'c' } })
+    expect(getAdjacent(entries, 'b')).toStrictEqual({ next: { slug: 'c' }, prev: { slug: 'a' } })
   })
 
   it('omits the missing neighbour at each end', () => {
@@ -64,12 +63,12 @@ describe('getAdjacent', () => {
   })
 
   it('returns nothing for an unknown slug', () => {
-    expect(getAdjacent(entries, 'zzz')).toEqual({})
+    expect(getAdjacent(entries, 'zzz')).toStrictEqual({})
   })
 })
 
-describe('collectTags', () => {
+describe(collectTags, () => {
   it('de-duplicates and sorts', () => {
-    expect(collectTags([{ tags: ['b', 'a'] }, { tags: ['a', 'c'] }])).toEqual(['a', 'b', 'c'])
+    expect(collectTags([{ tags: ['b', 'a'] }, { tags: ['a', 'c'] }])).toStrictEqual(['a', 'b', 'c'])
   })
 })

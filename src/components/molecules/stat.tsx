@@ -3,20 +3,20 @@ import * as stylex from '@stylexjs/stylex'
 import { color, font, fontSize, space } from '~/styles/tokens.stylex'
 
 const styles = stylex.create({
-  stat: {
-    display: 'flex',
-    alignItems: 'baseline',
-    gap: space.x3
+  label: {
+    color: color.fgSubtle,
+    fontFamily: font.mono,
+    fontSize: fontSize.xs
   },
   number: {
+    color: color.accent,
     fontFamily: font.display,
-    fontSize: fontSize.xl3,
-    color: color.accent
+    fontSize: fontSize.xl3
   },
-  label: {
-    fontFamily: font.mono,
-    fontSize: fontSize.xs,
-    color: color.fgSubtle
+  stat: {
+    alignItems: 'baseline',
+    display: 'flex',
+    gap: space.x3
   }
 })
 

@@ -1,13 +1,16 @@
+import  { type ReactNode } from 'react'
+
+import  { type Metadata } from 'next'
+
 import * as stylex from '@stylexjs/stylex'
-import type { Metadata } from 'next'
-import { getTranslations, setRequestLocale } from 'next-intl/server'
-import type { ReactNode } from 'react'
+import { getTranslations } from 'next-intl/server'
 
 import { Container } from '~/components/atoms/container'
 import { PageHeader } from '~/components/organisms/page-header'
-import { NOW_DATE, site } from '~/config/site'
-import { routing, type Locale } from '~/i18n/routing'
 
+import { NOW_DATE, site } from '~/config/site'
+import { routing } from '~/i18n/routing'
+import  { type Locale } from '~/i18n/routing'
 import { localizedAlternates, localizedUrl } from '~/lib/seo'
 import { media } from '~/styles/media.stylex'
 import { color, font, fontSize, letterSpacing, lineHeight, motion, space } from '~/styles/tokens.stylex'
@@ -19,66 +22,64 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  const { locale } = await params
-  const t = await getTranslations({ locale, namespace: 'nav' })
-  const path = '/now'
+  const { locale } = await params,
+    t = await getTranslations({ locale, namespace: 'nav' }),
+    path = '/now'
 
   return {
-    title: t('now'),
-    description: DESCRIPTION,
     alternates: localizedAlternates(locale, path),
-    openGraph: { title: t('now'), description: DESCRIPTION, url: localizedUrl(locale, path), type: 'website' }
+    description: DESCRIPTION,
+    openGraph: { description: DESCRIPTION, title: t('now'), type: 'website', url: localizedUrl(locale, path) },
+    title: t('now')
   }
 }
 
 const styles = stylex.create({
-  page: { paddingBlock: space.x20 },
-  date: { marginTop: space.x4, fontFamily: font.mono, fontSize: fontSize.xs, color: color.accent },
-  link: {
-    color: { default: color.accent, ':hover': color.accentHover },
-    textDecorationLine: 'underline',
-    textUnderlineOffset: '3px',
-    transitionProperty: 'color',
-    transitionDuration: motion.fast,
-    transitionTimingFunction: motion.ease
-  },
-  list: { display: 'grid', gap: 0 },
+  body: { color: color.fgMuted, fontSize: fontSize.md, lineHeight: lineHeight.relaxed },
+  date: { color: color.accent, fontFamily: font.mono, fontSize: fontSize.xs, marginTop: space.x4 },
   entry: {
-    display: 'grid',
-    gridTemplateColumns: { default: '160px 1fr', [media.sm]: '1fr' },
-    gap: { default: space.x8, [media.sm]: space.x2 },
-    paddingBlock: space.x8,
-    borderTopWidth: '1px',
+    borderTopColor: color.border,
     borderTopStyle: 'solid',
-    borderTopColor: color.border
+    borderTopWidth: '1px',
+    display: 'grid',
+    gap: { default: space.x8, [media.sm]: space.x2 },
+    gridTemplateColumns: { default: '160px 1fr', [media.sm]: '1fr' },
+    paddingBlock: space.x8
   },
+  footer: { color: color.fgSubtle, fontFamily: font.mono, fontSize: fontSize.xs, marginTop: space.x12 },
   label: {
+    color: color.fgSubtle,
     fontFamily: font.mono,
     fontSize: fontSize.xs,
     letterSpacing: letterSpacing.wider,
-    textTransform: 'uppercase',
-    color: color.fgSubtle
+    textTransform: 'uppercase'
   },
-  body: { fontSize: fontSize.md, lineHeight: lineHeight.relaxed, color: color.fgMuted },
-  footer: { marginTop: space.x12, fontFamily: font.mono, fontSize: fontSize.xs, color: color.fgSubtle }
+  link: {
+    color: { ':hover': color.accentHover, default: color.accent },
+    textDecorationLine: 'underline',
+    textUnderlineOffset: '3px',
+    transitionDuration: motion.fast,
+    transitionProperty: 'color',
+    transitionTimingFunction: motion.ease
+  },
+  list: { display: 'grid', gap: 0 },
+  page: { paddingBlock: space.x20 }
 })
 
 export default async function NowPage({ params }: { params: Promise<{ locale: Locale }> }) {
-  const { locale } = await params
-  setRequestLocale(locale)
-  const t = await getTranslations({ locale, namespace: 'now' })
-  const tNav = await getTranslations({ locale, namespace: 'nav' })
-
-  /* TODO(wilfried): replace these with what is actually true right now. */
-  const entries: { label: string; value: ReactNode }[] = [
-    { label: t('building'), value: <p>{t('buildingBody')}</p> },
-    { label: t('learning'), value: <p>{t('learningBody')}</p> },
-    {
-      label: t('reading'),
-      value: <p>{t('readingBody')}</p>
-    },
-    { label: t('outsideWork'), value: <p>{t('outsideBody')}</p> }
-  ]
+  const { locale } = await params,
+    t = await getTranslations({ locale, namespace: 'now' }),
+    tNav = await getTranslations({ locale, namespace: 'nav' }),
+    /* TODO(wilfried): replace these with what is actually true right now. */
+    entries: { label: string; value: ReactNode }[] = [
+      { label: t('building'), value: <p>{t('buildingBody')}</p> },
+      { label: t('learning'), value: <p>{t('learningBody')}</p> },
+      {
+        label: t('reading'),
+        value: <p>{t('readingBody')}</p>
+      },
+      { label: t('outsideWork'), value: <p>{t('outsideBody')}</p> }
+    ]
 
   return (
     <section aria-labelledby="now-title" {...stylex.props(styles.page)}>

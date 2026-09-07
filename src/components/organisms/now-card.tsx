@@ -1,7 +1,8 @@
-import * as stylex from '@stylexjs/stylex'
-import type { ReactNode } from 'react'
-import { Link } from '~/i18n/navigation'
+import  { type ReactNode } from 'react'
 
+import * as stylex from '@stylexjs/stylex'
+
+import { Link } from '~/i18n/navigation'
 import { media } from '~/styles/media.stylex'
 import {
   color,
@@ -17,38 +18,67 @@ import {
 
 const styles = stylex.create({
   card: {
-    display: 'grid',
-    gridTemplateColumns: { default: '1fr 2fr', [media.md]: '1fr' },
-    gap: { default: space.x12, [media.md]: space.x8 },
-    padding: { default: space.x12, [media.md]: space.x8 },
     backgroundColor: color.surface,
-    borderWidth: '1px',
-    borderStyle: 'solid',
     borderColor: color.border,
-    borderRadius: radius.xl
+    borderRadius: radius.xl,
+    borderStyle: 'solid',
+    borderWidth: '1px',
+    display: 'grid',
+    gap: { default: space.x12, [media.md]: space.x8 },
+    gridTemplateColumns: { default: '1fr 2fr', [media.md]: '1fr' },
+    padding: { default: space.x12, [media.md]: space.x8 }
   },
-  left: {
-    display: 'flex',
-    flexDirection: 'column',
-    justifyContent: 'space-between',
-    gap: space.x8
+  date: {
+    color: color.fgSubtle,
+    fontFamily: font.mono,
+    fontSize: fontSize.xs
+  },
+  footerLink: {
+    color: { ':hover': color.accentHover, default: color.accent },
+    fontFamily: font.mono,
+    fontSize: fontSize.xs,
+    transitionDuration: motion.fast,
+    transitionProperty: 'color',
+    transitionTimingFunction: motion.ease
   },
   heading: {
+    color: color.fg,
     fontFamily: font.display,
     fontSize: fontSize.xl2,
     fontWeight: fontWeight.regular,
     letterSpacing: letterSpacing.tight,
-    color: color.fg,
     marginBottom: space.x3
   },
   italic: {
-    fontStyle: 'italic',
-    color: color.accent
+    color: color.accent,
+    fontStyle: 'italic'
   },
-  date: {
+  item: {
+    ':last-child': {
+      borderBottomWidth: 0,
+      paddingBottom: 0
+    },
+    alignItems: 'baseline',
+    borderBottomColor: color.border,
+    borderBottomStyle: 'solid',
+    borderBottomWidth: '1px',
+    display: 'grid',
+    gap: { default: space.x5, [media.md]: space.x1 },
+    gridTemplateColumns: { default: '110px 1fr', [media.md]: '1fr' },
+    paddingBottom: space.x5
+  },
+  label: {
+    color: color.fgSubtle,
     fontFamily: font.mono,
     fontSize: fontSize.xs,
-    color: color.fgSubtle
+    letterSpacing: letterSpacing.wider,
+    textTransform: 'uppercase'
+  },
+  left: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: space.x8,
+    justifyContent: 'space-between'
   },
   list: {
     display: 'grid',
@@ -57,39 +87,10 @@ const styles = stylex.create({
     margin: 0,
     padding: 0
   },
-  item: {
-    display: 'grid',
-    gridTemplateColumns: { default: '110px 1fr', [media.md]: '1fr' },
-    gap: { default: space.x5, [media.md]: space.x1 },
-    alignItems: 'baseline',
-    paddingBottom: space.x5,
-    borderBottomWidth: '1px',
-    borderBottomStyle: 'solid',
-    borderBottomColor: color.border,
-    ':last-child': {
-      paddingBottom: 0,
-      borderBottomWidth: 0
-    }
-  },
-  label: {
-    fontFamily: font.mono,
-    fontSize: fontSize.xs,
-    color: color.fgSubtle,
-    textTransform: 'uppercase',
-    letterSpacing: letterSpacing.wider
-  },
   value: {
     color: color.fg,
     fontSize: fontSize.base,
     lineHeight: lineHeight.normal
-  },
-  footerLink: {
-    fontFamily: font.mono,
-    fontSize: fontSize.xs,
-    color: { default: color.accent, ':hover': color.accentHover },
-    transitionProperty: 'color',
-    transitionDuration: motion.fast,
-    transitionTimingFunction: motion.ease
   }
 })
 

@@ -1,20 +1,24 @@
+import  { type Metadata } from 'next'
+
 import * as stylex from '@stylexjs/stylex'
-import type { Metadata } from 'next'
-import { getTranslations, setRequestLocale } from 'next-intl/server'
+import { getTranslations } from 'next-intl/server'
 
 import { Container } from '~/components/atoms/container'
 import { EmptyState } from '~/components/atoms/empty-state'
-import { FilterBar, type FilterOption } from '~/components/molecules/filter-bar'
+import { FilterBar } from '~/components/molecules/filter-bar'
+import  { type FilterOption } from '~/components/molecules/filter-bar'
 import { PageHeader } from '~/components/organisms/page-header'
 import { WorkCard } from '~/components/organisms/work-card'
-import { routing, type Locale } from '~/i18n/routing'
+
+import { routing } from '~/i18n/routing'
+import  { type Locale } from '~/i18n/routing'
 import { collectTech, getWorkEntries } from '~/lib/content'
 import { localizedAlternates, localizedUrl } from '~/lib/seo'
 import { space } from '~/styles/tokens.stylex'
 
 const styles = stylex.create({
-  page: { paddingBlock: space.x20 },
-  grid: { display: 'grid', gap: space.x6 }
+  grid: { display: 'grid', gap: space.x6 },
+  page: { paddingBlock: space.x20 }
 })
 
 export function generateStaticParams() {
@@ -22,15 +26,15 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  const { locale } = await params
-  const t = await getTranslations({ locale, namespace: 'work' })
-  const path = '/work'
+  const { locale } = await params,
+    t = await getTranslations({ locale, namespace: 'work' }),
+    path = '/work'
 
   return {
-    title: t('title'),
-    description: t('description'),
     alternates: localizedAlternates(locale, path),
-    openGraph: { title: t('title'), description: t('description'), url: localizedUrl(locale, path), type: 'website' }
+    description: t('description'),
+    openGraph: { description: t('description'), title: t('title'), type: 'website', url: localizedUrl(locale, path) },
+    title: t('title')
   }
 }
 
@@ -41,25 +45,21 @@ export default async function WorkIndexPage({
   params: Promise<{ locale: Locale }>
   searchParams: Promise<{ tech?: string }>
 }) {
-  const { locale } = await params
-  setRequestLocale(locale)
-
-  const t = await getTranslations({ locale, namespace: 'work' })
-  const tNav = await getTranslations({ locale, namespace: 'nav' })
-  const tProjects = await getTranslations({ locale, namespace: 'projects' })
-  const { tech: selectedTech } = await searchParams
-
-  const all = getWorkEntries(locale)
-  const entries = selectedTech ? all.filter((entry) => entry.tech.includes(selectedTech)) : all
-
-  const filters: FilterOption[] = [
-    { value: 'all', label: tProjects('all'), href: '/work', active: !selectedTech },
-    ...collectTech(all).map((tech) => ({
-      value: tech,
-      href: selectedTech === tech ? '/work' : `/work?tech=${encodeURIComponent(tech)}`,
-      active: selectedTech === tech
-    }))
-  ]
+  const { locale } = await params,
+    t = await getTranslations({ locale, namespace: 'work' }),
+    tNav = await getTranslations({ locale, namespace: 'nav' }),
+    tProjects = await getTranslations({ locale, namespace: 'projects' }),
+    { tech: selectedTech } = await searchParams,
+    all = getWorkEntries(locale),
+    entries = selectedTech ? all.filter((entry) => entry.tech.includes(selectedTech)) : all,
+    filters: FilterOption[] = [
+      { active: !selectedTech, href: '/work', label: tProjects('all'), value: 'all' },
+      ...collectTech(all).map((tech) => ({
+        active: selectedTech === tech,
+        href: selectedTech === tech ? '/work' : `/work?tech=${encodeURIComponent(tech)}`,
+        value: tech
+      }))
+    ]
 
   return (
     <section aria-labelledby="work-index-title" {...stylex.props(styles.page)}>

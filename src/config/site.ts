@@ -15,16 +15,16 @@ export interface SocialLink {
 }
 
 export const site = {
-  /** No trailing slash — canonical URLs and the sitemap concatenate onto this. */
-  origin: process.env.NEXT_PUBLIC_SITE_ORIGIN ?? 'https://example.com',
-  name: 'Wilfried Ago',
-  title: 'Wilfried Ago | Software Engineer',
-  role: 'Software Engineer',
   description:
     'Software engineer. Placeholder description — one or two sentences on what you build and what you care about.',
+  email: 'wilfried.ago@bftgroup.co',
   locale: 'en',
   location: 'Paris',
-  email: 'wilfried.ago@bftgroup.co'
+  name: 'Wilfried Ago',
+  /** No trailing slash — canonical URLs and the sitemap concatenate onto this. */
+  origin: process.env.NEXT_PUBLIC_SITE_ORIGIN ?? 'https://example.com',
+  role: 'Software Engineer',
+  title: 'Wilfried Ago | Software Engineer'
 } as const
 
 /**
@@ -33,9 +33,9 @@ export const site = {
  * English CV.
  */
 export const resumeUrls = {
+  de: '/pdfs/RESUME_WILFRIED_AGO_DE.pdf',
   en: '/pdfs/RESUME_WILFRIED_AGO.pdf',
-  fr: '/pdfs/RESUME_WILFRIED_AGO_FR.pdf',
-  de: '/pdfs/RESUME_WILFRIED_AGO_DE.pdf'
+  fr: '/pdfs/RESUME_WILFRIED_AGO_FR.pdf'
 } as const
 
 export function resumeUrl(locale: string): string {
@@ -43,9 +43,9 @@ export function resumeUrl(locale: string): string {
 }
 
 export const socials: SocialLink[] = [
-  { label: 'GitHub', href: 'https://github.com/wilfriedago', handle: '@wilfriedago' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/wilfriedago/', handle: 'in/wilfriedago' },
-  { label: 'Email', href: `mailto:${site.email}`, handle: site.email }
+  { handle: '@wilfriedago', href: 'https://github.com/wilfriedago', label: 'GitHub' },
+  { handle: 'in/wilfriedago', href: 'https://www.linkedin.com/in/wilfriedago/', label: 'LinkedIn' },
+  { handle: site.email, href: `mailto:${site.email}`, label: 'Email' }
 ]
 
 /**

@@ -1,48 +1,48 @@
 import * as stylex from '@stylexjs/stylex'
-import { Link } from '~/i18n/navigation'
 
+import { Link } from '~/i18n/navigation'
 import { media } from '~/styles/media.stylex'
 import { color, font, fontSize, lineHeight, motion, radius, space } from '~/styles/tokens.stylex'
 
 const styles = stylex.create({
-  nav: {
-    display: 'grid',
-    gridTemplateColumns: { default: '1fr 1fr', [media.sm]: '1fr' },
-    gap: space.x4,
-    marginTop: space.x20,
-    paddingTop: space.x10,
-    borderTopWidth: '1px',
-    borderTopStyle: 'solid',
-    borderTopColor: color.border
-  },
   item: {
+    backgroundColor: { ':hover': color.surface, default: 'transparent' },
+    borderColor: { ':hover': color.borderAccent, default: color.border },
+    borderRadius: radius.lg,
+    borderStyle: 'solid',
+    borderWidth: '1px',
     display: 'flex',
     flexDirection: 'column',
     gap: space.x2,
     padding: space.x5,
-    borderRadius: radius.lg,
-    borderWidth: '1px',
-    borderStyle: 'solid',
-    borderColor: { default: color.border, ':hover': color.borderAccent },
-    backgroundColor: { default: 'transparent', ':hover': color.surface },
-    transitionProperty: 'background-color, border-color',
     transitionDuration: motion.fast,
+    transitionProperty: 'background-color, border-color',
     transitionTimingFunction: motion.ease
   },
-  next: {
-    textAlign: 'right',
-    alignItems: 'flex-end'
-  },
   label: {
+    color: color.accent,
     fontFamily: font.mono,
-    fontSize: fontSize.xs,
-    color: color.accent
+    fontSize: fontSize.xs
+  },
+  nav: {
+    borderTopColor: color.border,
+    borderTopStyle: 'solid',
+    borderTopWidth: '1px',
+    display: 'grid',
+    gap: space.x4,
+    gridTemplateColumns: { default: '1fr 1fr', [media.sm]: '1fr' },
+    marginTop: space.x20,
+    paddingTop: space.x10
+  },
+  next: {
+    alignItems: 'flex-end',
+    textAlign: 'right'
   },
   title: {
+    color: color.fg,
     fontFamily: font.display,
     fontSize: fontSize.lg,
-    lineHeight: lineHeight.snug,
-    color: color.fg
+    lineHeight: lineHeight.snug
   }
 })
 
@@ -61,7 +61,9 @@ interface AdjacentNavProps {
 
 /** Previous/next links at the foot of a detail page. */
 export function AdjacentNav({ label, prev, next, prevLabel = '← Previous', nextLabel = 'Next →' }: AdjacentNavProps) {
-  if (!prev && !next) return null
+  if (!prev && !next) {
+    return null
+  }
 
   return (
     <nav aria-label={label} {...stylex.props(styles.nav)}>

@@ -1,5 +1,5 @@
-import { createRequire } from 'node:module'
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises'
+import { createRequire } from 'node:module'
 import path from 'node:path'
 
 import { decompress } from 'wawoff2'
@@ -14,18 +14,17 @@ import { decompress } from 'wawoff2'
  * Run via `pnpm resume:fonts`; the resume build depends on it.
  */
 
-const require = createRequire(import.meta.url)
-const OUT_DIR = path.resolve('.fonts')
-
-/** Package + the faces to take from it. A prefix match keeps this terse. */
-const SOURCES = [
-  {
-    pkg: '@fontsource/ibm-plex-sans',
-    faces: ['latin-400-normal', 'latin-400-italic', 'latin-500-normal', 'latin-600-normal']
-  },
-  { pkg: '@fontsource/ibm-plex-serif', faces: ['latin-400-normal', 'latin-400-italic', 'latin-500-normal'] },
-  { pkg: '@fontsource/ibm-plex-mono', faces: ['latin-400-normal', 'latin-500-normal'] }
-]
+const require = createRequire(import.meta.url),
+  OUT_DIR = path.resolve('.fonts'),
+  /** Package + the faces to take from it. A prefix match keeps this terse. */
+  SOURCES = [
+    {
+      faces: ['latin-400-normal', 'latin-400-italic', 'latin-500-normal', 'latin-600-normal'],
+      pkg: '@fontsource/ibm-plex-sans'
+    },
+    { faces: ['latin-400-normal', 'latin-400-italic', 'latin-500-normal'], pkg: '@fontsource/ibm-plex-serif' },
+    { faces: ['latin-400-normal', 'latin-500-normal'], pkg: '@fontsource/ibm-plex-mono' }
+  ]
 
 /** Resolves a package's directory without importing it. */
 function packageDir(pkg) {
@@ -33,8 +32,8 @@ function packageDir(pkg) {
 }
 
 async function convert(sourcePath, outputPath) {
-  const woff2 = await readFile(sourcePath)
-  const ttf = await decompress(woff2)
+  const woff2 = await readFile(sourcePath),
+    ttf = await decompress(woff2)
   await writeFile(outputPath, ttf)
   return outputPath
 }
@@ -44,8 +43,8 @@ async function main() {
   const written = []
 
   for (const { pkg, faces } of SOURCES) {
-    const filesDir = path.join(packageDir(pkg), 'files')
-    const available = await readdir(filesDir)
+    const filesDir = path.join(packageDir(pkg), 'files'),
+      available = await readdir(filesDir)
 
     for (const face of faces) {
       const match = available.find((f) => f.endsWith(`${face}.woff2`))
@@ -59,7 +58,9 @@ async function main() {
   // Font Awesome keeps its faces in webfonts/ rather than files/.
   const faDir = path.join(packageDir('@fortawesome/fontawesome-free'), 'webfonts')
   for (const file of await readdir(faDir)) {
-    if (!file.endsWith('.woff2') || file.includes('v4compatibility')) continue
+    if (!file.endsWith('.woff2') || file.includes('v4compatibility')) {
+      continue
+    }
     written.push(await convert(path.join(faDir, file), path.join(OUT_DIR, file.replace(/\.woff2$/, '.ttf'))))
   }
 

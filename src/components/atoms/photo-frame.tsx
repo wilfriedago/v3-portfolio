@@ -3,48 +3,48 @@ import * as stylex from '@stylexjs/stylex'
 import { color, font, fontSize, letterSpacing, radius, space } from '~/styles/tokens.stylex'
 
 const styles = stylex.create({
-  frame: {
-    position: 'relative',
-    width: '100%',
-    maxWidth: '320px',
-    aspectRatio: '4 / 5',
-    margin: 0,
-    overflow: 'hidden',
-    backgroundColor: color.surface,
+  dashed: {
+    borderColor: color.borderStrong,
+    borderRadius: radius.sm,
+    borderStyle: 'dashed',
     borderWidth: '1px',
-    borderStyle: 'solid',
-    borderColor: color.border,
-    borderRadius: radius.lg
+    inset: space.x3,
+    pointerEvents: 'none',
+    position: 'absolute'
   },
   empty: {
     backgroundImage: `linear-gradient(135deg, ${color.accentSurface} 0%, transparent 55%)`
   },
-  placeholder: {
-    position: 'absolute',
-    inset: 0,
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    color: color.fgSubtle,
-    fontFamily: font.mono,
-    fontSize: fontSize.xs,
-    letterSpacing: letterSpacing.wide
-  },
-  dashed: {
-    position: 'absolute',
-    inset: space.x3,
+  frame: {
+    aspectRatio: '4 / 5',
+    backgroundColor: color.surface,
+    borderColor: color.border,
+    borderRadius: radius.lg,
+    borderStyle: 'solid',
     borderWidth: '1px',
-    borderStyle: 'dashed',
-    borderColor: color.borderStrong,
-    borderRadius: radius.sm,
-    pointerEvents: 'none'
+    margin: 0,
+    maxWidth: '320px',
+    overflow: 'hidden',
+    position: 'relative',
+    width: '100%'
   },
   image: {
-    position: 'absolute',
-    inset: 0,
-    width: '100%',
     height: '100%',
-    objectFit: 'cover'
+    inset: 0,
+    objectFit: 'cover',
+    position: 'absolute',
+    width: '100%'
+  },
+  placeholder: {
+    alignItems: 'center',
+    color: color.fgSubtle,
+    display: 'flex',
+    fontFamily: font.mono,
+    fontSize: fontSize.xs,
+    inset: 0,
+    justifyContent: 'center',
+    letterSpacing: letterSpacing.wide,
+    position: 'absolute'
   }
 })
 
@@ -81,7 +81,7 @@ export function PhotoFrame({
   }
 
   // With no `src` this is an empty slot, not an image: the label is visible
-  // text, so it needs no `role="img"` or duplicate aria-label.
+  // Text, so it needs no `role="img"` or duplicate aria-label.
   return (
     <div {...stylex.props(styles.frame, styles.empty)}>
       <span {...stylex.props(styles.placeholder)}>{placeholder}</span>

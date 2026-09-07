@@ -1,20 +1,22 @@
-import * as stylex from '@stylexjs/stylex'
-import type { ElementType, ReactNode } from 'react'
+import  { type ElementType, type ReactNode } from 'react'
 
-import { text, type TextVariant } from '~/styles/typography'
+import * as stylex from '@stylexjs/stylex'
+
+import { text } from '~/styles/typography'
+import  { type TextVariant } from '~/styles/typography'
 
 /** The element each variant renders when `as` is not given. */
 const DEFAULT_ELEMENT: Record<TextVariant, ElementType> = {
-  display: 'h1',
-  heading1: 'h1',
-  heading2: 'h2',
-  heading3: 'h3',
-  eyebrow: 'p',
   body: 'p',
   bodySmall: 'p',
   caption: 'span',
-  label: 'span',
   code: 'code',
+  display: 'h1',
+  eyebrow: 'p',
+  heading1: 'h1',
+  heading2: 'h2',
+  heading3: 'h3',
+  label: 'span',
   lead: 'p'
 }
 

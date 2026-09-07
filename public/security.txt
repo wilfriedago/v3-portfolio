@@ -1,0 +1,5 @@
+Preferred-Languages: en, fr, de
+Expires: 2050-01-01T00:00:00.000Z
+Contact: https://wilfriedago.me/contact
+Policy: https://wilfriedago.me/privacy-policy
+Canonical: https://wilfriedago.me/.well-known/security.txt

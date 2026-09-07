@@ -1,65 +1,66 @@
 'use client'
 
+import { useEffect, useState } from 'react'
+
 import * as stylex from '@stylexjs/stylex'
 import { useTranslations } from 'next-intl'
-import { useEffect, useState } from 'react'
 
 import { media } from '~/styles/media.stylex'
 import { button, color, motion, shadow, space } from '~/styles/tokens.stylex'
 
 const styles = stylex.create({
   button: {
+    alignItems: 'center',
+    backgroundColor: { ':hover': color.surfaceOverlay, default: color.surfaceRaised },
+    borderColor: { ':hover': color.accentBorder, default: color.border },
+    borderRadius: button.radius,
+    borderStyle: 'solid',
+    borderWidth: '1px',
+    bottom: { default: space.x8, [media.sm]: space.x4 },
+    boxShadow: shadow.md,
+    color: { ':hover': color.accent, default: color.fgMuted },
+    display: 'inline-flex',
+    height: '44px',
+    justifyContent: 'center',
     position: 'fixed',
     right: { default: space.x8, [media.sm]: space.x4 },
-    bottom: { default: space.x8, [media.sm]: space.x4 },
-    zIndex: 200,
-    width: '44px',
-    height: '44px',
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: button.radius,
-    borderWidth: '1px',
-    borderStyle: 'solid',
-    borderColor: { default: color.border, ':hover': color.accentBorder },
-    backgroundColor: { default: color.surfaceRaised, ':hover': color.surfaceOverlay },
-    color: { default: color.fgMuted, ':hover': color.accent },
-    boxShadow: shadow.md,
-    transitionProperty: 'opacity, transform, background-color, border-color, color',
     transitionDuration: motion.base,
-    transitionTimingFunction: motion.ease
+    transitionProperty: 'opacity, transform, background-color, border-color, color',
+    transitionTimingFunction: motion.ease,
+    width: '44px',
+    zIndex: 200
   },
   // Hidden until scrolled; never intercepts clicks while invisible.
   hidden: {
     opacity: 0,
-    transform: { default: 'translateY(10px)', [media.reducedMotion]: 'none' },
-    pointerEvents: 'none'
+    pointerEvents: 'none',
+    transform: { default: 'translateY(10px)', [media.reducedMotion]: 'none' }
   },
   visible: {
     opacity: 1,
-    transform: 'none',
-    pointerEvents: 'auto'
+    pointerEvents: 'auto',
+    transform: 'none'
   },
   icon: {
-    width: '18px',
+    fill: 'none',
     height: '18px',
     stroke: 'currentColor',
-    fill: 'none',
-    strokeWidth: 1.8,
     strokeLinecap: 'round',
-    strokeLinejoin: 'round'
+    strokeLinejoin: 'round',
+    strokeWidth: 1.8,
+    width: '18px'
   }
 })
 
 function scrollToTop() {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })
+  window.scrollTo({ behavior: reduced ? 'auto' : 'smooth', top: 0 })
 }
 
 /** Fades in once the page is scrolled past roughly one viewport. */
 export function BackToTop() {
-  const t = useTranslations('common')
-  const [visible, setVisible] = useState(false)
+  const t = useTranslations('common'),
+    [visible, setVisible] = useState(false)
 
   useEffect(() => {
     function onScroll() {

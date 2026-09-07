@@ -1,12 +1,14 @@
+import  { type Metadata } from 'next'
+
 import * as stylex from '@stylexjs/stylex'
-import type { Metadata } from 'next'
-import { getTranslations, setRequestLocale } from 'next-intl/server'
+import { getTranslations } from 'next-intl/server'
 
 import { Container } from '~/components/atoms/container'
 import { PageHeader } from '~/components/organisms/page-header'
-import { resumeUrl, site, socials } from '~/config/site'
-import { routing, type Locale } from '~/i18n/routing'
 
+import { resumeUrl, site, socials } from '~/config/site'
+import { routing } from '~/i18n/routing'
+import  { type Locale } from '~/i18n/routing'
 import { localizedAlternates, localizedUrl } from '~/lib/seo'
 import { media } from '~/styles/media.stylex'
 import {
@@ -26,48 +28,29 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  const { locale } = await params
-  const t = await getTranslations({ locale, namespace: 'about' })
-  const tHero = await getTranslations({ locale, namespace: 'hero' })
-  const path = '/about'
-  const description = tHero('description')
+  const { locale } = await params,
+    t = await getTranslations({ locale, namespace: 'about' }),
+    tHero = await getTranslations({ locale, namespace: 'hero' }),
+    path = '/about',
+    description = tHero('description')
 
   return {
-    title: t('title'),
-    description,
     alternates: localizedAlternates(locale, path),
-    openGraph: { title: t('title'), description, url: localizedUrl(locale, path), type: 'profile' }
+    description,
+    openGraph: { description, title: t('title'), type: 'profile', url: localizedUrl(locale, path) },
+    title: t('title')
   }
 }
 
 const styles = stylex.create({
-  page: { paddingBlock: space.x20 },
   body: {
-    maxWidth: layout.proseWidth,
+    color: color.fgMuted,
     display: 'flex',
     flexDirection: 'column',
-    gap: space.x5,
     fontSize: fontSize.lg,
+    gap: space.x5,
     lineHeight: lineHeight.relaxed,
-    color: color.fgMuted
-  },
-  strong: { color: color.fg, fontWeight: fontWeight.semibold },
-  link: {
-    color: { default: color.accent, ':hover': color.accentHover },
-    textDecorationLine: 'underline',
-    textUnderlineOffset: '3px',
-    transitionProperty: 'color',
-    transitionDuration: motion.fast,
-    transitionTimingFunction: motion.ease
-  },
-  sectionTitle: {
-    marginTop: space.x20,
-    marginBottom: space.x8,
-    fontFamily: font.mono,
-    fontSize: fontSize.xs,
-    letterSpacing: letterSpacing.wider,
-    textTransform: 'uppercase',
-    color: color.fgSubtle
+    maxWidth: layout.proseWidth
   },
   facts: {
     display: 'grid',
@@ -76,44 +59,61 @@ const styles = stylex.create({
     maxWidth: layout.maxWidth
   },
   label: {
-    paddingBlock: space.x4,
+    borderTopColor: color.border,
+    borderTopStyle: 'solid',
+    borderTopWidth: '1px',
+    color: color.fgSubtle,
     fontFamily: font.mono,
     fontSize: fontSize.xs,
     letterSpacing: letterSpacing.wide,
-    textTransform: 'uppercase',
-    color: color.fgSubtle,
-    borderTopWidth: '1px',
-    borderTopStyle: 'solid',
-    borderTopColor: color.border
-  },
-  value: {
     paddingBlock: space.x4,
-    margin: 0,
+    textTransform: 'uppercase'
+  },
+  link: {
+    color: { ':hover': color.accentHover, default: color.accent },
+    textDecorationLine: 'underline',
+    textUnderlineOffset: '3px',
+    transitionDuration: motion.fast,
+    transitionProperty: 'color',
+    transitionTimingFunction: motion.ease
+  },
+  page: { paddingBlock: space.x20 },
+  sectionTitle: {
+    color: color.fgSubtle,
+    fontFamily: font.mono,
+    fontSize: fontSize.xs,
+    letterSpacing: letterSpacing.wider,
+    marginBottom: space.x8,
+    marginTop: space.x20,
+    textTransform: 'uppercase'
+  },
+  strong: { color: color.fg, fontWeight: fontWeight.semibold },
+  value: {
+    borderTopColor: color.border,
+    borderTopStyle: 'solid',
+    borderTopWidth: { default: '1px', [media.sm]: 0 },
     color: color.fg,
     fontSize: fontSize.base,
-    borderTopWidth: { default: '1px', [media.sm]: 0 },
-    borderTopStyle: 'solid',
-    borderTopColor: color.border
+    margin: 0,
+    paddingBlock: space.x4
   }
 })
 
 export default async function AboutPage({ params }: { params: Promise<{ locale: Locale }> }) {
-  const { locale } = await params
-  setRequestLocale(locale)
-  const t = await getTranslations({ locale, namespace: 'about' })
-  const tHero = await getTranslations({ locale, namespace: 'hero' })
-
-  // Marks the site owner as a Person for search engines and knowledge panels.
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: site.name,
-    jobTitle: site.role,
-    email: site.email,
-    url: site.origin,
-    address: { '@type': 'PostalAddress', addressLocality: site.location },
-    sameAs: socials.filter((s) => !s.href.startsWith('mailto:')).map((s) => s.href)
-  }
+  const { locale } = await params,
+    t = await getTranslations({ locale, namespace: 'about' }),
+    tHero = await getTranslations({ locale, namespace: 'hero' }),
+    // Marks the site owner as a Person for search engines and knowledge panels.
+    jsonLd = {
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      address: { '@type': 'PostalAddress', addressLocality: site.location },
+      email: site.email,
+      jobTitle: site.role,
+      name: site.name,
+      sameAs: socials.filter((s) => !s.href.startsWith('mailto:')).map((s) => s.href),
+      url: site.origin
+    }
 
   return (
     <section aria-labelledby="about-title" {...stylex.props(styles.page)}>

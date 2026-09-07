@@ -1,9 +1,11 @@
+import  { type ReactNode } from 'react'
+
 import * as stylex from '@stylexjs/stylex'
-import type { ReactNode } from 'react'
-import { Link } from '~/i18n/navigation'
 
 import { WorkDiagram } from '~/components/molecules/work-diagram'
-import type { Work } from '~/lib/content'
+
+import { Link } from '~/i18n/navigation'
+import  { type Work } from '~/lib/content'
 import { media } from '~/styles/media.stylex'
 import {
   color,
@@ -20,67 +22,74 @@ import {
 
 const styles = stylex.create({
   card: {
+    backgroundColor: { ':hover': color.surfaceRaised, default: color.surface },
+    borderColor: { ':hover': color.borderAccent, default: color.border },
+    borderRadius: radius.xl,
+    borderStyle: 'solid',
+    borderWidth: '1px',
+    boxShadow: { ':hover': shadow.lg, default: 'none' },
     display: 'grid',
     gridTemplateColumns: { default: '1fr 1fr', [media.md]: '1fr' },
     overflow: 'hidden',
-    borderWidth: '1px',
-    borderStyle: 'solid',
-    borderColor: { default: color.border, ':hover': color.borderAccent },
-    borderRadius: radius.xl,
-    backgroundColor: { default: color.surface, ':hover': color.surfaceRaised },
-    boxShadow: { default: 'none', ':hover': shadow.lg },
-    transform: { default: 'none', ':hover': 'translateY(-2px)' },
-    transitionProperty: 'background-color, border-color, box-shadow, transform',
+    transform: { ':hover': 'translateY(-2px)', default: 'none' },
     transitionDuration: motion.base,
+    transitionProperty: 'background-color, border-color, box-shadow, transform',
     transitionTimingFunction: motion.ease
+  },
+  content: {
+    alignItems: 'flex-start',
+    display: 'flex',
+    flexDirection: 'column',
+    padding: { default: space.x8, [media.sm]: space.x6 }
+  },
+  description: {
+    color: color.fgMuted,
+    fontSize: fontSize.base,
+    marginBottom: space.x5
+  },
+  eyebrow: {
+    color: color.accent,
+    fontFamily: font.mono,
+    fontSize: fontSize.xs,
+    letterSpacing: letterSpacing.wide,
+    marginBottom: space.x3
+  },
+  link: {
+    alignItems: 'center',
+    color: color.accent,
+    display: 'inline-flex',
+    fontFamily: font.mono,
+    fontSize: fontSize.sm,
+    gap: space.x2,
+    marginTop: 'auto'
   },
   small: {
     gridTemplateColumns: '1fr'
   },
-  visual: {
+  stat: {
+    alignItems: 'baseline',
     display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    minHeight: { default: '220px', [media.md]: '160px' },
-    padding: space.x6,
-    backgroundColor: color.bgSubtle,
-    borderInlineEndWidth: { default: '1px', [media.md]: 0 },
-    borderInlineEndStyle: 'solid',
-    borderInlineEndColor: color.border
-  },
-  visualSmall: {
-    borderInlineEndWidth: 0,
-    borderBottomWidth: '1px',
-    borderBottomStyle: 'solid',
-    borderBottomColor: color.border,
-    minHeight: '150px'
-  },
-  content: {
-    display: 'flex',
-    flexDirection: 'column',
-    alignItems: 'flex-start',
-    padding: { default: space.x8, [media.sm]: space.x6 }
-  },
-  eyebrow: {
-    fontFamily: font.mono,
-    fontSize: fontSize.xs,
-    letterSpacing: letterSpacing.wide,
-    color: color.accent,
-    marginBottom: space.x3
-  },
-  title: {
-    fontFamily: font.display,
-    fontSize: { default: fontSize.xl2, [media.sm]: fontSize.xl },
-    fontWeight: fontWeight.regular,
-    lineHeight: lineHeight.snug,
-    letterSpacing: letterSpacing.tight,
-    color: color.fg,
-    marginBottom: space.x3
-  },
-  description: {
-    fontSize: fontSize.base,
-    color: color.fgMuted,
+    gap: space.x2,
     marginBottom: space.x5
+  },
+  statLabel: {
+    color: color.fgSubtle,
+    fontFamily: font.mono,
+    fontSize: fontSize.xs
+  },
+  statNumber: {
+    color: color.accent,
+    fontFamily: font.display,
+    fontSize: fontSize.xl2
+  },
+  tag: {
+    backgroundColor: color.surfaceOverlay,
+    borderRadius: radius.sm,
+    color: color.fgMuted,
+    fontFamily: font.mono,
+    fontSize: fontSize.xs3,
+    paddingBlock: space.x1,
+    paddingInline: space.x2
   },
   tags: {
     display: 'flex',
@@ -88,42 +97,35 @@ const styles = stylex.create({
     gap: space.x2,
     listStyle: 'none',
     margin: 0,
-    padding: 0,
-    marginBottom: space.x5
+    marginBottom: space.x5,
+    padding: 0
   },
-  tag: {
-    paddingBlock: space.x1,
-    paddingInline: space.x2,
-    borderRadius: radius.sm,
-    backgroundColor: color.surfaceOverlay,
-    fontFamily: font.mono,
-    fontSize: fontSize.xs3,
-    color: color.fgMuted
-  },
-  stat: {
-    display: 'flex',
-    alignItems: 'baseline',
-    gap: space.x2,
-    marginBottom: space.x5
-  },
-  statNumber: {
+  title: {
+    color: color.fg,
     fontFamily: font.display,
-    fontSize: fontSize.xl2,
-    color: color.accent
+    fontSize: { default: fontSize.xl2, [media.sm]: fontSize.xl },
+    fontWeight: fontWeight.regular,
+    letterSpacing: letterSpacing.tight,
+    lineHeight: lineHeight.snug,
+    marginBottom: space.x3
   },
-  statLabel: {
-    fontFamily: font.mono,
-    fontSize: fontSize.xs,
-    color: color.fgSubtle
-  },
-  link: {
-    marginTop: 'auto',
-    display: 'inline-flex',
+  visual: {
     alignItems: 'center',
-    gap: space.x2,
-    fontFamily: font.mono,
-    fontSize: fontSize.sm,
-    color: color.accent
+    backgroundColor: color.bgSubtle,
+    borderInlineEndColor: color.border,
+    borderInlineEndStyle: 'solid',
+    borderInlineEndWidth: { default: '1px', [media.md]: 0 },
+    display: 'flex',
+    justifyContent: 'center',
+    minHeight: { default: '220px', [media.md]: '160px' },
+    padding: space.x6
+  },
+  visualSmall: {
+    borderBottomColor: color.border,
+    borderBottomStyle: 'solid',
+    borderBottomWidth: '1px',
+    borderInlineEndWidth: 0,
+    minHeight: '150px'
   }
 })
 
@@ -155,8 +157,8 @@ export function WorkCard({
   visual,
   linkLabel
 }: WorkCardProps) {
-  const small = variant === 'small'
-  const content = visual ?? (diagram ? <WorkDiagram {...diagram} /> : null)
+  const small = variant === 'small',
+    content = visual ?? (diagram ? <WorkDiagram {...diagram} /> : null)
 
   return (
     <Link href={href} aria-label={`${title} case study`} {...stylex.props(styles.card, small && styles.small)}>

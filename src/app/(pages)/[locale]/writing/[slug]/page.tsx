@@ -1,36 +1,37 @@
-import * as stylex from '@stylexjs/stylex'
-import type { Metadata } from 'next'
-import { getTranslations, setRequestLocale } from 'next-intl/server'
+import  { type Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
-import { AdjacentNav } from '~/components/molecules/adjacent-nav'
-import { ArticleHeader } from '~/components/organisms/article-header'
-import { BackLink } from '~/components/molecules/back-link'
+import * as stylex from '@stylexjs/stylex'
+import { getTranslations } from 'next-intl/server'
+
 import { Container } from '~/components/atoms/container'
-import { Mdx } from '~/components/organisms/mdx'
 import { Prose } from '~/components/atoms/prose'
 import { ReadingProgress } from '~/components/atoms/reading-progress'
+import { AdjacentNav } from '~/components/molecules/adjacent-nav'
+import { BackLink } from '~/components/molecules/back-link'
 import { TagList } from '~/components/molecules/tag-list'
-import { site } from '~/config/site'
-import { slugParams, formatDate, getAdjacent, getWriting, getWritingEntries, localesFor } from '~/lib/content'
-import { localizedAlternates, localizedUrl } from '~/lib/seo'
-import type { Locale } from '~/i18n/routing'
+import { ArticleHeader } from '~/components/organisms/article-header'
+import { Mdx } from '~/components/organisms/mdx'
 
+import { site } from '~/config/site'
+import  { type Locale } from '~/i18n/routing'
+import { formatDate, getAdjacent, getWriting, getWritingEntries, localesFor, slugParams } from '~/lib/content'
+import { localizedAlternates, localizedUrl } from '~/lib/seo'
 import { color, font, fontSize, motion, space } from '~/styles/tokens.stylex'
 
 const styles = stylex.create({
-  page: { paddingBlock: space.x16 },
   dateline: { display: 'flex', gap: space.x4 },
-  links: { display: 'flex', flexWrap: 'wrap', gap: space.x4, fontFamily: font.mono, fontSize: fontSize.xs },
   link: {
-    display: 'inline-flex',
     alignItems: 'center',
+    color: { ':hover': color.accent, default: color.fgMuted },
+    display: 'inline-flex',
     gap: space.x1,
-    color: { default: color.fgMuted, ':hover': color.accent },
-    transitionProperty: 'color',
     transitionDuration: motion.fast,
+    transitionProperty: 'color',
     transitionTimingFunction: motion.ease
-  }
+  },
+  links: { display: 'flex', flexWrap: 'wrap', fontFamily: font.mono, fontSize: fontSize.xs, gap: space.x4 },
+  page: { paddingBlock: space.x16 }
 })
 
 /** Runs once per locale; returns only the slugs that exist in that language. */
@@ -43,61 +44,61 @@ export async function generateMetadata({
 }: {
   params: Promise<{ locale: Locale; slug: string }>
 }): Promise<Metadata> {
-  const { locale, slug } = await params
-  const entry = getWriting(locale, slug)
-  if (!entry) return {}
+  const { locale, slug } = await params,
+    entry = getWriting(locale, slug)
+  if (!entry) {
+    return {}
+  }
 
-  const url = localizedUrl(locale, entry.permalink)
-  // Only advertise the languages this post has actually been translated into.
-  const translated = localesFor('writing', slug)
+  const url = localizedUrl(locale, entry.permalink),
+    // Only advertise the languages this post has actually been translated into.
+    translated = localesFor('writing', slug)
   return {
-    title: entry.title,
-    description: entry.excerpt,
     alternates: localizedAlternates(locale, entry.permalink, translated),
+    description: entry.excerpt,
     openGraph: {
-      type: 'article',
-      title: entry.title,
-      description: entry.excerpt,
-      url,
-      publishedTime: entry.date,
       authors: [site.name],
-      tags: entry.tags
+      description: entry.excerpt,
+      publishedTime: entry.date,
+      tags: entry.tags,
+      title: entry.title,
+      type: 'article',
+      url
     },
-    twitter: { card: 'summary_large_image', title: entry.title, description: entry.excerpt }
+    title: entry.title,
+    twitter: { card: 'summary_large_image', description: entry.excerpt, title: entry.title }
   }
 }
 
 export default async function WritingDetailPage({ params }: { params: Promise<{ locale: Locale; slug: string }> }) {
-  const { locale, slug } = await params
-  setRequestLocale(locale)
-
-  const entry = getWriting(locale, slug)
-  if (!entry) notFound()
-
-  const t = await getTranslations({ locale, namespace: 'writing' })
-  const { prev, next } = getAdjacent(getWritingEntries(locale), entry.slug)
-
-  const externalLinks = [
-    entry.liveUrl ? { href: entry.liveUrl, label: entry.liveLabel ?? 'Live demo' } : null,
-    entry.pypiUrl ? { href: entry.pypiUrl, label: 'PyPI' } : null,
-    entry.repo ? { href: entry.repo, label: 'GitHub' } : null
-  ].filter((item) => item !== null)
-
-  // Tells Google this is an article, who wrote it and when — the structured
-  // data that plain meta tags cannot express.
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    headline: entry.title,
-    description: entry.excerpt,
-    datePublished: entry.date,
-    dateModified: entry.date,
-    keywords: entry.tags.join(', '),
-    wordCount: entry.metadata.wordCount,
-    inLanguage: locale,
-    author: { '@type': 'Person', name: site.name, url: site.origin },
-    mainEntityOfPage: `${site.origin}${entry.permalink}`
+  const { locale, slug } = await params,
+    entry = getWriting(locale, slug)
+  if (!entry) {
+    notFound()
   }
+
+  const t = await getTranslations({ locale, namespace: 'writing' }),
+    { prev, next } = getAdjacent(getWritingEntries(locale), entry.slug),
+    externalLinks = [
+      entry.liveUrl ? { href: entry.liveUrl, label: entry.liveLabel ?? 'Live demo' } : null,
+      entry.pypiUrl ? { href: entry.pypiUrl, label: 'PyPI' } : null,
+      entry.repo ? { href: entry.repo, label: 'GitHub' } : null
+    ].filter((item) => item !== null),
+    // Tells Google this is an article, who wrote it and when — the structured
+    // data that plain meta tags cannot express.
+    jsonLd = {
+      '@context': 'https://schema.org',
+      '@type': 'BlogPosting',
+      author: { '@type': 'Person', name: site.name, url: site.origin },
+      dateModified: entry.date,
+      datePublished: entry.date,
+      description: entry.excerpt,
+      headline: entry.title,
+      inLanguage: locale,
+      keywords: entry.tags.join(', '),
+      mainEntityOfPage: `${site.origin}${entry.permalink}`,
+      wordCount: entry.metadata.wordCount
+    }
 
   return (
     <article {...stylex.props(styles.page)}>

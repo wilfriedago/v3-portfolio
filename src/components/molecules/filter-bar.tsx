@@ -1,6 +1,7 @@
 import * as stylex from '@stylexjs/stylex'
 
 import { Button } from '~/components/atoms/button'
+
 import { space } from '~/styles/tokens.stylex'
 
 const styles = stylex.create({
@@ -31,7 +32,9 @@ interface FilterBarProps {
  * a link — which also means they are shareable and work without JavaScript.
  */
 export function FilterBar({ label, options }: FilterBarProps) {
-  if (options.length === 0) return null
+  if (options.length === 0) {
+    return null
+  }
 
   return (
     <nav aria-label={label} {...stylex.props(styles.bar)}>

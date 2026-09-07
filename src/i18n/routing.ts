@@ -7,23 +7,23 @@ import { defineRouting } from 'next-intl/routing'
  * common path.
  */
 export const routing = defineRouting({
-  locales: ['en', 'fr', 'de'],
   defaultLocale: 'en',
-  localePrefix: 'as-needed'
+  localePrefix: 'as-needed',
+  locales: ['en', 'fr', 'de']
 })
 
 export type Locale = (typeof routing.locales)[number]
 
 /** Used for `hreflang` and for the language switcher's labels. */
 export const localeNames: Record<Locale, string> = {
+  de: 'Deutsch',
   en: 'English',
-  fr: 'Français',
-  de: 'Deutsch'
+  fr: 'Français'
 }
 
 /** BCP 47 tags for `<html lang>` and Open Graph. */
 export const localeTags: Record<Locale, string> = {
+  de: 'de_DE',
   en: 'en_US',
-  fr: 'fr_FR',
-  de: 'de_DE'
+  fr: 'fr_FR'
 }

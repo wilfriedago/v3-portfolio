@@ -49,45 +49,45 @@ export const color = stylex.defineVars({
 })
 
 export const font = stylex.defineVars({
-  display: 'var(--font-display)',
   body: 'var(--font-body)',
+  display: 'var(--font-display)',
   mono: 'var(--font-mono)'
 })
 
 export const fontSize = stylex.defineVars({
-  xs4: 'var(--font-size-4xs)',
-  xs3: 'var(--font-size-3xs)',
-  xs2: 'var(--font-size-2xs)',
-  xs: 'var(--font-size-xs)',
-  sm: 'var(--font-size-sm)',
   base: 'var(--font-size-base)',
-  md: 'var(--font-size-md)',
   lg: 'var(--font-size-lg)',
+  md: 'var(--font-size-md)',
+  sm: 'var(--font-size-sm)',
   xl: 'var(--font-size-xl)',
   xl2: 'var(--font-size-2xl)',
   xl3: 'var(--font-size-3xl)',
   xl4: 'var(--font-size-4xl)',
-  xl5: 'var(--font-size-5xl)'
+  xl5: 'var(--font-size-5xl)',
+  xs: 'var(--font-size-xs)',
+  xs2: 'var(--font-size-2xs)',
+  xs3: 'var(--font-size-3xs)',
+  xs4: 'var(--font-size-4xs)'
 })
 
 export const fontWeight = stylex.defineVars({
-  regular: 'var(--font-weight-regular)',
   medium: 'var(--font-weight-medium)',
+  regular: 'var(--font-weight-regular)',
   semibold: 'var(--font-weight-semibold)'
 })
 
 export const lineHeight = stylex.defineVars({
   none: 'var(--line-height-none)',
-  tight: 'var(--line-height-tight)',
-  snug: 'var(--line-height-snug)',
   normal: 'var(--line-height-normal)',
-  relaxed: 'var(--line-height-relaxed)'
+  relaxed: 'var(--line-height-relaxed)',
+  snug: 'var(--line-height-snug)',
+  tight: 'var(--line-height-tight)'
 })
 
 export const letterSpacing = stylex.defineVars({
-  tighter: 'var(--letter-spacing-tighter)',
-  tight: 'var(--letter-spacing-tight)',
   normal: 'var(--letter-spacing-normal)',
+  tight: 'var(--letter-spacing-tight)',
+  tighter: 'var(--letter-spacing-tighter)',
   wide: 'var(--letter-spacing-wide)',
   wider: 'var(--letter-spacing-wider)'
 })
@@ -95,146 +95,142 @@ export const letterSpacing = stylex.defineVars({
 export const space = stylex.defineVars({
   none: 'var(--space-0)',
   x1: 'var(--space-1)',
-  x2: 'var(--space-2)',
-  x3: 'var(--space-3)',
-  x4: 'var(--space-4)',
-  x5: 'var(--space-5)',
-  x6: 'var(--space-6)',
-  x8: 'var(--space-8)',
   x10: 'var(--space-10)',
   x12: 'var(--space-12)',
   x16: 'var(--space-16)',
+  x2: 'var(--space-2)',
   x20: 'var(--space-20)',
   x24: 'var(--space-24)',
-  x32: 'var(--space-32)'
+  x3: 'var(--space-3)',
+  x32: 'var(--space-32)',
+  x4: 'var(--space-4)',
+  x5: 'var(--space-5)',
+  x6: 'var(--space-6)',
+  x8: 'var(--space-8)'
 })
 
 export const radius = stylex.defineVars({
-  none: 'var(--radius-none)',
-  xs: 'var(--radius-xs)',
-  sm: 'var(--radius-sm)',
-  md: 'var(--radius-md)',
+  full: 'var(--radius-full)',
   lg: 'var(--radius-lg)',
+  md: 'var(--radius-md)',
+  none: 'var(--radius-none)',
+  sm: 'var(--radius-sm)',
   xl: 'var(--radius-xl)',
-  full: 'var(--radius-full)'
+  xs: 'var(--radius-xs)'
 })
 
 export const borderWidth = stylex.defineVars({
   none: 'var(--border-width-none)',
-  thin: 'var(--border-width-thin)',
-  thick: 'var(--border-width-thick)'
+  thick: 'var(--border-width-thick)',
+  thin: 'var(--border-width-thin)'
 })
 
 export const shadow = stylex.defineVars({
-  sm: 'var(--elevation-low)',
-  md: 'var(--elevation-medium)',
+  accentGlow: 'var(--elevation-accent)',
   lg: 'var(--elevation-high)',
-  accentGlow: 'var(--elevation-accent)'
+  md: 'var(--elevation-medium)',
+  sm: 'var(--elevation-low)'
 })
 
 export const motion = stylex.defineVars({
-  fast: 'var(--motion-fast)',
   base: 'var(--motion-base)',
-  slow: 'var(--motion-slow)',
   ease: 'var(--motion-ease)',
-  easeOut: 'var(--motion-ease-out)'
+  easeOut: 'var(--motion-ease-out)',
+  fast: 'var(--motion-fast)',
+  slow: 'var(--motion-slow)'
 })
 
 export const layout = stylex.defineVars({
+  gutter: 'var(--layout-gutter)',
   maxWidth: 'var(--layout-max-width)',
-  proseWidth: 'var(--layout-prose-width)',
   navHeight: 'var(--nav-height)',
-  gutter: 'var(--layout-gutter)'
+  proseWidth: 'var(--layout-prose-width)'
 })
 
 /** Component-owned values. See `src/styles/tokens/components.css`. */
 export const button = stylex.defineVars({
-  radius: 'var(--button-radius)',
-  heightSm: 'var(--button-height-sm)',
-  heightMd: 'var(--button-height-md)',
-  heightLg: 'var(--button-height-lg)',
-  paddingInlineSm: 'var(--button-padding-inline-sm)',
-  paddingInlineMd: 'var(--button-padding-inline-md)',
-  paddingInlineLg: 'var(--button-padding-inline-lg)',
-  gap: 'var(--button-gap)',
+  borderWidth: 'var(--button-border-width)',
   fontFamily: 'var(--button-font-family)',
   fontSize: 'var(--button-font-size)',
   fontSizeSm: 'var(--button-font-size-sm)',
-  borderWidth: 'var(--button-border-width)',
-
-  primaryBg: 'var(--button-primary-bg)',
-  primaryBgHover: 'var(--button-primary-bg-hover)',
-  primaryFg: 'var(--button-primary-fg)',
-  primaryBorder: 'var(--button-primary-border)',
-  primaryBorderHover: 'var(--button-primary-border-hover)',
-
-  secondaryBg: 'var(--button-secondary-bg)',
-  secondaryBgHover: 'var(--button-secondary-bg-hover)',
-  secondaryFg: 'var(--button-secondary-fg)',
-  secondaryBorder: 'var(--button-secondary-border)',
-  secondaryBorderHover: 'var(--button-secondary-border-hover)',
-
-  outlineBg: 'var(--button-outline-bg)',
-  outlineBgHover: 'var(--button-outline-bg-hover)',
-  outlineFg: 'var(--button-outline-fg)',
-  outlineBorder: 'var(--button-outline-border)',
-  outlineBorderHover: 'var(--button-outline-border-hover)',
-
+  gap: 'var(--button-gap)',
   ghostBg: 'var(--button-ghost-bg)',
   ghostBgHover: 'var(--button-ghost-bg-hover)',
+  ghostBorder: 'var(--button-ghost-border)',
   ghostFg: 'var(--button-ghost-fg)',
   ghostFgHover: 'var(--button-ghost-fg-hover)',
-  ghostBorder: 'var(--button-ghost-border)'
+  heightLg: 'var(--button-height-lg)',
+  heightMd: 'var(--button-height-md)',
+  heightSm: 'var(--button-height-sm)',
+  outlineBg: 'var(--button-outline-bg)',
+  outlineBgHover: 'var(--button-outline-bg-hover)',
+  outlineBorder: 'var(--button-outline-border)',
+  outlineBorderHover: 'var(--button-outline-border-hover)',
+  outlineFg: 'var(--button-outline-fg)',
+  paddingInlineLg: 'var(--button-padding-inline-lg)',
+  paddingInlineMd: 'var(--button-padding-inline-md)',
+  paddingInlineSm: 'var(--button-padding-inline-sm)',
+  primaryBg: 'var(--button-primary-bg)',
+  primaryBgHover: 'var(--button-primary-bg-hover)',
+  primaryBorder: 'var(--button-primary-border)',
+  primaryBorderHover: 'var(--button-primary-border-hover)',
+  primaryFg: 'var(--button-primary-fg)',
+  radius: 'var(--button-radius)',
+  secondaryBg: 'var(--button-secondary-bg)',
+  secondaryBgHover: 'var(--button-secondary-bg-hover)',
+  secondaryBorder: 'var(--button-secondary-border)',
+  secondaryBorderHover: 'var(--button-secondary-border-hover)',
+  secondaryFg: 'var(--button-secondary-fg)'
 })
 
 export const card = stylex.defineVars({
-  radius: 'var(--card-radius)',
-  radiusLg: 'var(--card-radius-lg)',
-  padding: 'var(--card-padding)',
-  paddingLg: 'var(--card-padding-lg)',
-  gap: 'var(--card-gap)',
   bg: 'var(--card-bg)',
   bgHover: 'var(--card-bg-hover)',
   border: 'var(--card-border)',
   borderHover: 'var(--card-border-hover)',
+  gap: 'var(--card-gap)',
+  padding: 'var(--card-padding)',
+  paddingLg: 'var(--card-padding-lg)',
+  radius: 'var(--card-radius)',
+  radiusLg: 'var(--card-radius-lg)',
   shadowHover: 'var(--card-shadow-hover)'
 })
 
 export const nav = stylex.defineVars({
-  height: 'var(--nav-height)',
+  bg: 'var(--nav-bg)',
+  blur: 'var(--nav-blur)',
+  border: 'var(--nav-border)',
   gap: 'var(--nav-gap)',
+  height: 'var(--nav-height)',
+  itemBgHover: 'var(--nav-item-bg-hover)',
+  itemFg: 'var(--nav-item-fg)',
+  itemFgActive: 'var(--nav-item-fg-active)',
+  itemFgHover: 'var(--nav-item-fg-hover)',
   itemPaddingBlock: 'var(--nav-item-padding-block)',
   itemPaddingInline: 'var(--nav-item-padding-inline)',
-  itemRadius: 'var(--nav-item-radius)',
-  itemFg: 'var(--nav-item-fg)',
-  itemFgHover: 'var(--nav-item-fg-hover)',
-  itemFgActive: 'var(--nav-item-fg-active)',
-  itemBgHover: 'var(--nav-item-bg-hover)',
-  bg: 'var(--nav-bg)',
-  border: 'var(--nav-border)',
-  blur: 'var(--nav-blur)'
+  itemRadius: 'var(--nav-item-radius)'
 })
 
 export const badge = stylex.defineVars({
-  radius: 'var(--badge-radius)',
-  paddingBlock: 'var(--badge-padding-block)',
-  paddingInline: 'var(--badge-padding-inline)',
-  fontSize: 'var(--badge-font-size)',
   bg: 'var(--badge-bg)',
   bgHover: 'var(--badge-bg-hover)',
   fg: 'var(--badge-fg)',
-  fgHover: 'var(--badge-fg-hover)'
+  fgHover: 'var(--badge-fg-hover)',
+  fontSize: 'var(--badge-font-size)',
+  paddingBlock: 'var(--badge-padding-block)',
+  paddingInline: 'var(--badge-padding-inline)',
+  radius: 'var(--badge-radius)'
 })
 
 export const hero = stylex.defineVars({
-  paddingBlockStart: 'var(--hero-padding-block-start)',
-  paddingBlockEnd: 'var(--hero-padding-block-end)',
+  columnGap: 'var(--hero-column-gap)',
   gap: 'var(--hero-gap)',
-  columnGap: 'var(--hero-column-gap)'
+  paddingBlockEnd: 'var(--hero-padding-block-end)',
+  paddingBlockStart: 'var(--hero-padding-block-start)'
 })
 
 export const section = stylex.defineVars({
-  paddingBlock: 'var(--section-padding-block)',
   headerGap: 'var(--section-header-gap)',
-  headerMargin: 'var(--section-header-margin)'
+  headerMargin: 'var(--section-header-margin)',
+  paddingBlock: 'var(--section-padding-block)'
 })

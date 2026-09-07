@@ -1,10 +1,11 @@
 import { site } from '~/config/site'
-import { routing, type Locale } from '~/i18n/routing'
+import { routing } from '~/i18n/routing'
+import  { type Locale } from '~/i18n/routing'
 
 /** The default locale is served unprefixed; the others carry their prefix. */
 export function localizedUrl(locale: string, path = ''): string {
-  const prefix = locale === routing.defaultLocale ? '' : `/${locale}`
-  const suffix = `${prefix}${path}`
+  const prefix = locale === routing.defaultLocale ? '' : `/${locale}`,
+    suffix = `${prefix}${path}`
   // The home page in the default locale would otherwise be a bare origin.
   return `${site.origin}${suffix === '' ? '/' : suffix}`
 }
@@ -26,7 +27,7 @@ export function localizedAlternates(locale: Locale, path = '', availableLocales:
       languages[candidate] = localizedUrl(candidate, path)
     }
   }
-  // x-default points at the unprefixed default-locale URL.
+  // X-default points at the unprefixed default-locale URL.
   languages['x-default'] = localizedUrl(routing.defaultLocale, path)
 
   return { canonical: localizedUrl(locale, path), languages }

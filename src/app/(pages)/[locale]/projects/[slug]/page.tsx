@@ -1,44 +1,45 @@
-import * as stylex from '@stylexjs/stylex'
-import type { Metadata } from 'next'
-import { getTranslations, setRequestLocale } from 'next-intl/server'
+import  { type Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
-import { AdjacentNav } from '~/components/molecules/adjacent-nav'
-import { ArticleHeader } from '~/components/organisms/article-header'
-import { BackLink } from '~/components/molecules/back-link'
+import * as stylex from '@stylexjs/stylex'
+import { getTranslations } from 'next-intl/server'
+
 import { Container } from '~/components/atoms/container'
-import { Mdx } from '~/components/organisms/mdx'
 import { Prose } from '~/components/atoms/prose'
 import { ReadingProgress } from '~/components/atoms/reading-progress'
+import { AdjacentNav } from '~/components/molecules/adjacent-nav'
+import { BackLink } from '~/components/molecules/back-link'
 import { Stat } from '~/components/molecules/stat'
 import { TagList } from '~/components/molecules/tag-list'
 import { WorkDiagram } from '~/components/molecules/work-diagram'
-import { site } from '~/config/site'
-import type { Locale } from '~/i18n/routing'
-import { slugParams, getAdjacent, getProject, getProjectEntries, localesFor } from '~/lib/content'
-import { localizedAlternates, localizedUrl } from '~/lib/seo'
+import { ArticleHeader } from '~/components/organisms/article-header'
+import { Mdx } from '~/components/organisms/mdx'
 
+import { site } from '~/config/site'
+import  { type Locale } from '~/i18n/routing'
+import { getAdjacent, getProject, getProjectEntries, localesFor, slugParams } from '~/lib/content'
+import { localizedAlternates, localizedUrl } from '~/lib/seo'
 import { color, font, fontSize, motion, space } from '~/styles/tokens.stylex'
 
 const styles = stylex.create({
+  link: {
+    alignItems: 'center',
+    color: { ':hover': color.accent, default: color.fgMuted },
+    display: 'inline-flex',
+    gap: space.x1,
+    transitionDuration: motion.fast,
+    transitionProperty: 'color',
+    transitionTimingFunction: motion.ease
+  },
   page: { paddingBlock: space.x16 },
   sideMeta: {
+    alignItems: 'center',
+    color: color.fgSubtle,
     display: 'flex',
     flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: space.x4,
     fontFamily: font.mono,
     fontSize: fontSize.xs,
-    color: color.fgSubtle
-  },
-  link: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: space.x1,
-    color: { default: color.fgMuted, ':hover': color.accent },
-    transitionProperty: 'color',
-    transitionDuration: motion.fast,
-    transitionTimingFunction: motion.ease
+    gap: space.x4
   }
 })
 
@@ -51,37 +52,39 @@ export async function generateMetadata({
 }: {
   params: Promise<{ locale: Locale; slug: string }>
 }): Promise<Metadata> {
-  const { locale, slug } = await params
-  const entry = getProject(locale, slug)
-  if (!entry) return {}
+  const { locale, slug } = await params,
+    entry = getProject(locale, slug)
+  if (!entry) {
+    return {}
+  }
 
   const translated = localesFor('projects', slug)
   return {
-    title: entry.title,
-    description: entry.description,
     alternates: localizedAlternates(locale, entry.permalink, translated),
+    description: entry.description,
     openGraph: {
-      type: 'article',
-      title: entry.title,
-      description: entry.description,
-      url: localizedUrl(locale, entry.permalink),
       authors: [site.name],
-      tags: entry.tags
+      description: entry.description,
+      tags: entry.tags,
+      title: entry.title,
+      type: 'article',
+      url: localizedUrl(locale, entry.permalink)
     },
-    twitter: { card: 'summary_large_image', title: entry.title, description: entry.description }
+    title: entry.title,
+    twitter: { card: 'summary_large_image', description: entry.description, title: entry.title }
   }
 }
 
 export default async function ProjectDetailPage({ params }: { params: Promise<{ locale: Locale; slug: string }> }) {
-  const { locale, slug } = await params
-  setRequestLocale(locale)
+  const { locale, slug } = await params,
+    entry = getProject(locale, slug)
+  if (!entry) {
+    notFound()
+  }
 
-  const entry = getProject(locale, slug)
-  if (!entry) notFound()
-
-  const t = await getTranslations({ locale, namespace: 'projects' })
-  const { prev, next } = getAdjacent(getProjectEntries(locale), entry.slug)
-  const isContribution = entry.kind === 'contribution'
+  const t = await getTranslations({ locale, namespace: 'projects' }),
+    { prev, next } = getAdjacent(getProjectEntries(locale), entry.slug),
+    isContribution = entry.kind === 'contribution'
 
   return (
     <article {...stylex.props(styles.page)}>

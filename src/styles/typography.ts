@@ -18,64 +18,21 @@ import { font, fontSize, fontWeight, letterSpacing, lineHeight } from '~/styles/
  * and anything that should read as data rather than prose.
  */
 export const text = stylex.create({
-  /** The one-per-page statement. Fluid, because it is the only type that needs to be. */
-  display: {
-    fontFamily: font.display,
-    fontSize: 'clamp(2.5rem, 7vw, 4.5rem)',
-    fontWeight: fontWeight.regular,
-    lineHeight: lineHeight.tight,
-    letterSpacing: letterSpacing.tighter
-  },
-
-  heading1: {
-    fontFamily: font.display,
-    fontSize: { default: 'clamp(2.125rem, 6vw, 3.5rem)' },
-    fontWeight: fontWeight.regular,
-    lineHeight: lineHeight.tight,
-    letterSpacing: letterSpacing.tighter
-  },
-
-  heading2: {
-    fontFamily: font.display,
-    fontSize: { default: fontSize.xl3, [media.sm]: fontSize.xl2 },
-    fontWeight: fontWeight.regular,
-    lineHeight: lineHeight.snug,
-    letterSpacing: letterSpacing.tighter
-  },
-
-  heading3: {
-    fontFamily: font.display,
-    fontSize: { default: fontSize.xl, [media.sm]: fontSize.lg },
-    fontWeight: fontWeight.regular,
-    lineHeight: lineHeight.snug,
-    letterSpacing: letterSpacing.tight
-  },
-
-  /** Small mono label above a heading. Uppercase and widely tracked. */
-  eyebrow: {
-    fontFamily: font.mono,
-    fontSize: fontSize.xs,
-    fontWeight: fontWeight.regular,
-    lineHeight: lineHeight.normal,
-    letterSpacing: letterSpacing.wider,
-    textTransform: 'uppercase'
-  },
-
   /** Default reading text. */
   body: {
     fontFamily: font.body,
     fontSize: fontSize.md,
     fontWeight: fontWeight.regular,
-    lineHeight: lineHeight.relaxed,
-    letterSpacing: letterSpacing.normal
+    letterSpacing: letterSpacing.normal,
+    lineHeight: lineHeight.relaxed
   },
 
   bodySmall: {
     fontFamily: font.body,
     fontSize: fontSize.base,
     fontWeight: fontWeight.regular,
-    lineHeight: lineHeight.normal,
-    letterSpacing: letterSpacing.normal
+    letterSpacing: letterSpacing.normal,
+    lineHeight: lineHeight.normal
   },
 
   /** Secondary detail: dates, counts, footnotes. */
@@ -83,18 +40,8 @@ export const text = stylex.create({
     fontFamily: font.mono,
     fontSize: fontSize.xs,
     fontWeight: fontWeight.regular,
-    lineHeight: lineHeight.normal,
-    letterSpacing: letterSpacing.wide
-  },
-
-  /** Names a value — a definition term, a field label, a stat's unit. */
-  label: {
-    fontFamily: font.mono,
-    fontSize: fontSize.xs2,
-    fontWeight: fontWeight.medium,
-    lineHeight: lineHeight.normal,
-    letterSpacing: letterSpacing.wider,
-    textTransform: 'uppercase'
+    letterSpacing: letterSpacing.wide,
+    lineHeight: lineHeight.normal
   },
 
   /** Inline code and anything that is literally a string of code. */
@@ -102,8 +49,61 @@ export const text = stylex.create({
     fontFamily: font.mono,
     fontSize: fontSize.sm,
     fontWeight: fontWeight.regular,
+    letterSpacing: letterSpacing.normal,
+    lineHeight: lineHeight.normal
+  },
+
+  /** The one-per-page statement. Fluid, because it is the only type that needs to be. */
+  display: {
+    fontFamily: font.display,
+    fontSize: 'clamp(2.5rem, 7vw, 4.5rem)',
+    fontWeight: fontWeight.regular,
+    letterSpacing: letterSpacing.tighter,
+    lineHeight: lineHeight.tight
+  },
+
+  /** Small mono label above a heading. Uppercase and widely tracked. */
+  eyebrow: {
+    fontFamily: font.mono,
+    fontSize: fontSize.xs,
+    fontWeight: fontWeight.regular,
+    letterSpacing: letterSpacing.wider,
     lineHeight: lineHeight.normal,
-    letterSpacing: letterSpacing.normal
+    textTransform: 'uppercase'
+  },
+
+  heading1: {
+    fontFamily: font.display,
+    fontSize: { default: 'clamp(2.125rem, 6vw, 3.5rem)' },
+    fontWeight: fontWeight.regular,
+    letterSpacing: letterSpacing.tighter,
+    lineHeight: lineHeight.tight
+  },
+
+  heading2: {
+    fontFamily: font.display,
+    fontSize: { default: fontSize.xl3, [media.sm]: fontSize.xl2 },
+    fontWeight: fontWeight.regular,
+    letterSpacing: letterSpacing.tighter,
+    lineHeight: lineHeight.snug
+  },
+
+  heading3: {
+    fontFamily: font.display,
+    fontSize: { default: fontSize.xl, [media.sm]: fontSize.lg },
+    fontWeight: fontWeight.regular,
+    letterSpacing: letterSpacing.tight,
+    lineHeight: lineHeight.snug
+  },
+
+  /** Names a value — a definition term, a field label, a stat's unit. */
+  label: {
+    fontFamily: font.mono,
+    fontSize: fontSize.xs2,
+    fontWeight: fontWeight.medium,
+    letterSpacing: letterSpacing.wider,
+    lineHeight: lineHeight.normal,
+    textTransform: 'uppercase'
   },
 
   /** A larger serif lead paragraph, for page intros. */
@@ -111,8 +111,8 @@ export const text = stylex.create({
     fontFamily: font.body,
     fontSize: fontSize.lg,
     fontWeight: fontWeight.regular,
-    lineHeight: lineHeight.relaxed,
-    letterSpacing: letterSpacing.normal
+    letterSpacing: letterSpacing.normal,
+    lineHeight: lineHeight.relaxed
   }
 })
 

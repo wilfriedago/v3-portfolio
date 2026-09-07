@@ -1,12 +1,12 @@
 'use client'
 
+import  { type MouseEvent } from 'react'
+
 import * as stylex from '@stylexjs/stylex'
 import { useTranslations } from 'next-intl'
-import type { MouseEvent } from 'react'
 
 import { Link } from '~/i18n/navigation'
-
-import type { Project } from '~/lib/content'
+import  { type Project } from '~/lib/content'
 import { media } from '~/styles/media.stylex'
 import {
   color,
@@ -23,18 +23,18 @@ import {
 
 const styles = stylex.create({
   card: {
-    position: 'relative',
+    backgroundColor: { ':hover': color.surfaceRaised, default: color.surface },
+    borderColor: { ':hover': color.borderAccent, default: color.border },
+    borderRadius: radius.lg,
+    borderStyle: 'solid',
+    borderWidth: '1px',
+    boxShadow: { ':hover': shadow.md, default: 'none' },
     display: 'flex',
     flexDirection: 'column',
     padding: { default: space.x6, [media.sm]: space.x5 },
-    borderWidth: '1px',
-    borderStyle: 'solid',
-    borderColor: { default: color.border, ':hover': color.borderAccent },
-    borderRadius: radius.lg,
-    backgroundColor: { default: color.surface, ':hover': color.surfaceRaised },
-    boxShadow: { default: 'none', ':hover': shadow.md },
-    transitionProperty: 'background-color, border-color, box-shadow',
+    position: 'relative',
     transitionDuration: motion.base,
+    transitionProperty: 'background-color, border-color, box-shadow',
     transitionTimingFunction: motion.ease
   },
   compact: {
@@ -45,113 +45,113 @@ const styles = stylex.create({
    * the tag and action links above it stay independently clickable.
    */
   cardLink: {
-    position: 'absolute',
+    borderRadius: radius.lg,
     inset: 0,
-    zIndex: 0,
-    borderRadius: radius.lg
+    position: 'absolute',
+    zIndex: 0
   },
   meta: {
-    position: 'relative',
-    zIndex: 1,
+    alignItems: 'center',
+    color: color.fgSubtle,
     display: 'flex',
     flexWrap: 'wrap',
-    alignItems: 'center',
-    gap: space.x3,
     fontFamily: font.mono,
     fontSize: fontSize.xs3,
+    gap: space.x3,
     letterSpacing: letterSpacing.wide,
-    textTransform: 'uppercase',
-    color: color.fgSubtle,
     marginBottom: space.x4,
-    pointerEvents: 'none'
+    pointerEvents: 'none',
+    position: 'relative',
+    textTransform: 'uppercase',
+    zIndex: 1
   },
   metaPrimary: {
     color: color.accent
   },
   title: {
-    position: 'relative',
-    zIndex: 1,
+    color: color.fg,
     fontFamily: font.display,
     fontSize: fontSize.xl,
     fontWeight: fontWeight.regular,
-    lineHeight: lineHeight.snug,
     letterSpacing: letterSpacing.tight,
-    color: color.fg,
+    lineHeight: lineHeight.snug,
     marginBottom: space.x2,
-    pointerEvents: 'none'
+    pointerEvents: 'none',
+    position: 'relative',
+    zIndex: 1
   },
   description: {
-    position: 'relative',
-    zIndex: 1,
-    fontSize: fontSize.base,
     color: color.fgMuted,
+    fontSize: fontSize.base,
     marginBottom: space.x5,
-    pointerEvents: 'none'
+    pointerEvents: 'none',
+    position: 'relative',
+    zIndex: 1
   },
   tags: {
-    position: 'relative',
-    zIndex: 1,
     display: 'flex',
     flexWrap: 'wrap',
     gap: space.x2,
     listStyle: 'none',
     margin: 0,
+    marginBottom: space.x5,
     padding: 0,
-    marginBottom: space.x5
+    position: 'relative',
+    zIndex: 1
   },
   tag: {
-    display: 'inline-block',
-    paddingBlock: space.x1,
-    paddingInline: space.x2,
+    backgroundColor: { ':hover': color.accentSurface, default: color.surfaceOverlay },
     borderRadius: radius.sm,
-    backgroundColor: { default: color.surfaceOverlay, ':hover': color.accentSurface },
+    color: { ':hover': color.accent, default: color.fgMuted },
+    display: 'inline-block',
     fontFamily: font.mono,
     fontSize: fontSize.xs3,
-    color: { default: color.fgMuted, ':hover': color.accent },
-    transitionProperty: 'color, background-color',
+    paddingBlock: space.x1,
+    paddingInline: space.x2,
     transitionDuration: motion.fast,
+    transitionProperty: 'color, background-color',
     transitionTimingFunction: motion.ease
   },
   bottom: {
-    position: 'relative',
-    zIndex: 1,
-    marginTop: 'auto',
+    alignItems: 'baseline',
     display: 'flex',
     flexWrap: 'wrap',
-    alignItems: 'baseline',
+    gap: space.x4,
     justifyContent: 'space-between',
-    gap: space.x4
+    marginTop: 'auto',
+    position: 'relative',
+    zIndex: 1
   },
   stat: {
-    display: 'flex',
     alignItems: 'baseline',
+    display: 'flex',
     gap: space.x2,
     pointerEvents: 'none'
   },
   statNumber: {
+    color: color.accent,
     fontFamily: font.display,
-    fontSize: fontSize.xl,
-    color: color.accent
+    fontSize: fontSize.xl
   },
   statLabel: {
+    color: color.fgSubtle,
     fontFamily: font.mono,
-    fontSize: fontSize.xs3,
-    color: color.fgSubtle
+    fontSize: fontSize.xs3
   },
   actions: {
     display: 'flex',
     flexWrap: 'wrap',
-    gap: space.x4,
     fontFamily: font.mono,
-    fontSize: fontSize.xs
+    fontSize: fontSize.xs,
+    gap: space.x4
   },
   action: {
-    display: 'inline-flex',
     alignItems: 'center',
+    color: { ':hover': color.accent, default: color.fgMuted },
+    display: 'inline-flex',
     gap: space.x1,
-    color: { default: color.fgMuted, ':hover': color.accent },
-    transitionProperty: 'color',
     transitionDuration: motion.fast,
+    transitionProperty: 'color',
     transitionTimingFunction: motion.ease
   }
 })
@@ -168,28 +168,27 @@ function stopPropagation(event: MouseEvent) {
 
 export function ProjectCard({ project, compact = false }: ProjectCardProps) {
   const {
-    permalink,
-    title,
-    description,
-    kind,
-    year,
-    tags,
-    link,
-    repo,
-    liveUrl,
-    liveLabel,
-    upstream,
-    prUrl,
-    prNumber,
-    status,
-    stat
-  } = project
-
-  const t = useTranslations('projects')
-  const isContribution = kind === 'contribution'
-  const primaryHref = isContribution ? (prUrl ?? link) : (repo ?? link)
-  const primaryLabel = isContribution ? t('viewPr') : t('viewRepo')
-  const headerLabel = isContribution && upstream ? upstream : t(`kind.${kind}`)
+      permalink,
+      title,
+      description,
+      kind,
+      year,
+      tags,
+      link,
+      repo,
+      liveUrl,
+      liveLabel,
+      upstream,
+      prUrl,
+      prNumber,
+      status,
+      stat
+    } = project,
+    t = useTranslations('projects'),
+    isContribution = kind === 'contribution',
+    primaryHref = isContribution ? (prUrl ?? link) : (repo ?? link),
+    primaryLabel = isContribution ? t('viewPr') : t('viewRepo'),
+    headerLabel = isContribution && upstream ? upstream : t(`kind.${kind}`)
 
   return (
     <article {...stylex.props(styles.card, compact && styles.compact)}>

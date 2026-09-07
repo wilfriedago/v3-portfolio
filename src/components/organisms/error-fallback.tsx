@@ -16,54 +16,54 @@ import {
 } from '~/styles/tokens.stylex'
 
 const styles = stylex.create({
-  shell: {
-    minHeight: '100svh',
-    display: 'grid',
-    placeItems: 'center',
-    padding: space.x8
+  button: {
+    backgroundColor: { ':hover': color.accentHover, default: color.accent },
+    borderRadius: radius.sm,
+    color: color.fgOnAccent,
+    fontFamily: font.mono,
+    fontSize: fontSize.sm,
+    fontWeight: fontWeight.medium,
+    paddingBlock: space.x3,
+    paddingInline: space.x5,
+    transitionDuration: motion.fast,
+    transitionProperty: 'background-color',
+    transitionTimingFunction: motion.ease
   },
   card: {
-    width: 'min(100%, 560px)',
-    padding: space.x10,
     backgroundColor: color.surface,
-    borderWidth: '1px',
-    borderStyle: 'solid',
     borderColor: color.border,
-    borderRadius: radius.lg
+    borderRadius: radius.lg,
+    borderStyle: 'solid',
+    borderWidth: '1px',
+    padding: space.x10,
+    width: 'min(100%, 560px)'
   },
   eyebrow: {
+    color: color.error,
     fontFamily: font.mono,
     fontSize: fontSize.xs,
-    color: color.error,
     letterSpacing: letterSpacing.wider,
-    textTransform: 'uppercase',
-    marginBottom: space.x3
-  },
-  title: {
-    fontFamily: font.display,
-    fontWeight: fontWeight.regular,
-    fontSize: 'clamp(28px, 5vw, 42px)',
-    letterSpacing: letterSpacing.tighter,
-    lineHeight: lineHeight.tight,
-    color: color.fg,
-    marginBottom: space.x4
+    marginBottom: space.x3,
+    textTransform: 'uppercase'
   },
   message: {
     color: color.fgMuted,
     marginBottom: space.x8
   },
-  button: {
-    fontFamily: font.mono,
-    fontSize: fontSize.sm,
-    fontWeight: fontWeight.medium,
-    color: color.fgOnAccent,
-    backgroundColor: { default: color.accent, ':hover': color.accentHover },
-    borderRadius: radius.sm,
-    paddingBlock: space.x3,
-    paddingInline: space.x5,
-    transitionProperty: 'background-color',
-    transitionDuration: motion.fast,
-    transitionTimingFunction: motion.ease
+  shell: {
+    display: 'grid',
+    minHeight: '100svh',
+    padding: space.x8,
+    placeItems: 'center'
+  },
+  title: {
+    color: color.fg,
+    fontFamily: font.display,
+    fontSize: 'clamp(28px, 5vw, 42px)',
+    fontWeight: fontWeight.regular,
+    letterSpacing: letterSpacing.tighter,
+    lineHeight: lineHeight.tight,
+    marginBottom: space.x4
   }
 })
 
@@ -73,8 +73,8 @@ interface ErrorFallbackProps {
 }
 
 export function ErrorFallback({ error, resetErrorBoundary }: ErrorFallbackProps) {
-  const t = useTranslations('error')
-  const message = error.message || t('fallback')
+  const t = useTranslations('error'),
+    message = error.message || t('fallback')
 
   return (
     <div {...stylex.props(styles.shell)}>

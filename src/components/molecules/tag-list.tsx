@@ -1,6 +1,7 @@
 import * as stylex from '@stylexjs/stylex'
 
 import { Badge } from '~/components/atoms/badge'
+
 import { space } from '~/styles/tokens.stylex'
 
 const styles = stylex.create({
@@ -24,7 +25,9 @@ interface TagListProps {
 
 /** Filter-linked tags, used on both index cards and detail headers. */
 export function TagList({ tags, hrefFor, prefix = '' }: TagListProps) {
-  if (tags.length === 0) return null
+  if (tags.length === 0) {
+    return null
+  }
 
   return (
     <ul {...stylex.props(styles.list)}>

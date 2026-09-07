@@ -1,49 +1,51 @@
+import  { type ReactNode } from 'react'
+
 import * as stylex from '@stylexjs/stylex'
-import type { ReactNode } from 'react'
 
 import { Text } from '~/components/atoms/text'
+
 import { media } from '~/styles/media.stylex'
 import { color, radius, space } from '~/styles/tokens.stylex'
 
 const styles = stylex.create({
-  header: {
-    marginBottom: space.x12,
-    paddingBottom: space.x8,
-    borderBottomWidth: '1px',
-    borderBottomStyle: 'solid',
-    borderBottomColor: color.border
-  },
-  eyebrow: {
-    color: color.accent,
-    marginBottom: space.x4
-  },
-  title: {
-    color: color.fg,
-    marginBottom: space.x5
-  },
   description: {
     color: color.fgMuted,
     maxWidth: '62ch'
   },
   diagram: {
-    marginTop: space.x8,
-    padding: space.x6,
-    borderRadius: radius.lg,
-    borderWidth: '1px',
-    borderStyle: 'solid',
+    backgroundColor: color.bgSubtle,
     borderColor: color.border,
-    backgroundColor: color.bgSubtle
+    borderRadius: radius.lg,
+    borderStyle: 'solid',
+    borderWidth: '1px',
+    marginTop: space.x8,
+    padding: space.x6
+  },
+  eyebrow: {
+    color: color.accent,
+    marginBottom: space.x4
+  },
+  header: {
+    borderBottomColor: color.border,
+    borderBottomStyle: 'solid',
+    borderBottomWidth: '1px',
+    marginBottom: space.x12,
+    paddingBottom: space.x8
   },
   meta: {
-    marginTop: space.x8,
+    alignItems: { default: 'center', [media.md]: 'flex-start' },
     display: 'flex',
     flexDirection: { default: 'row', [media.md]: 'column' },
-    alignItems: { default: 'center', [media.md]: 'flex-start' },
+    gap: space.x5,
     justifyContent: 'space-between',
-    gap: space.x5
+    marginTop: space.x8
   },
   stat: {
     marginTop: space.x8
+  },
+  title: {
+    color: color.fg,
+    marginBottom: space.x5
   }
 })
 

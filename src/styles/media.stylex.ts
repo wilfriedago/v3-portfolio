@@ -11,9 +11,9 @@ import * as stylex from '@stylexjs/stylex'
  *   fontSize: { default: fontSize.xl3, [media.sm]: fontSize.xl2 }
  */
 export const media = stylex.defineConsts({
-  sm: '@media (max-width: 640px)',
-  md: '@media (max-width: 900px)',
-  lg: '@media (max-width: 1120px)',
   hover: '@media (hover: hover)',
-  reducedMotion: '@media (prefers-reduced-motion: reduce)'
+  lg: '@media (max-width: 1120px)',
+  md: '@media (max-width: 900px)',
+  reducedMotion: '@media (prefers-reduced-motion: reduce)',
+  sm: '@media (max-width: 640px)'
 })

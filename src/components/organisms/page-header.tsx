@@ -1,29 +1,31 @@
+import  { type ReactNode } from 'react'
+
 import * as stylex from '@stylexjs/stylex'
-import type { ReactNode } from 'react'
 
 import { Text } from '~/components/atoms/text'
+
 import { media } from '~/styles/media.stylex'
 import { color, space } from '~/styles/tokens.stylex'
 
 // Only layout and colour live here; the type comes from the named scale.
 const styles = stylex.create({
-  header: {
-    marginBottom: { default: space.x16, [media.md]: space.x12 }
+  children: {
+    marginTop: space.x8
   },
   eyebrow: {
     color: color.accent,
     marginBottom: space.x4
   },
-  title: {
-    color: color.fg,
-    marginBottom: space.x5
+  header: {
+    marginBottom: { default: space.x16, [media.md]: space.x12 }
   },
   intro: {
     color: color.fgMuted,
     maxWidth: '62ch'
   },
-  children: {
-    marginTop: space.x8
+  title: {
+    color: color.fg,
+    marginBottom: space.x5
   }
 })
 

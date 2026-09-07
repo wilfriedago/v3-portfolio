@@ -7,8 +7,6 @@
     firstname: "Wilfried Kirin",
     lastname: "AGO",
     positions: ("Full Stack Software Engineer",),
-    // Icons mirror the legacy \faEnvelope[regular] / \faPhone* / \faLink /
-    // \faLinkedinIn / \faGithub, including their \small and \footnotesize sizes.
     custom: (
       (
         icon: "envelope",
@@ -17,14 +15,11 @@
       ),
       (
         icon: "phone",
-        solid: true,
-        size: 8pt,
         text: "+229 01 62 00 09 75",
         link: "tel:+2290162000975",
       ),
       (
         icon: "link",
-        solid: true,
         text: "wilfriedago.me",
         link: "https://wilfriedago.me/about",
       ),
@@ -40,6 +35,11 @@
       ),
     ),
   ),
+  description: "Resume of Wilfried Kirin AGO",
+  date: "August 2026",
+  language: "en",
+  accent-color: accent,
+  paper-size: "us-letter",
   keywords: (
     "Wilfried Kirin AGO",
     "Resume",
@@ -62,11 +62,6 @@
     "Cotonou",
     "Benin",
   ),
-  description: "Resume of Wilfried Kirin AGO",
-  date: "August 2026",
-  language: "en",
-  accent-color: accent,
-  paper-size: "us-letter",
   font: font-sans,
 )
 

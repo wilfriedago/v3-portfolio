@@ -1,23 +1,24 @@
-import * as stylex from '@stylexjs/stylex'
-import type { Metadata } from 'next'
-import { getTranslations, setRequestLocale } from 'next-intl/server'
+import  { type Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
-import { AdjacentNav } from '~/components/molecules/adjacent-nav'
-import { ArticleHeader } from '~/components/organisms/article-header'
-import { BackLink } from '~/components/molecules/back-link'
+import * as stylex from '@stylexjs/stylex'
+import { getTranslations } from 'next-intl/server'
+
 import { Container } from '~/components/atoms/container'
-import { Mdx } from '~/components/organisms/mdx'
 import { Prose } from '~/components/atoms/prose'
 import { ReadingProgress } from '~/components/atoms/reading-progress'
+import { AdjacentNav } from '~/components/molecules/adjacent-nav'
+import { BackLink } from '~/components/molecules/back-link'
 import { Stat } from '~/components/molecules/stat'
 import { TagList } from '~/components/molecules/tag-list'
 import { WorkDiagram } from '~/components/molecules/work-diagram'
-import { site } from '~/config/site'
-import type { Locale } from '~/i18n/routing'
-import { slugParams, getAdjacent, getWork, getWorkEntries, localesFor } from '~/lib/content'
-import { localizedAlternates, localizedUrl } from '~/lib/seo'
+import { ArticleHeader } from '~/components/organisms/article-header'
+import { Mdx } from '~/components/organisms/mdx'
 
+import { site } from '~/config/site'
+import  { type Locale } from '~/i18n/routing'
+import { getAdjacent, getWork, getWorkEntries, localesFor, slugParams } from '~/lib/content'
+import { localizedAlternates, localizedUrl } from '~/lib/seo'
 import { space } from '~/styles/tokens.stylex'
 
 const styles = stylex.create({
@@ -33,36 +34,38 @@ export async function generateMetadata({
 }: {
   params: Promise<{ locale: Locale; slug: string }>
 }): Promise<Metadata> {
-  const { locale, slug } = await params
-  const entry = getWork(locale, slug)
-  if (!entry) return {}
+  const { locale, slug } = await params,
+    entry = getWork(locale, slug)
+  if (!entry) {
+    return {}
+  }
 
   const translated = localesFor('work', slug)
   return {
-    title: entry.title,
-    description: entry.description,
     alternates: localizedAlternates(locale, entry.permalink, translated),
+    description: entry.description,
     openGraph: {
-      type: 'article',
-      title: entry.title,
+      authors: [site.name],
       description: entry.description,
-      url: localizedUrl(locale, entry.permalink),
       publishedTime: entry.date,
-      authors: [site.name]
+      title: entry.title,
+      type: 'article',
+      url: localizedUrl(locale, entry.permalink)
     },
-    twitter: { card: 'summary_large_image', title: entry.title, description: entry.description }
+    title: entry.title,
+    twitter: { card: 'summary_large_image', description: entry.description, title: entry.title }
   }
 }
 
 export default async function WorkDetailPage({ params }: { params: Promise<{ locale: Locale; slug: string }> }) {
-  const { locale, slug } = await params
-  setRequestLocale(locale)
+  const { locale, slug } = await params,
+    entry = getWork(locale, slug)
+  if (!entry) {
+    notFound()
+  }
 
-  const entry = getWork(locale, slug)
-  if (!entry) notFound()
-
-  const t = await getTranslations({ locale, namespace: 'work' })
-  const { prev, next } = getAdjacent(getWorkEntries(locale), entry.slug)
+  const t = await getTranslations({ locale, namespace: 'work' }),
+    { prev, next } = getAdjacent(getWorkEntries(locale), entry.slug)
 
   return (
     <article {...stylex.props(styles.page)}>

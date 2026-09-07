@@ -7,8 +7,8 @@ import { buildWritingFeed } from '~/lib/feed'
 export function GET(): Response {
   return new Response(buildWritingFeed().rss2(), {
     headers: {
-      'Content-Type': 'application/rss+xml; charset=utf-8',
-      'Cache-Control': 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400'
+      'Cache-Control': 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400',
+      'Content-Type': 'application/rss+xml; charset=utf-8'
     }
   })
 }

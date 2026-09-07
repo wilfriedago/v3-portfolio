@@ -1,20 +1,21 @@
+import  { type ReactNode } from 'react'
+
 import * as stylex from '@stylexjs/stylex'
-import type { ReactNode } from 'react'
 
 import { layout, space } from '~/styles/tokens.stylex'
 
 const styles = stylex.create({
   container: {
-    width: '100%',
-    maxWidth: layout.maxWidth,
     marginInline: 'auto',
-    paddingInline: layout.gutter
-  },
-  narrow: {
-    maxWidth: layout.proseWidth
+    maxWidth: layout.maxWidth,
+    paddingInline: layout.gutter,
+    width: '100%'
   },
   flush: {
     paddingInline: space.none
+  },
+  narrow: {
+    maxWidth: layout.proseWidth
   }
 })
 

@@ -1,5 +1,4 @@
-import { describe, expect, it } from 'vitest'
-
+import { describe, expect, it } from 'vitest';
 import { site } from '~/config/site'
 import { routing } from '~/i18n/routing'
 import { getWritingEntries } from '~/lib/content'
@@ -9,8 +8,8 @@ const entries = getWritingEntries(routing.defaultLocale)
 
 describe('writing feed', () => {
   it('emits well-formed RSS', () => {
-    const xml = buildWritingFeed().rss2()
-    const doc = new DOMParser().parseFromString(xml, 'application/xml')
+    const xml = buildWritingFeed().rss2(),
+      doc = new DOMParser().parseFromString(xml, 'application/xml')
     expect(doc.querySelector('parsererror')).toBeNull()
     expect(doc.documentElement.tagName).toBe('rss')
   })
@@ -23,8 +22,8 @@ describe('writing feed', () => {
   })
 
   it('includes every published entry, with absolute links', () => {
-    const doc = new DOMParser().parseFromString(buildWritingFeed().rss2(), 'application/xml')
-    const items = [...doc.querySelectorAll('item')]
+    const doc = new DOMParser().parseFromString(buildWritingFeed().rss2(), 'application/xml'),
+      items = [...doc.querySelectorAll('item')]
     expect(items).toHaveLength(entries.length)
 
     for (const item of items) {
@@ -35,10 +34,10 @@ describe('writing feed', () => {
   })
 
   it('is the default locale only, so subscribers get one canonical feed', () => {
-    const doc = new DOMParser().parseFromString(buildWritingFeed().rss2(), 'application/xml')
-    const titles = [...doc.querySelectorAll('item > title')].map((n) => n.textContent)
-    // The French translation shares a slug but has a different title.
-    const frenchTitles = getWritingEntries('fr').map((e) => e.title)
+    const doc = new DOMParser().parseFromString(buildWritingFeed().rss2(), 'application/xml'),
+      titles = [...doc.querySelectorAll('item > title')].map((n) => n.textContent),
+      // The French translation shares a slug but has a different title.
+      frenchTitles = getWritingEntries('fr').map((e) => e.title)
     for (const french of frenchTitles) {
       expect(titles).not.toContain(french)
     }

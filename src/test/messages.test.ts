@@ -1,5 +1,4 @@
-import { describe, expect, it } from 'vitest'
-
+import { describe, expect, it } from 'vitest';
 import de from '../../messages/de.json'
 import en from '../../messages/en.json'
 import fr from '../../messages/fr.json'
@@ -20,7 +19,7 @@ describe('message catalogues', () => {
     ['fr', fr],
     ['de', de]
   ])('%s has exactly the same keys as en', (_name, catalogue) => {
-    expect(keysOf(catalogue as Messages).toSorted()).toEqual(base)
+    expect(keysOf(catalogue as Messages).toSorted()).toStrictEqual(base)
   })
 
   it.each([
@@ -29,6 +28,6 @@ describe('message catalogues', () => {
     ['de', de]
   ])('%s has no empty strings', (_name, catalogue) => {
     const empty = Object.entries(catalogue as Messages).filter(([, v]) => v === '')
-    expect(empty).toEqual([])
+    expect(empty).toStrictEqual([])
   })
 })

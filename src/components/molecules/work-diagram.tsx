@@ -1,51 +1,52 @@
-import * as stylex from '@stylexjs/stylex'
 import { Fragment } from 'react'
+
+import * as stylex from '@stylexjs/stylex'
 
 import { color, font, fontSize, radius, space } from '~/styles/tokens.stylex'
 
 const styles = stylex.create({
+  caption: {
+    borderColor: color.border,
+    borderRadius: radius.sm,
+    borderStyle: 'dashed',
+    borderWidth: '1px',
+    color: color.fgSubtle,
+    fontFamily: font.mono,
+    fontSize: fontSize.xs4,
+    marginTop: space.x1,
+    paddingBlock: space.x2,
+    paddingInline: space.x3,
+    textAlign: 'center'
+  },
   diagram: {
-    width: '100%',
+    alignItems: 'center',
     display: 'flex',
     flexDirection: 'column',
-    alignItems: 'center',
-    gap: space.x3
+    gap: space.x3,
+    width: '100%'
   },
   flow: {
-    display: 'flex',
     alignItems: 'center',
-    justifyContent: 'center',
+    display: 'flex',
     flexWrap: 'wrap',
-    gap: space.x2,
     fontFamily: font.mono,
-    fontSize: fontSize.xs3
+    fontSize: fontSize.xs3,
+    gap: space.x2,
+    justifyContent: 'center'
   },
   node: {
-    paddingBlock: space.x1,
-    paddingInline: space.x2,
-    borderWidth: '1px',
-    borderStyle: 'solid',
+    backgroundColor: color.accentSurface,
     borderColor: color.accentBorder,
     borderRadius: radius.sm,
-    backgroundColor: color.accentSurface,
+    borderStyle: 'solid',
+    borderWidth: '1px',
     color: color.accent,
+    paddingBlock: space.x1,
+    paddingInline: space.x2,
     whiteSpace: 'nowrap'
   },
   separator: {
     color: color.fgSubtle
-  },
-  caption: {
-    marginTop: space.x1,
-    paddingBlock: space.x2,
-    paddingInline: space.x3,
-    borderWidth: '1px',
-    borderStyle: 'dashed',
-    borderColor: color.border,
-    borderRadius: radius.sm,
-    fontFamily: font.mono,
-    fontSize: fontSize.xs4,
-    color: color.fgSubtle,
-    textAlign: 'center'
   }
 })
 
@@ -58,7 +59,9 @@ export interface WorkDiagramProps {
 
 /** A compact flow sketch used as the visual on work and project cards. */
 export function WorkDiagram({ nodes, separator = '→', separators, caption }: WorkDiagramProps) {
-  if (nodes.length === 0) return null
+  if (nodes.length === 0) {
+    return null
+  }
 
   return (
     <div aria-hidden="true" {...stylex.props(styles.diagram)}>

@@ -1,5 +1,6 @@
+import  { type MouseEventHandler, type ReactNode } from 'react'
+
 import * as stylex from '@stylexjs/stylex'
-import type { MouseEventHandler, ReactNode } from 'react'
 
 import { Link } from '~/i18n/navigation'
 import { button, motion } from '~/styles/tokens.stylex'
@@ -22,42 +23,42 @@ const styles = stylex.create({
     transitionDuration: motion.fast,
     transitionTimingFunction: motion.ease,
     // Pressing gives a little; hovering does not move the target under the
-    // cursor, which would make a row of buttons feel unstable.
-    transform: { default: 'none', ':active': 'translateY(1px)' }
+    // Cursor, which would make a row of buttons feel unstable.
+    transform: { ':active': 'translateY(1px)', default: 'none' }
   },
 
   // ---- Sizes ----
-  sm: { height: button.heightSm, paddingInline: button.paddingInlineSm, fontSize: button.fontSizeSm },
+  sm: { fontSize: button.fontSizeSm, height: button.heightSm, paddingInline: button.paddingInlineSm },
   md: { height: button.heightMd, paddingInline: button.paddingInlineMd },
   lg: { height: button.heightLg, paddingInline: button.paddingInlineLg },
 
   // ---- Variants ----
   primary: {
-    backgroundColor: { default: button.primaryBg, ':hover': button.primaryBgHover },
-    borderColor: { default: button.primaryBorder, ':hover': button.primaryBorderHover },
+    backgroundColor: { ':hover': button.primaryBgHover, default: button.primaryBg },
+    borderColor: { ':hover': button.primaryBorderHover, default: button.primaryBorder },
     color: button.primaryFg
   },
   secondary: {
-    backgroundColor: { default: button.secondaryBg, ':hover': button.secondaryBgHover },
-    borderColor: { default: button.secondaryBorder, ':hover': button.secondaryBorderHover },
+    backgroundColor: { ':hover': button.secondaryBgHover, default: button.secondaryBg },
+    borderColor: { ':hover': button.secondaryBorderHover, default: button.secondaryBorder },
     color: button.secondaryFg
   },
   outline: {
-    backgroundColor: { default: button.outlineBg, ':hover': button.outlineBgHover },
-    borderColor: { default: button.outlineBorder, ':hover': button.outlineBorderHover },
+    backgroundColor: { ':hover': button.outlineBgHover, default: button.outlineBg },
+    borderColor: { ':hover': button.outlineBorderHover, default: button.outlineBorder },
     color: button.outlineFg
   },
   ghost: {
-    backgroundColor: { default: button.ghostBg, ':hover': button.ghostBgHover },
+    backgroundColor: { ':hover': button.ghostBgHover, default: button.ghostBg },
     borderColor: button.ghostBorder,
-    color: { default: button.ghostFg, ':hover': button.ghostFgHover }
+    color: { ':hover': button.ghostFgHover, default: button.ghostFg }
   },
 
   fullWidth: { width: '100%' },
 
   disabled: {
     // `:disabled` never matches an anchor, so the state is styled from the class
-    // and announced with aria-disabled.
+    // And announced with aria-disabled.
     opacity: 'var(--disabled-opacity)',
     cursor: 'not-allowed',
     pointerEvents: 'none'
@@ -113,22 +114,21 @@ export type ButtonProps = ActionProps | LinkProps
  * it when something concrete needs it.
  */
 export function Button(props: ButtonProps) {
-  const { variant = 'primary', size = 'md', fullWidth = false, disabled = false, children, label, sx } = props
-
-  const applied = stylex.props(
-    styles.base,
-    styles[size],
-    styles[variant],
-    fullWidth && styles.fullWidth,
-    disabled && styles.disabled,
-    sx
-  )
+  const { variant = 'primary', size = 'md', fullWidth = false, disabled = false, children, label, sx } = props,
+    applied = stylex.props(
+      styles.base,
+      styles[size],
+      styles[variant],
+      fullWidth && styles.fullWidth,
+      disabled && styles.disabled,
+      sx
+    )
 
   if (props.href !== undefined) {
     const shared = {
-      'aria-label': label,
-      'aria-disabled': disabled || undefined,
       'aria-current': props.current ? ('true' as const) : undefined,
+      'aria-disabled': disabled || undefined,
+      'aria-label': label,
       ...applied
     }
 

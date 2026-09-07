@@ -1,51 +1,51 @@
+import  { type ReactNode } from 'react'
+
 import * as stylex from '@stylexjs/stylex'
-import type { ReactNode } from 'react'
 
 import { media } from '~/styles/media.stylex'
 import { color, font, fontSize, letterSpacing, lineHeight, radius, space } from '~/styles/tokens.stylex'
 
 const pulse = stylex.keyframes({
-  '0%, 100%': { opacity: 1 },
-  '50%': { opacity: 0.35 }
-})
-
-const styles = stylex.create({
-  card: {
-    width: '100%',
-    maxWidth: '360px',
-    padding: space.x5,
-    backgroundColor: color.surface,
-    borderWidth: '1px',
-    borderStyle: 'solid',
-    borderColor: color.border,
-    borderRadius: radius.lg
-  },
-  label: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: space.x2,
-    fontFamily: font.mono,
-    fontSize: fontSize.xs3,
-    letterSpacing: letterSpacing.wider,
-    textTransform: 'uppercase',
-    color: color.fgSubtle,
-    marginBottom: space.x3
-  },
-  dot: {
-    width: '6px',
-    height: '6px',
-    borderRadius: radius.full,
-    backgroundColor: color.accent,
-    animationName: { default: pulse, [media.reducedMotion]: 'none' },
-    animationDuration: '2s',
-    animationIterationCount: 'infinite'
-  },
-  body: {
-    color: color.fg,
-    fontSize: fontSize.base,
-    lineHeight: lineHeight.normal
-  }
-})
+    '0%, 100%': { opacity: 1 },
+    '50%': { opacity: 0.35 }
+  }),
+  styles = stylex.create({
+    body: {
+      color: color.fg,
+      fontSize: fontSize.base,
+      lineHeight: lineHeight.normal
+    },
+    card: {
+      backgroundColor: color.surface,
+      borderColor: color.border,
+      borderRadius: radius.lg,
+      borderStyle: 'solid',
+      borderWidth: '1px',
+      maxWidth: '360px',
+      padding: space.x5,
+      width: '100%'
+    },
+    dot: {
+      animationDuration: '2s',
+      animationIterationCount: 'infinite',
+      animationName: { default: pulse, [media.reducedMotion]: 'none' },
+      backgroundColor: color.accent,
+      borderRadius: radius.full,
+      height: '6px',
+      width: '6px'
+    },
+    label: {
+      alignItems: 'center',
+      color: color.fgSubtle,
+      display: 'flex',
+      fontFamily: font.mono,
+      fontSize: fontSize.xs3,
+      gap: space.x2,
+      letterSpacing: letterSpacing.wider,
+      marginBottom: space.x3,
+      textTransform: 'uppercase'
+    }
+  })
 
 interface StatusCardProps {
   label: string

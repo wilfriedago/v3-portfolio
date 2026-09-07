@@ -47,9 +47,11 @@
 
   /* ---- Typography ---------------------------------------------------- */
 
-  --font-family-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  --font-family-serif: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
-  --font-family-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* The IBM Plex variables come from next/font — see src/styles/fonts.ts. Each
+     already carries its metric-matched fallback ahead of these stacks. */
+  --font-family-sans: var(--font-ibm-plex-sans), -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-family-serif: var(--font-ibm-plex-serif), Georgia, 'Times New Roman', serif;
+  --font-family-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --font-size-4xs: 0.5625rem; /* 9px — chevrons and micro-labels only */
   --font-size-3xs: 0.625rem; /* 10px */
