@@ -4,7 +4,8 @@ Personal site: work, projects, writing, and the usual `/about`, `/now` and
 `/uses` pages, in English, French and German.
 
 Built with **Next.js 16** (App Router, server components), **StyleX** for
-styling, **Velite** for the content layer, and **next-intl** for i18n.
+styling, **Velite** for the content layer, and **next-intl** for i18n. Set in
+**IBM Plex**.
 
 ## Getting started
 
@@ -56,18 +57,60 @@ surfaced automatically in the nav's Projects dropdown.
 Essays can use the diagram components in `src/components/mdx-diagrams.tsx`
 without importing them — they are provided to MDX automatically.
 
-## Styling
+## Components
 
-Three layers, in order of precedence:
+Atomic design, without `templates` or `pages` — Next layouts and routes already
+fill those roles:
 
-1. `src/styles/theme.css` — **the single source of truth for every design
-   value.** Raw literals live here and nowhere else.
-2. `src/styles/tokens.stylex.ts` — typed StyleX handles onto those values.
-   Import these in components; `stylex.create` fails the build on a token that
-   does not exist.
-3. `src/styles/global.css` and `prose.css` — the reset, document chrome, and
-   MDX prose. These exist because StyleX has no descendant selector by design,
-   and MDX emits bare `h2`/`p`/`pre` elements no component touches.
+- **`atoms/`** — UI primitives: `Button`, `Badge`, `Icon`, `Text`, `Container`,
+  `Prose`, `Monogram`, `PhotoFrame`, `EmptyState`, `ReadingProgress`.
+- **`molecules/`** — small compositions: `TagList`, `FilterBar`, `BackLink`,
+  `AdjacentNav`, `Stat`, `StatusCard`, `WritingItem`, `LanguageSwitcher`.
+- **`organisms/`** — page sections: `Nav`, `Footer`, `Hero`, `Section`,
+  `PageHeader`, `ArticleHeader`, the cards, `Cursor`, `Mdx`.
+
+`analytics.tsx` sits at the root because it renders no UI, and `mdx.tsx` is an
+organism because it composes the diagram organisms — an atom importing an
+organism would invert the layering.
+
+`Button` is the only button: variants `primary` / `secondary` / `outline` /
+`ghost`, sizes `sm` / `md` / `lg`, rendering a `button`, a locale-aware `Link`
+or a plain anchor depending on props. Its prop surface is deliberately narrow
+rather than a DOM passthrough — widen it when something concrete needs it.
+
+## Design tokens
+
+Three layers, each only referencing the one above it:
+
+```
+src/styles/tokens/
+  primitives.css   raw values, named for what they are (--matcha-500)
+  semantics.css    purpose, resolving to primitives (--color-accent)
+  components.css   component-owned values (--button-radius, --nav-item-fg)
+```
+
+Components consume **semantic and component** tokens, never primitives. A
+palette change happens in `primitives.css` alone; a light theme would override
+`semantics.css` and nothing else.
+
+`src/styles/tokens.stylex.ts` exposes typed StyleX handles onto these, named to
+match the semantic layer so the two cannot drift. `stylex.create` fails the
+build on a token that does not exist.
+
+## Typography
+
+`src/styles/typography.ts` defines the scale once as named styles — `display`,
+`heading1`–`heading3`, `eyebrow`, `body`, `bodySmall`, `caption`, `label`,
+`code`, `lead`. Apply a name via the `Text` atom or by spreading the style;
+never respecify size, weight, line height and tracking in a component.
+
+Serif for display and headings, sans for reading, mono for metadata.
+
+## Global stylesheets
+
+`src/styles/global.css` and `prose.css` hold the reset, document chrome and MDX
+prose. They exist because StyleX has no descendant selector by design, and MDX
+emits bare `h2`/`p`/`pre` elements no component touches.
 
 `src/app/globals.css` is the entry point; the `@stylex` directive in it is where
 the compiled atomic CSS is injected.
@@ -95,6 +138,30 @@ also emit `BlogPosting` JSON-LD, and `/about` emits `Person`.
 
 `sitemap.xml`, `robots.txt` and `feed.xml` are generated from the content layer
 and the locale list, so a new entry or translation appears without edits.
+
+## Resume
+
+Typst sources live in `public/resume/` — English, French and German sharing
+`style.typ`. Build them with:
+
+```bash
+pnpm resume:build
+```
+
+That first runs `resume:fonts`, which decompresses the IBM Plex and Font Awesome
+faces out of `node_modules` into a gitignored `.fonts/` cache, because Typst
+reads TTF/OTF and every npm font package ships woff2. **No font file is
+committed.** Builds pass `--ignore-system-fonts` so a machine with IBM Plex
+already installed cannot mask a broken cache.
+
+The compiled PDFs in `public/pdfs/` **are** committed: Typst is not available in
+a Vercel build, so they are deploy artefacts. Rebuild them whenever a `.typ`
+source changes.
+
+Note: the French and German editions run to three pages. IBM Plex Sans is wider
+than the font previously (silently) in use, and those translations are ~15%
+longer than the English. Trimming a few lines from Interests would bring them
+back to two.
 
 ## Deploying
 
