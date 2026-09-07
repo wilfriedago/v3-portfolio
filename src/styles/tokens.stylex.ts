@@ -71,8 +71,8 @@ export const fontSize = stylex.defineVars({
 })
 
 export const fontWeight = stylex.defineVars({
-  medium: 'var(--font-weight-medium)',
   regular: 'var(--font-weight-regular)',
+  medium: 'var(--font-weight-medium)',
   semibold: 'var(--font-weight-semibold)'
 })
 
