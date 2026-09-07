@@ -20,6 +20,7 @@ import { localeTags, routing } from '~/i18n/routing'
 import { type Locale } from '~/i18n/routing'
 import { getLiveProjects } from '~/lib/content'
 import { localizedAlternates, localizedUrl } from '~/lib/seo'
+import { THEME_INIT_SCRIPT } from '~/lib/theme'
 import { fontVariables } from '~/styles/fonts'
 import { color, font, fontSize, layout, motion, radius, space } from '~/styles/tokens.stylex'
 
@@ -89,9 +90,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 export const viewport: Viewport = {
-  colorScheme: 'dark',
-  // Matches --color-bg in src/styles/theme.css.
-  themeColor: '#0b0d10'
+  // Both palettes ship; which one applies is decided per visitor.
+  colorScheme: 'light dark',
+  // Each matches --color-bg for that theme in src/styles/tokens/semantics.css.
+  themeColor: [
+    { color: '#0b0d10', media: '(prefers-color-scheme: dark)' },
+    { color: '#faf8f5', media: '(prefers-color-scheme: light)' }
+  ]
 }
 
 interface LocaleLayoutProps {
@@ -113,8 +118,10 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   }))
 
   return (
-    <html lang={locale} className={fontVariables} data-scroll-behavior="smooth">
+    <html lang={locale} className={fontVariables} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
+        {/* First thing in the document: sets the palette before anything paints. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <NextIntlClientProvider>
           <SkipLink />
           <Cursor />

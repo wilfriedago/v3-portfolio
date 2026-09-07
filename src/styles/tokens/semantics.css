@@ -4,8 +4,9 @@
  * Purpose, not value. Every token here resolves to a primitive and answers
  * "what is this for", so a palette change happens in `primitives.css` alone.
  *
- * This is also the layer a light theme would override: redefine this block
- * under `[data-theme='light']` and nothing else in the codebase changes.
+ * This is also the only layer the light theme touches: `[data-theme='light']`
+ * at the foot of this file redefines the colour tokens and nothing else in the
+ * codebase changes.
  */
 
 :root {
@@ -89,4 +90,77 @@
   --elevation-medium: var(--shadow-md);
   --elevation-high: var(--shadow-lg);
   --elevation-accent: var(--shadow-glow);
+}
+
+/*
+ * The light theme.
+ *
+ * `data-theme` is stamped on `<html>` before first paint by the script in
+ * `src/lib/theme.ts`, so the page never renders in the wrong palette. Dark is
+ * `:root` above because dark is the default the site is designed in; a visitor
+ * whose system prefers light gets that stamped for them.
+ *
+ * Every value below is a primitive, and every text pair was checked against
+ * WCAG AA on the ground it sits on. The accent moves to the deep end of the
+ * matcha ramp because 500 reads at 1.9:1 here, and elevation switches to the
+ * light shadow set.
+ */
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  /* ---- Surfaces ------------------------------------------------------ */
+
+  --color-bg: var(--ink-25);
+  --color-bg-subtle: var(--ink-50);
+  --color-surface: var(--ink-75);
+  /* Panels and popups lift to white; a hover inside one darkens instead. */
+  --color-surface-raised: var(--ink-0);
+  --color-surface-overlay: var(--ink-100);
+
+  /* ---- Foreground ---------------------------------------------------- */
+
+  --color-fg: var(--ink-900);
+  --color-fg-muted: var(--ink-500);
+  --color-fg-subtle: var(--ink-400);
+  --color-fg-on-accent: var(--ink-25);
+
+  /* ---- Borders ------------------------------------------------------- */
+
+  --color-border: var(--alpha-shade-08);
+  --color-border-strong: var(--alpha-shade-14);
+  --color-border-accent: var(--alpha-moss-32);
+
+  /* ---- Accent -------------------------------------------------------- */
+
+  /* Hover brightens, as it does in the dark theme — one step up the ramp. */
+  --color-accent: var(--matcha-700);
+  --color-accent-hover: var(--matcha-800);
+  --color-accent-dim: var(--matcha-600);
+  --color-accent-surface: var(--alpha-moss-12);
+  --color-accent-border: var(--alpha-moss-32);
+
+  /* ---- Feedback ------------------------------------------------------ */
+
+  --color-success: var(--leaf-700);
+  --color-warning: var(--amber-700);
+  --color-error: var(--clay-700);
+
+  /* ---- Interaction --------------------------------------------------- */
+
+  --color-focus-ring: var(--matcha-700);
+
+  --color-selection-bg: var(--alpha-moss-22);
+  --color-selection-fg: var(--ink-900);
+
+  --color-scrollbar-track: var(--alpha-shade-04);
+  --color-scrollbar-thumb: var(--alpha-shade-14);
+  --color-scrollbar-thumb-hover: var(--alpha-moss-32);
+
+  /* ---- Elevation ----------------------------------------------------- */
+
+  --elevation-low: var(--shadow-sm-light);
+  --elevation-medium: var(--shadow-md-light);
+  --elevation-high: var(--shadow-lg-light);
+  --elevation-accent: var(--shadow-glow-light);
 }

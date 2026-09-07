@@ -1,0 +1,17 @@
+/*
+ * Theme switching.
+ *
+ * The toggle renders both icons and lets CSS decide which one shows, keyed on
+ * the `data-theme` the init script has already stamped. StyleX cannot select
+ * on an ancestor attribute, and driving it from React state instead would show
+ * the wrong icon for a frame on every load in light mode — the same flash the
+ * init script exists to avoid, just smaller.
+ */
+
+:root[data-theme='light'] .theme-toggle-moon {
+  display: none;
+}
+
+:root:not([data-theme='light']) .theme-toggle-sun {
+  display: none;
+}

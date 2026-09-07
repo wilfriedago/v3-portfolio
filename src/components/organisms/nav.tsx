@@ -9,6 +9,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { Button } from '~/components/atoms/button'
 import { Monogram } from '~/components/atoms/monogram'
 import { LanguageSwitcher } from '~/components/molecules/language-switcher'
+import { ThemeToggle } from '~/components/molecules/theme-toggle'
 
 import { resumeUrl, site } from '~/config/site'
 import { Link, usePathname } from '~/i18n/navigation'
@@ -369,6 +370,10 @@ export function Nav({ liveProjects }: NavProps) {
 
           <li>
             <LanguageSwitcher />
+          </li>
+
+          <li>
+            <ThemeToggle />
           </li>
         </ul>
       </div>

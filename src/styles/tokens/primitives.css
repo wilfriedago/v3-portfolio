@@ -18,12 +18,20 @@
   --ink-800: #14181d;
   --ink-700: #1b2027;
   --ink-600: #22282f;
+  --ink-500: #5c574e;
   --ink-400: #726d65;
   --ink-300: #a9a49b;
   --ink-100: #e8e6e1;
+  --ink-75: #f2efe9;
   --ink-50: #f5f3ef;
+  --ink-25: #faf8f5;
+  --ink-0: #ffffff;
 
   /* Matcha. The single accent hue the site is built on. */
+  /* 700 and 800 exist for the light theme: 500 reads at 1.9:1 on an off-white
+     ground, so a light page needs the deep end of the ramp to stay legible. */
+  --matcha-800: #3c4f26;
+  --matcha-700: #4c6330;
   --matcha-600: #5f7a3c;
   --matcha-500: #a3c46b;
   --matcha-400: #bcd98a;
@@ -32,6 +40,12 @@
   --leaf-500: #7fb069;
   --amber-500: #d0a84e;
   --clay-500: #d9705e;
+
+  /* The same three hues darkened for a light ground, where the 500s land
+     between 2.1:1 and 3.1:1 and cannot carry text. */
+  --leaf-700: #4a7a38;
+  --amber-700: #8a6a1e;
+  --clay-700: #a4402f;
 
   /* Alpha ramps. Hairlines and tints are alpha over the ground rather than
      solid greys, so they hold up on any surface elevation. */
@@ -44,6 +58,15 @@
   --alpha-matcha-30: rgb(163 196 107 / 0.3);
   --alpha-matcha-38: rgb(163 196 107 / 0.38);
   --alpha-matcha-45: rgb(163 196 107 / 0.45);
+
+  /* Light-theme counterparts: the same idea inverted, dark ink and deep matcha
+     laid over a light ground rather than light ink over a dark one. */
+  --alpha-shade-04: rgb(15 18 22 / 0.04);
+  --alpha-shade-08: rgb(15 18 22 / 0.08);
+  --alpha-shade-14: rgb(15 18 22 / 0.14);
+  --alpha-moss-12: rgb(76 99 48 / 0.12);
+  --alpha-moss-22: rgb(76 99 48 / 0.22);
+  --alpha-moss-32: rgb(76 99 48 / 0.32);
 
   /* ---- Typography ---------------------------------------------------- */
 
@@ -121,6 +144,13 @@
   --shadow-md: 0 8px 24px -12px rgb(0 0 0 / 0.7);
   --shadow-lg: 0 18px 44px -20px rgb(0 0 0 / 0.8);
   --shadow-glow: 0 0 0 1px rgb(163 196 107 / 0.28), 0 12px 34px -18px rgb(163 196 107 / 0.4);
+
+  /* A light page reads elevation from the shadow itself, so these are the same
+     geometry at a fraction of the opacity — the dark set would look like soot. */
+  --shadow-sm-light: 0 1px 2px rgb(15 18 22 / 0.06);
+  --shadow-md-light: 0 8px 24px -12px rgb(15 18 22 / 0.14);
+  --shadow-lg-light: 0 18px 44px -20px rgb(15 18 22 / 0.18);
+  --shadow-glow-light: 0 0 0 1px rgb(76 99 48 / 0.24), 0 12px 34px -18px rgb(76 99 48 / 0.28);
 
   /* ---- Motion -------------------------------------------------------- */
 

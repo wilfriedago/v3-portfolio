@@ -90,7 +90,7 @@ src/styles/tokens/
 ```
 
 Components consume **semantic and component** tokens, never primitives. A
-palette change happens in `primitives.css` alone; a light theme would override
+palette change happens in `primitives.css` alone, and the light theme overrides
 `semantics.css` and nothing else.
 
 `src/styles/tokens.stylex.ts` exposes typed StyleX handles onto these, named to
@@ -124,8 +124,19 @@ emits bare `h2`/`p`/`pre` elements no component touches.
 `src/app/globals.css` is the entry point; the `@stylex` directive in it is where
 the compiled atomic CSS is injected.
 
-The palette is dark-only: a near-black ground, warm off-white text, and a single
-matcha accent. A light theme would override `theme.css` and nothing else.
+Dark is the palette the site is designed in — a near-black ground, warm
+off-white text, and a single matcha accent — and it is what `:root` defines. The
+light theme is the `[data-theme='light']` block at the foot of `semantics.css`,
+which redefines the colour tokens and nothing else. It reaches for the deep end
+of the matcha ramp because the accent that carries a dark page reads at 1.9:1 on
+an off-white one; every text pair was checked against WCAG AA.
+
+Which theme a visitor gets is decided before the page paints. `src/lib/theme.ts`
+holds a small blocking script, rendered at the top of `<body>`, that stamps
+`data-theme` from their stored choice or, failing that, from
+`prefers-color-scheme`. Painting the default and correcting it after hydration
+is exactly the flash it exists to avoid. Until someone uses the toggle in the
+nav, the page keeps following the system, including a change made mid-visit.
 
 ## Internationalisation
 
