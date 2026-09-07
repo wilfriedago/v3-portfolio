@@ -1,10 +1,12 @@
-import  { type Metadata } from 'next'
+import { type Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import * as stylex from '@stylexjs/stylex'
+import { ArrowUpRightIcon } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 
 import { Container } from '~/components/atoms/container'
+import { PageTransition } from '~/components/atoms/page-transition'
 import { Prose } from '~/components/atoms/prose'
 import { ReadingProgress } from '~/components/atoms/reading-progress'
 import { AdjacentNav } from '~/components/molecules/adjacent-nav'
@@ -16,9 +18,11 @@ import { ArticleHeader } from '~/components/organisms/article-header'
 import { Mdx } from '~/components/organisms/mdx'
 
 import { site } from '~/config/site'
-import  { type Locale } from '~/i18n/routing'
+import { type Locale } from '~/i18n/routing'
 import { getAdjacent, getProject, getProjectEntries, localesFor, slugParams } from '~/lib/content'
 import { localizedAlternates, localizedUrl } from '~/lib/seo'
+import { titleTransitionName } from '~/lib/view-transitions'
+import { icon } from '~/styles/icon'
 import { color, font, fontSize, motion, space } from '~/styles/tokens.stylex'
 
 const styles = stylex.create({
@@ -87,63 +91,68 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
     isContribution = entry.kind === 'contribution'
 
   return (
-    <article {...stylex.props(styles.page)}>
-      <ReadingProgress />
-      {/* Narrow: header and prose share one reading column. */}
-      <Container narrow>
-        <BackLink href="/projects">{t('backToAll')}</BackLink>
+    <PageTransition>
+      <article {...stylex.props(styles.page)}>
+        <ReadingProgress />
+        {/* Narrow: header and prose share one reading column. */}
+        <Container narrow>
+          <BackLink href="/projects">{t('backToAll')}</BackLink>
 
-        <ArticleHeader
-          eyebrow={t(`kind.${entry.kind}`)}
-          title={entry.title}
-          description={entry.description}
-          diagram={entry.diagram ? <WorkDiagram {...entry.diagram} /> : null}
-          meta={
-            <>
-              <TagList tags={entry.tags} prefix="#" hrefFor={(tag) => `/projects?tag=${encodeURIComponent(tag)}`} />
-              <div {...stylex.props(styles.sideMeta)}>
-                <span>{entry.year}</span>
-                {entry.status ? <span>{t(`status.${entry.status}`)}</span> : null}
-                {entry.upstream ? <span>{entry.upstream}</span> : null}
+          <ArticleHeader
+            transitionName={titleTransitionName('projects', entry.slug)}
+            eyebrow={t(`kind.${entry.kind}`)}
+            title={entry.title}
+            description={entry.description}
+            diagram={entry.diagram && <WorkDiagram {...entry.diagram} />}
+            meta={
+              <>
+                <TagList tags={entry.tags} prefix="#" hrefFor={(tag) => `/projects?tag=${encodeURIComponent(tag)}`} />
+                <div {...stylex.props(styles.sideMeta)}>
+                  <span>{entry.year}</span>
+                  {entry.status && <span>{t(`status.${entry.status}`)}</span>}
+                  {entry.upstream && <span>{entry.upstream}</span>}
 
-                {isContribution && entry.prUrl ? (
-                  <a href={entry.prUrl} target="_blank" rel="noreferrer" {...stylex.props(styles.link)}>
-                    {t('viewPr')}
-                    {entry.prNumber ? ` #${entry.prNumber}` : ''} <span aria-hidden="true">↗</span>
-                  </a>
-                ) : (
-                  <a href={entry.repo ?? entry.link} target="_blank" rel="noreferrer" {...stylex.props(styles.link)}>
-                    {t('viewRepo')} <span aria-hidden="true">↗</span>
-                  </a>
-                )}
+                  {isContribution && entry.prUrl ? (
+                    <a href={entry.prUrl} target="_blank" rel="noreferrer" {...stylex.props(styles.link)}>
+                      {t('viewPr')}
+                      {entry.prNumber ? ` #${entry.prNumber}` : ''}{' '}
+                      <ArrowUpRightIcon aria-hidden="true" {...stylex.props(icon.inline)} />
+                    </a>
+                  ) : (
+                    <a href={entry.repo ?? entry.link} target="_blank" rel="noreferrer" {...stylex.props(styles.link)}>
+                      {t('viewRepo')} <ArrowUpRightIcon aria-hidden="true" {...stylex.props(icon.inline)} />
+                    </a>
+                  )}
 
-                {entry.liveUrl ? (
-                  <a href={entry.liveUrl} target="_blank" rel="noreferrer" {...stylex.props(styles.link)}>
-                    {entry.liveLabel ?? t('liveDemo')} <span aria-hidden="true">↗</span>
-                  </a>
-                ) : null}
+                  {entry.liveUrl && (
+                    <a href={entry.liveUrl} target="_blank" rel="noreferrer" {...stylex.props(styles.link)}>
+                      {entry.liveLabel ?? t('liveDemo')}{' '}
+                      <ArrowUpRightIcon aria-hidden="true" {...stylex.props(icon.inline)} />
+                    </a>
+                  )}
 
-                {entry.pypiUrl ? (
-                  <a href={entry.pypiUrl} target="_blank" rel="noreferrer" {...stylex.props(styles.link)}>
-                    PyPI package <span aria-hidden="true">↗</span>
-                  </a>
-                ) : null}
-              </div>
-            </>
-          }
-          stat={entry.stat ? <Stat number={entry.stat.number} label={entry.stat.label} /> : null}
-        />
+                  {entry.pypiUrl && (
+                    <a href={entry.pypiUrl} target="_blank" rel="noreferrer" {...stylex.props(styles.link)}>
+                      PyPI package <ArrowUpRightIcon aria-hidden="true" {...stylex.props(icon.inline)} />
+                    </a>
+                  )}
+                </div>
+              </>
+            }
+            stat={entry.stat && <Stat number={entry.stat.number} label={entry.stat.label} />}
+          />
 
-        <Prose>
-          <Mdx code={entry.code} />
-        </Prose>
+          <Prose>
+            <Mdx code={entry.code} />
+          </Prose>
 
-        <AdjacentNav
-          label={t('adjacent')}
-          prev={prev ? { href: prev.permalink, title: prev.title } : undefined}
-          next={next ? { href: next.permalink, title: next.title } : undefined}
-        />
-      </Container>
-    </article>
+          <AdjacentNav
+            label={t('adjacent')}
+            prev={prev ? { href: prev.permalink, title: prev.title } : undefined}
+            next={next ? { href: next.permalink, title: next.title } : undefined}
+          />
+        </Container>
+      </article>
+    </PageTransition>
   )
 }

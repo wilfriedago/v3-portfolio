@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 
 import * as stylex from '@stylexjs/stylex'
+import { ArrowUpIcon } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 
 import { media } from '~/styles/media.stylex'
@@ -26,6 +27,8 @@ const styles = stylex.create({
     right: { default: space.x8, [media.sm]: space.x4 },
     transitionDuration: motion.base,
     transitionProperty: 'opacity, transform, background-color, border-color, color',
+    // Pinned out of the page snapshot; see view-transitions.css.
+    viewTransitionName: 'persistent-back-to-top',
     transitionTimingFunction: motion.ease,
     width: '44px',
     zIndex: 200
@@ -42,11 +45,9 @@ const styles = stylex.create({
     transform: 'none'
   },
   icon: {
-    fill: 'none',
+    // Lucide renders fill, stroke and the linecaps itself; only the size and a
+    // slightly lighter weight than its default are ours.
     height: '18px',
-    stroke: 'currentColor',
-    strokeLinecap: 'round',
-    strokeLinejoin: 'round',
     strokeWidth: 1.8,
     width: '18px'
   }
@@ -80,9 +81,7 @@ export function BackToTop() {
       tabIndex={visible ? 0 : -1}
       {...stylex.props(styles.button, visible ? styles.visible : styles.hidden)}
     >
-      <svg viewBox="0 0 24 24" aria-hidden="true" {...stylex.props(styles.icon)}>
-        <path d="M12 19V5M5 12l7-7 7 7" />
-      </svg>
+      <ArrowUpIcon aria-hidden="true" {...stylex.props(styles.icon)} />
     </button>
   )
 }

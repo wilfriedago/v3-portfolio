@@ -32,8 +32,10 @@ const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts'),
     },
 
     async redirects() {
-      // Both legacy paths point at the current feed route.
-      return [{ destination: '/feed.xml', permanent: true, source: '/rss.xml' }]
+      return [
+        // The legacy path points at the current feed route.
+        { destination: '/feed.xml', permanent: true, source: '/rss.xml' }
+      ]
     },
     rewrites() {
       // Implement redirect for the locales that are not supported by the app.

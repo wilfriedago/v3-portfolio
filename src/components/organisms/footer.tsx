@@ -1,4 +1,5 @@
 import * as stylex from '@stylexjs/stylex'
+import { ArrowUpRightIcon } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 
 import { Container } from '~/components/atoms/container'
@@ -6,13 +7,14 @@ import { Monogram } from '~/components/atoms/monogram'
 
 import { resumeUrl, site, socials } from '~/config/site'
 import { Link } from '~/i18n/navigation'
+import { icon } from '~/styles/icon'
 import { media } from '~/styles/media.stylex'
 import { color, font, fontSize, fontWeight, letterSpacing, lineHeight, motion, space } from '~/styles/tokens.stylex'
 
 const navLinks = [
     { href: '/work', key: 'work' },
     { href: '/projects', key: 'projects' },
-    { href: '/writing', key: 'writing' },
+    { href: '/notes', key: 'notes' },
     { href: '/now', key: 'now' },
     { href: '/uses', key: 'uses' }
   ] as const,
@@ -123,11 +125,11 @@ export function Footer() {
                       href={social.href}
                       target={external ? '_blank' : undefined}
                       rel={external ? 'noreferrer' : undefined}
-                      aria-label={external ? `${social.label} ↗` : social.label}
+                      aria-label={social.label}
                       {...stylex.props(styles.link)}
                     >
                       {social.label}
-                      {external ? <span aria-hidden="true">↗</span> : null}
+                      {external && <ArrowUpRightIcon aria-hidden="true" {...stylex.props(icon.inline)} />}
                     </a>
                   </li>
                 )
@@ -155,7 +157,7 @@ export function Footer() {
                   aria-label={tNav('resumeAria')}
                   {...stylex.props(styles.link)}
                 >
-                  {tNav('resume')} <span aria-hidden="true">↗</span>
+                  {tNav('resume')} <ArrowUpRightIcon aria-hidden="true" {...stylex.props(icon.inline)} />
                 </a>
               </li>
             </ul>

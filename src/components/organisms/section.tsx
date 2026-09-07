@@ -1,4 +1,4 @@
-import  { type ReactNode } from 'react'
+import { type ReactNode } from 'react'
 
 import * as stylex from '@stylexjs/stylex'
 
@@ -91,11 +91,11 @@ export function Section({ id, num, title, meta, children }: SectionProps) {
             </Text>
             {title}
           </Text>
-          {meta ? (
+          {meta && (
             <Text variant="caption" as="div" style={styles.meta}>
               {meta}
             </Text>
-          ) : null}
+          )}
         </div>
         {children}
       </Container>

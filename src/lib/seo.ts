@@ -1,6 +1,6 @@
 import { site } from '~/config/site'
 import { routing } from '~/i18n/routing'
-import  { type Locale } from '~/i18n/routing'
+import { type Locale } from '~/i18n/routing'
 
 /** The default locale is served unprefixed; the others carry their prefix. */
 export function localizedUrl(locale: string, path = ''): string {

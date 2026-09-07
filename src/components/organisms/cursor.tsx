@@ -27,6 +27,8 @@ const styles = stylex.create({
       transitionDuration: motion.base,
       transitionProperty: 'opacity',
       transitionTimingFunction: motion.ease,
+      // Pinned out of the page snapshot; see view-transitions.css.
+      viewTransitionName: 'persistent-cursor-corner',
       width: '11px',
       willChange: 'transform',
       zIndex: 9999
@@ -43,6 +45,8 @@ const styles = stylex.create({
       transitionDuration: motion.fast,
       transitionProperty: 'opacity',
       transitionTimingFunction: motion.ease,
+      // Pinned out of the page snapshot; see view-transitions.css.
+      viewTransitionName: 'persistent-cursor-dot',
       width: '4px',
       willChange: 'transform',
       zIndex: 9999

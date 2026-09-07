@@ -1,10 +1,11 @@
-import  { type Metadata } from 'next'
+import { type Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import * as stylex from '@stylexjs/stylex'
 import { getTranslations } from 'next-intl/server'
 
 import { Container } from '~/components/atoms/container'
+import { PageTransition } from '~/components/atoms/page-transition'
 import { Prose } from '~/components/atoms/prose'
 import { ReadingProgress } from '~/components/atoms/reading-progress'
 import { AdjacentNav } from '~/components/molecules/adjacent-nav'
@@ -16,9 +17,10 @@ import { ArticleHeader } from '~/components/organisms/article-header'
 import { Mdx } from '~/components/organisms/mdx'
 
 import { site } from '~/config/site'
-import  { type Locale } from '~/i18n/routing'
+import { type Locale } from '~/i18n/routing'
 import { getAdjacent, getWork, getWorkEntries, localesFor, slugParams } from '~/lib/content'
 import { localizedAlternates, localizedUrl } from '~/lib/seo'
+import { titleTransitionName } from '~/lib/view-transitions'
 import { space } from '~/styles/tokens.stylex'
 
 const styles = stylex.create({
@@ -68,31 +70,34 @@ export default async function WorkDetailPage({ params }: { params: Promise<{ loc
     { prev, next } = getAdjacent(getWorkEntries(locale), entry.slug)
 
   return (
-    <article {...stylex.props(styles.page)}>
-      <ReadingProgress />
-      {/* Narrow: header and prose share one reading column. */}
-      <Container narrow>
-        <BackLink href="/work">{t('backToAll')}</BackLink>
+    <PageTransition>
+      <article {...stylex.props(styles.page)}>
+        <ReadingProgress />
+        {/* Narrow: header and prose share one reading column. */}
+        <Container narrow>
+          <BackLink href="/work">{t('backToAll')}</BackLink>
 
-        <ArticleHeader
-          eyebrow={entry.eyebrow}
-          title={entry.title}
-          description={entry.description}
-          diagram={entry.diagram ? <WorkDiagram {...entry.diagram} /> : null}
-          meta={<TagList tags={entry.tech} hrefFor={(tech) => `/work?tech=${encodeURIComponent(tech)}`} />}
-          stat={entry.stat ? <Stat number={entry.stat.number} label={entry.stat.label} /> : null}
-        />
+          <ArticleHeader
+            transitionName={titleTransitionName('work', entry.slug)}
+            eyebrow={entry.eyebrow}
+            title={entry.title}
+            description={entry.description}
+            diagram={entry.diagram && <WorkDiagram {...entry.diagram} />}
+            meta={<TagList tags={entry.tech} hrefFor={(tech) => `/work?tech=${encodeURIComponent(tech)}`} />}
+            stat={entry.stat && <Stat number={entry.stat.number} label={entry.stat.label} />}
+          />
 
-        <Prose>
-          <Mdx code={entry.code} />
-        </Prose>
+          <Prose>
+            <Mdx code={entry.code} />
+          </Prose>
 
-        <AdjacentNav
-          label={t('adjacent')}
-          prev={prev ? { href: prev.permalink, title: prev.title } : undefined}
-          next={next ? { href: next.permalink, title: next.title } : undefined}
-        />
-      </Container>
-    </article>
+          <AdjacentNav
+            label={t('adjacent')}
+            prev={prev ? { href: prev.permalink, title: prev.title } : undefined}
+            next={next ? { href: next.permalink, title: next.title } : undefined}
+          />
+        </Container>
+      </article>
+    </PageTransition>
   )
 }

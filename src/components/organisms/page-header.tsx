@@ -1,4 +1,4 @@
-import  { type ReactNode } from 'react'
+import { type ReactNode } from 'react'
 
 import * as stylex from '@stylexjs/stylex'
 
@@ -49,12 +49,12 @@ export function PageHeader({ eyebrow, title, titleId, intro, children }: PageHea
       <Text variant="heading1" id={titleId} style={styles.title}>
         {title}
       </Text>
-      {intro ? (
+      {intro && (
         <Text variant="lead" style={styles.intro}>
           {intro}
         </Text>
-      ) : null}
-      {children ? <div {...stylex.props(styles.children)}>{children}</div> : null}
+      )}
+      {children && <div {...stylex.props(styles.children)}>{children}</div>}
     </header>
   )
 }

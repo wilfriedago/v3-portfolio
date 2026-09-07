@@ -1,6 +1,6 @@
-import  { type ReactNode } from 'react'
+import { type ReactNode } from 'react'
 
-import  { type Metadata } from 'next'
+import { type Metadata } from 'next'
 
 import * as stylex from '@stylexjs/stylex'
 import { getTranslations } from 'next-intl/server'
@@ -10,7 +10,7 @@ import { PageHeader } from '~/components/organisms/page-header'
 
 import { NOW_DATE, site } from '~/config/site'
 import { routing } from '~/i18n/routing'
-import  { type Locale } from '~/i18n/routing'
+import { type Locale } from '~/i18n/routing'
 import { localizedAlternates, localizedUrl } from '~/lib/seo'
 import { media } from '~/styles/media.stylex'
 import { color, font, fontSize, letterSpacing, lineHeight, motion, space } from '~/styles/tokens.stylex'

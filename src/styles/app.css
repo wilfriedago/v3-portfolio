@@ -1,7 +1,8 @@
 /*
  * The stylesheet entry point. Order matters:
  *
- *   primitives -> semantics -> components -> reset/base -> prose -> @stylex
+ *   primitives -> semantics -> components -> reset/base -> prose ->
+ *   view transitions -> @stylex
  *
  * Each token layer may only reference the one above it, and `@stylex` is the
  * marker the StyleX PostCSS plugin replaces with every atomic rule it collected,
@@ -13,5 +14,6 @@
 
 @import './global.css';
 @import './prose.css';
+@import './view-transitions.css';
 
 @stylex;

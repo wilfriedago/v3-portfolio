@@ -22,7 +22,7 @@ export interface FilterOption {
 }
 
 interface FilterBarProps {
-  /** Describes the axis being filtered, e.g. "Filter writing by tag". */
+  /** Describes the axis being filtered, e.g. "Filter notes by tag". */
   label: string
   options: FilterOption[]
 }

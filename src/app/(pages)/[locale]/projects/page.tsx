@@ -1,21 +1,22 @@
-import  { type ReactNode } from 'react'
+import { type ReactNode } from 'react'
 
-import  { type Metadata } from 'next'
+import { type Metadata } from 'next'
 
 import * as stylex from '@stylexjs/stylex'
 import { getTranslations } from 'next-intl/server'
 
 import { Container } from '~/components/atoms/container'
 import { EmptyState } from '~/components/atoms/empty-state'
+import { PageTransition } from '~/components/atoms/page-transition'
 import { FilterBar } from '~/components/molecules/filter-bar'
-import  { type FilterOption } from '~/components/molecules/filter-bar'
+import { type FilterOption } from '~/components/molecules/filter-bar'
 import { PageHeader } from '~/components/organisms/page-header'
 import { ProjectCard } from '~/components/organisms/project-card'
 
 import { routing } from '~/i18n/routing'
-import  { type Locale } from '~/i18n/routing'
+import { type Locale } from '~/i18n/routing'
 import { collectTags, getProjectEntries } from '~/lib/content'
-import  { type Project } from '~/lib/content'
+import { type Project } from '~/lib/content'
 import { localizedAlternates, localizedUrl } from '~/lib/seo'
 import { media } from '~/styles/media.stylex'
 import { color, font, fontSize, letterSpacing, space } from '~/styles/tokens.stylex'
@@ -148,55 +149,57 @@ export default async function ProjectsIndexPage({
     ]
 
   return (
-    <section aria-labelledby="projects-index-title" {...stylex.props(styles.page)}>
-      <Container>
-        <PageHeader eyebrow={tNav('projects')} title={t('title')} titleId="projects-index-title" intro={t('intro')}>
-          <div {...stylex.props(styles.filterStack)}>
-            <FilterBar label={t('filterKind')} options={kindFilters} />
-            <FilterBar label={t('filterTag')} options={tagFilters} />
-          </div>
-        </PageHeader>
+    <PageTransition>
+      <section aria-labelledby="projects-index-title" {...stylex.props(styles.page)}>
+        <Container>
+          <PageHeader eyebrow={tNav('projects')} title={t('title')} titleId="projects-index-title" intro={t('intro')}>
+            <div {...stylex.props(styles.filterStack)}>
+              <FilterBar label={t('filterKind')} options={kindFilters} />
+              <FilterBar label={t('filterTag')} options={tagFilters} />
+            </div>
+          </PageHeader>
 
-        {entries.length === 0 ? (
-          <EmptyState>{t('empty')}</EmptyState>
-        ) : (
-          <>
-            {featured.length > 0 ? (
-              <Group id="featured-title" title={t('featured')} count={t('picks', { count: featured.length })}>
-                <div {...stylex.props(styles.featuredGrid)}>
-                  {featured.map((entry) => (
-                    <ProjectCard key={entry.slug} project={entry} />
-                  ))}
-                </div>
-              </Group>
-            ) : null}
+          {entries.length === 0 ? (
+            <EmptyState>{t('empty')}</EmptyState>
+          ) : (
+            <>
+              {featured.length > 0 && (
+                <Group id="featured-title" title={t('featured')} count={t('picks', { count: featured.length })}>
+                  <div {...stylex.props(styles.featuredGrid)}>
+                    {featured.map((entry) => (
+                      <ProjectCard key={entry.slug} project={entry} />
+                    ))}
+                  </div>
+                </Group>
+              )}
 
-            {personal.length > 0 ? (
-              <Group id="personal-title" title={t('personal')} count={t('repos', { count: personal.length })}>
-                <div {...stylex.props(styles.compactGrid)}>
-                  {personal.map((entry) => (
-                    <ProjectCard key={entry.slug} project={entry} compact />
-                  ))}
-                </div>
-              </Group>
-            ) : null}
+              {personal.length > 0 && (
+                <Group id="personal-title" title={t('personal')} count={t('repos', { count: personal.length })}>
+                  <div {...stylex.props(styles.compactGrid)}>
+                    {personal.map((entry) => (
+                      <ProjectCard key={entry.slug} project={entry} compact />
+                    ))}
+                  </div>
+                </Group>
+              )}
 
-            {contributions.length > 0 ? (
-              <Group
-                id="open-source-title"
-                title={t('contribution')}
-                count={t('contributions', { count: contributions.length })}
-              >
-                <div {...stylex.props(styles.compactGrid)}>
-                  {contributions.map((entry) => (
-                    <ProjectCard key={entry.slug} project={entry} compact />
-                  ))}
-                </div>
-              </Group>
-            ) : null}
-          </>
-        )}
-      </Container>
-    </section>
+              {contributions.length > 0 && (
+                <Group
+                  id="open-source-title"
+                  title={t('contribution')}
+                  count={t('contributions', { count: contributions.length })}
+                >
+                  <div {...stylex.props(styles.compactGrid)}>
+                    {contributions.map((entry) => (
+                      <ProjectCard key={entry.slug} project={entry} compact />
+                    ))}
+                  </div>
+                </Group>
+              )}
+            </>
+          )}
+        </Container>
+      </section>
+    </PageTransition>
   )
 }

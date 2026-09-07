@@ -1,10 +1,12 @@
-import  { type Metadata } from 'next'
+import { type Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
 import * as stylex from '@stylexjs/stylex'
+import { ArrowUpRightIcon } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 
 import { Container } from '~/components/atoms/container'
+import { PageTransition } from '~/components/atoms/page-transition'
 import { Prose } from '~/components/atoms/prose'
 import { ReadingProgress } from '~/components/atoms/reading-progress'
 import { AdjacentNav } from '~/components/molecules/adjacent-nav'
@@ -14,9 +16,11 @@ import { ArticleHeader } from '~/components/organisms/article-header'
 import { Mdx } from '~/components/organisms/mdx'
 
 import { site } from '~/config/site'
-import  { type Locale } from '~/i18n/routing'
-import { formatDate, getAdjacent, getWriting, getWritingEntries, localesFor, slugParams } from '~/lib/content'
+import { type Locale } from '~/i18n/routing'
+import { formatDate, getAdjacent, getNote, getNoteEntries, localesFor, slugParams } from '~/lib/content'
 import { localizedAlternates, localizedUrl } from '~/lib/seo'
+import { titleTransitionName } from '~/lib/view-transitions'
+import { icon } from '~/styles/icon'
 import { color, font, fontSize, motion, space } from '~/styles/tokens.stylex'
 
 const styles = stylex.create({
@@ -36,7 +40,7 @@ const styles = stylex.create({
 
 /** Runs once per locale; returns only the slugs that exist in that language. */
 export function generateStaticParams({ params }: { params: { locale: Locale } }) {
-  return slugParams('writing', params.locale)
+  return slugParams('notes', params.locale)
 }
 
 export async function generateMetadata({
@@ -45,14 +49,14 @@ export async function generateMetadata({
   params: Promise<{ locale: Locale; slug: string }>
 }): Promise<Metadata> {
   const { locale, slug } = await params,
-    entry = getWriting(locale, slug)
+    entry = getNote(locale, slug)
   if (!entry) {
     return {}
   }
 
   const url = localizedUrl(locale, entry.permalink),
     // Only advertise the languages this post has actually been translated into.
-    translated = localesFor('writing', slug)
+    translated = localesFor('notes', slug)
   return {
     alternates: localizedAlternates(locale, entry.permalink, translated),
     description: entry.excerpt,
@@ -70,21 +74,21 @@ export async function generateMetadata({
   }
 }
 
-export default async function WritingDetailPage({ params }: { params: Promise<{ locale: Locale; slug: string }> }) {
+export default async function NoteDetailPage({ params }: { params: Promise<{ locale: Locale; slug: string }> }) {
   const { locale, slug } = await params,
-    entry = getWriting(locale, slug)
+    entry = getNote(locale, slug)
   if (!entry) {
     notFound()
   }
 
-  const t = await getTranslations({ locale, namespace: 'writing' }),
-    { prev, next } = getAdjacent(getWritingEntries(locale), entry.slug),
+  const t = await getTranslations({ locale, namespace: 'notes' }),
+    { prev, next } = getAdjacent(getNoteEntries(locale), entry.slug),
     externalLinks = [
       entry.liveUrl ? { href: entry.liveUrl, label: entry.liveLabel ?? 'Live demo' } : null,
       entry.pypiUrl ? { href: entry.pypiUrl, label: 'PyPI' } : null,
       entry.repo ? { href: entry.repo, label: 'GitHub' } : null
     ].filter((item) => item !== null),
-    // Tells Google this is an article, who wrote it and when — the structured
+    // Tells Google this is an article, who wrote it and when the structured
     // data that plain meta tags cannot express.
     jsonLd = {
       '@context': 'https://schema.org',
@@ -101,50 +105,59 @@ export default async function WritingDetailPage({ params }: { params: Promise<{ 
     }
 
   return (
-    <article {...stylex.props(styles.page)}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <ReadingProgress />
-      {/* Narrow: header and prose share one reading column. */}
-      <Container narrow>
-        <BackLink href="/writing">{t('backToAll')}</BackLink>
+    <PageTransition>
+      <article {...stylex.props(styles.page)}>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <ReadingProgress />
+        {/* Narrow: header and prose share one reading column. */}
+        <Container narrow>
+          <BackLink href="/notes">{t('backToAll')}</BackLink>
 
-        <ArticleHeader
-          eyebrow={
-            <span {...stylex.props(styles.dateline)}>
-              <span>{formatDate(entry.date, locale)}</span>
-              <span>{t('readTime', { minutes: Math.max(1, Math.round(entry.metadata.readingTime)) })}</span>
-            </span>
-          }
-          title={entry.title}
-          description={entry.excerpt}
-          meta={
-            <>
-              <TagList tags={entry.tags} prefix="#" hrefFor={(tag) => `/writing?tag=${encodeURIComponent(tag)}`} />
-              {externalLinks.length > 0 ? (
-                <div {...stylex.props(styles.links)}>
-                  {externalLinks.map((item) => (
-                    <a key={item.href} href={item.href} target="_blank" rel="noreferrer" {...stylex.props(styles.link)}>
-                      {item.label} <span aria-hidden="true">↗</span>
-                    </a>
-                  ))}
-                </div>
-              ) : null}
-            </>
-          }
-        />
+          <ArticleHeader
+            transitionName={titleTransitionName('notes', entry.slug)}
+            eyebrow={
+              <span {...stylex.props(styles.dateline)}>
+                <span>{formatDate(entry.date, locale)}</span>
+                <span>{t('readTime', { minutes: Math.max(1, Math.round(entry.metadata.readingTime)) })}</span>
+              </span>
+            }
+            title={entry.title}
+            description={entry.excerpt}
+            meta={
+              <>
+                <TagList tags={entry.tags} prefix="#" hrefFor={(tag) => `/notes?tag=${encodeURIComponent(tag)}`} />
+                {externalLinks.length > 0 && (
+                  <div {...stylex.props(styles.links)}>
+                    {externalLinks.map((item) => (
+                      <a
+                        key={item.href}
+                        href={item.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        {...stylex.props(styles.link)}
+                      >
+                        {item.label} <ArrowUpRightIcon aria-hidden="true" {...stylex.props(icon.inline)} />
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </>
+            }
+          />
 
-        <Prose>
-          <Mdx code={entry.code} />
-        </Prose>
+          <Prose>
+            <Mdx code={entry.code} />
+          </Prose>
 
-        <AdjacentNav
-          label={t('adjacent')}
-          prevLabel={t('newer')}
-          nextLabel={t('older')}
-          prev={prev ? { href: prev.permalink, title: prev.title } : undefined}
-          next={next ? { href: next.permalink, title: next.title } : undefined}
-        />
-      </Container>
-    </article>
+          <AdjacentNav
+            label={t('adjacent')}
+            prevLabel={t('newer')}
+            nextLabel={t('older')}
+            prev={prev ? { href: prev.permalink, title: prev.title } : undefined}
+            next={next ? { href: next.permalink, title: next.title } : undefined}
+          />
+        </Container>
+      </article>
+    </PageTransition>
   )
 }

@@ -22,6 +22,8 @@ const styles = stylex.create({
     pointerEvents: 'none',
     position: 'fixed',
     right: 0,
+    // Pinned out of the page snapshot; see view-transitions.css.
+    viewTransitionName: 'persistent-reading-progress',
     top: 0,
     zIndex: 1001
   }

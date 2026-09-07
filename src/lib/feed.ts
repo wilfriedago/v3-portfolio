@@ -2,26 +2,26 @@ import { Feed } from 'feed'
 
 import { site } from '~/config/site'
 import { routing } from '~/i18n/routing'
-import { getWritingEntries } from '~/lib/content'
+import { getNoteEntries } from '~/lib/content'
 import { localizedUrl } from '~/lib/seo'
 
 /**
- * Builds the syndication feed for the writing collection.
+ * Builds the syndication feed for the notes collection.
  *
  * One feed, in the default language: subscribers expect a single canonical
  * feed, and a per-locale feed would fragment the audience for the same posts.
  *
  * Returns the `Feed` object rather than a serialised string so a route can pick
- * its format — `rss2()`, `atom1()` or `json1()` all render the same content.
+ * its format `rss2()`, `atom1()` or `json1()` all render the same content.
  */
-export function buildWritingFeed(): Feed {
-  const entries = getWritingEntries(routing.defaultLocale),
+export function buildNoteFeed(): Feed {
+  const entries = getNoteEntries(routing.defaultLocale),
     author = { email: site.email, link: site.origin, name: site.name },
     feed = new Feed({
-      id: localizedUrl(routing.defaultLocale, '/writing'),
+      id: localizedUrl(routing.defaultLocale, '/notes'),
       title: site.title,
       description: site.description,
-      link: localizedUrl(routing.defaultLocale, '/writing'),
+      link: localizedUrl(routing.defaultLocale, '/notes'),
       language: routing.defaultLocale,
       copyright: `© ${new Date().getFullYear()} ${site.name}`,
       // The newest post, not the build time: a feed that changes on every deploy

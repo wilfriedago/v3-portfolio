@@ -4,7 +4,7 @@
     "home": "{name} home",
     "work": "Work",
     "projects": "Projects",
-    "writing": "Writing",
+    "notes": "Notes",
     "about": "About",
     "now": "Now",
     "uses": "Uses",
@@ -29,13 +29,12 @@
     "caseStudies": "Case studies",
     "openSource": "Open source & projects",
     "publicWork": "Public work",
-    "writing": "Writing",
     "notes": "Notes",
     "now": "Now",
     "focusedOn": "What I'm focused on",
     "viewAllWork": "View all work",
     "viewAllProjects": "View all projects",
-    "allWriting": "All writing",
+    "allNotes": "All notes",
     "latest": "Latest: {title}"
   },
   "hero": {
@@ -92,18 +91,18 @@
       "wip": "In progress"
     }
   },
-  "writing": {
+  "notes": {
     "title": "Notes",
     "intro": "Working notes on the things worth explaining properly — systems, tooling, and the engineering choices behind them.",
     "description": "Long-form notes on building software. No listicles.",
-    "filterLabel": "Filter writing by tag",
+    "filterLabel": "Filter notes by tag",
     "all": "All",
     "empty": "Nothing published yet.",
     "emptyFiltered": "No posts tagged #{tag}.",
-    "backToAll": "All writing",
+    "backToAll": "All notes",
     "adjacent": "Adjacent posts",
-    "newer": "← Newer",
-    "older": "Older →",
+    "newer": "Newer",
+    "older": "Older",
     "readTime": "{minutes} min read"
   },
   "about": {
@@ -114,7 +113,7 @@
     "elsewhere": "Elsewhere",
     "resume": "Resume",
     "body1": "A few paragraphs about what you work on and why. What problems you find interesting, what you have shipped, and what you would want someone to know before working with you.",
-    "body2": "This is the place to be specific rather than impressive — the concrete details of what you build are more convincing than adjectives about them.",
+    "body2": "This is the place to be specific rather than impressive the concrete details of what you build are more convincing than adjectives about them.",
     "body3Before": "If you are building something interesting,",
     "body3Link": "get in touch"
   },
@@ -145,7 +144,7 @@
     "title": "This page doesn't exist.",
     "body": "It may have moved, or it may never have been here at all. Either way, there is nothing at this address.",
     "home": "Return home",
-    "writing": "Browse the writing"
+    "notes": "Browse the notes"
   },
   "error": {
     "eyebrow": "Runtime error",

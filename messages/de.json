@@ -4,7 +4,7 @@
     "home": "Startseite von {name}",
     "work": "Arbeit",
     "projects": "Projekte",
-    "writing": "Texte",
+    "notes": "Notizen",
     "about": "Über mich",
     "now": "Jetzt",
     "uses": "Werkzeuge",
@@ -18,7 +18,7 @@
   "footer": {
     "statementBefore": "Immer bereit, über",
     "statementAccent": "das Handwerk",
-    "statementAfter": "zu sprechen — Systeme, Werkzeuge und sorgfältig gebaute Software.",
+    "statementAfter": "zu sprechen Systeme, Werkzeuge und sorgfältig gebaute Software.",
     "elsewhere": "Anderswo",
     "navigate": "Navigation",
     "builtIn": "© {year} {name} · Gebaut in {location}",
@@ -29,13 +29,12 @@
     "caseStudies": "Fallstudien",
     "openSource": "Open Source & Projekte",
     "publicWork": "Öffentliche Arbeit",
-    "writing": "Texte",
     "notes": "Notizen",
     "now": "Jetzt",
     "focusedOn": "Woran ich gerade arbeite",
     "viewAllWork": "Alle Arbeiten ansehen",
     "viewAllProjects": "Alle Projekte ansehen",
-    "allWriting": "Alle Texte",
+    "allNotes": "Alle Notizen",
     "latest": "Neuestes: {title}"
   },
   "hero": {
@@ -92,18 +91,18 @@
       "wip": "In Arbeit"
     }
   },
-  "writing": {
+  "notes": {
     "title": "Notizen",
     "intro": "Arbeitsnotizen zu den Dingen, die eine ordentliche Erklärung verdienen — Systeme, Werkzeuge und die Entscheidungen dahinter.",
     "description": "Lange Notizen über das Bauen von Software. Keine Listicles.",
-    "filterLabel": "Texte nach Schlagwort filtern",
+    "filterLabel": "Notizen nach Schlagwort filtern",
     "all": "Alle",
     "empty": "Noch nichts veröffentlicht.",
     "emptyFiltered": "Keine Beiträge mit #{tag}.",
-    "backToAll": "Alle Texte",
+    "backToAll": "Alle Notizen",
     "adjacent": "Benachbarte Beiträge",
-    "newer": "← Neuer",
-    "older": "Älter →",
+    "newer": "Neuer",
+    "older": "Älter",
     "readTime": "{minutes} Min. Lesezeit"
   },
   "about": {
@@ -145,7 +144,7 @@
     "title": "Diese Seite existiert nicht.",
     "body": "Sie wurde vielleicht verschoben, oder war nie hier. So oder so: unter dieser Adresse ist nichts.",
     "home": "Zur Startseite",
-    "writing": "Texte durchsehen"
+    "notes": "Notizen durchsehen"
   },
   "error": {
     "eyebrow": "Laufzeitfehler",

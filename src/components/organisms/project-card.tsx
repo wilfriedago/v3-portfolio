@@ -1,12 +1,16 @@
 'use client'
 
-import  { type MouseEvent } from 'react'
+import { type MouseEvent } from 'react'
+import { ViewTransition } from 'react'
 
 import * as stylex from '@stylexjs/stylex'
+import { ArrowUpRightIcon } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 
 import { Link } from '~/i18n/navigation'
-import  { type Project } from '~/lib/content'
+import { type Project } from '~/lib/content'
+import { titleTransitionName } from '~/lib/view-transitions'
+import { icon } from '~/styles/icon'
 import { media } from '~/styles/media.stylex'
 import {
   color,
@@ -169,6 +173,7 @@ function stopPropagation(event: MouseEvent) {
 export function ProjectCard({ project, compact = false }: ProjectCardProps) {
   const {
       permalink,
+      slug,
       title,
       description,
       kind,
@@ -192,21 +197,28 @@ export function ProjectCard({ project, compact = false }: ProjectCardProps) {
 
   return (
     <article {...stylex.props(styles.card, compact && styles.compact)}>
-      <Link href={permalink} aria-label={`${title}: project notes`} {...stylex.props(styles.cardLink)}>
+      <Link
+        href={permalink}
+        transitionTypes={['nav-forward']}
+        aria-label={`${title}: project notes`}
+        {...stylex.props(styles.cardLink)}
+      >
         <span className="visually-hidden">{title}</span>
       </Link>
 
       <p {...stylex.props(styles.meta)}>
         <span {...stylex.props(styles.metaPrimary)}>{headerLabel}</span>
-        {isContribution && prNumber ? <span>#{prNumber}</span> : null}
+        {isContribution && prNumber !== undefined && <span>#{prNumber}</span>}
         <span>{year}</span>
-        {status ? <span>{t(`status.${status}`)}</span> : null}
+        {status && <span>{t(`status.${status}`)}</span>}
       </p>
 
-      <h3 {...stylex.props(styles.title)}>{title}</h3>
+      <ViewTransition default="none" name={titleTransitionName('projects', slug)} share="text-morph">
+        <h3 {...stylex.props(styles.title)}>{title}</h3>
+      </ViewTransition>
       <p {...stylex.props(styles.description)}>{description}</p>
 
-      {tags.length > 0 ? (
+      {tags.length > 0 && (
         <ul {...stylex.props(styles.tags)}>
           {tags.map((tag) => (
             <li key={tag}>
@@ -220,7 +232,7 @@ export function ProjectCard({ project, compact = false }: ProjectCardProps) {
             </li>
           ))}
         </ul>
-      ) : null}
+      )}
 
       <div {...stylex.props(styles.bottom)}>
         {stat ? (
@@ -233,7 +245,7 @@ export function ProjectCard({ project, compact = false }: ProjectCardProps) {
         )}
 
         <div {...stylex.props(styles.actions)}>
-          {liveUrl ? (
+          {liveUrl && (
             <a
               href={liveUrl}
               target="_blank"
@@ -241,9 +253,9 @@ export function ProjectCard({ project, compact = false }: ProjectCardProps) {
               onClick={stopPropagation}
               {...stylex.props(styles.action)}
             >
-              {liveLabel ?? t('liveDemo')} <span aria-hidden="true">↗</span>
+              {liveLabel ?? t('liveDemo')} <ArrowUpRightIcon aria-hidden="true" {...stylex.props(icon.inline)} />
             </a>
-          ) : null}
+          )}
           <a
             href={primaryHref}
             target="_blank"
@@ -251,7 +263,7 @@ export function ProjectCard({ project, compact = false }: ProjectCardProps) {
             onClick={stopPropagation}
             {...stylex.props(styles.action)}
           >
-            {primaryLabel} <span aria-hidden="true">↗</span>
+            {primaryLabel} <ArrowUpRightIcon aria-hidden="true" {...stylex.props(icon.inline)} />
           </a>
         </div>
       </div>

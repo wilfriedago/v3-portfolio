@@ -1,8 +1,10 @@
 import { Fragment } from 'react'
-import  { type ReactNode } from 'react'
+import { type ReactNode } from 'react'
 
 import * as stylex from '@stylexjs/stylex'
+import { ArrowDownIcon, ArrowRightIcon } from 'lucide-react'
 
+import { icon } from '~/styles/icon'
 import { media } from '~/styles/media.stylex'
 import { color, font, fontSize, fontWeight, letterSpacing, lineHeight, radius, space } from '~/styles/tokens.stylex'
 
@@ -327,7 +329,7 @@ function DiagramFigure({ children, caption }: DiagramFigureProps) {
   return (
     <figure {...stylex.props(styles.figure)}>
       {children}
-      {caption ? <figcaption {...stylex.props(styles.caption)}>{caption}</figcaption> : null}
+      {caption && <figcaption {...stylex.props(styles.caption)}>{caption}</figcaption>}
     </figure>
   )
 }
@@ -346,11 +348,15 @@ export function FlowDiagram({ nodes, direction = 'horizontal', caption }: FlowDi
         {nodes.map((node, index) => (
           <Fragment key={`${node}-${index}`}>
             <span {...stylex.props(styles.node)}>{node}</span>
-            {index < nodes.length - 1 ? (
+            {index < nodes.length - 1 && (
               <span aria-hidden="true" {...stylex.props(styles.arrow)}>
-                {direction === 'vertical' ? '↓' : '→'}
+                {direction === 'vertical' ? (
+                  <ArrowDownIcon {...stylex.props(icon.inline)} />
+                ) : (
+                  <ArrowRightIcon {...stylex.props(icon.inline)} />
+                )}
               </span>
-            ) : null}
+            )}
           </Fragment>
         ))}
       </div>
@@ -409,7 +415,7 @@ export function HubDiagram({ left, center, right, caption }: HubDiagramProps) {
         <div {...stylex.props(styles.hubColumn)}>
           <div {...stylex.props(styles.hubItem)}>
             <p {...stylex.props(styles.hubTitle)}>{left.title}</p>
-            {left.body ? <p {...stylex.props(styles.hubBody)}>{left.body}</p> : null}
+            {left.body && <p {...stylex.props(styles.hubBody)}>{left.body}</p>}
           </div>
         </div>
         <div {...stylex.props(styles.hubCenter)}>{center}</div>
@@ -417,7 +423,7 @@ export function HubDiagram({ left, center, right, caption }: HubDiagramProps) {
           {right.map((item) => (
             <div key={item.title} {...stylex.props(styles.hubItem)}>
               <p {...stylex.props(styles.hubTitle)}>{item.title}</p>
-              {item.body ? <p {...stylex.props(styles.hubBody)}>{item.body}</p> : null}
+              {item.body && <p {...stylex.props(styles.hubBody)}>{item.body}</p>}
             </div>
           ))}
         </div>
@@ -523,7 +529,7 @@ export function ComparisonDiagram({ left, right, caption }: ComparisonDiagramPro
             aria-label={column.title}
             {...stylex.props(styles.comparisonColumn, index === 1 && styles.comparisonStrong)}
           >
-            {column.eyebrow ? <p {...stylex.props(styles.comparisonEyebrow)}>{column.eyebrow}</p> : null}
+            {column.eyebrow && <p {...stylex.props(styles.comparisonEyebrow)}>{column.eyebrow}</p>}
             <h4 {...stylex.props(styles.comparisonTitle)}>{column.title}</h4>
             <ul {...stylex.props(styles.comparisonItems)}>
               {column.items.map((item) => (

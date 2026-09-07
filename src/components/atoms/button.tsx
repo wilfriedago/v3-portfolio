@@ -1,5 +1,6 @@
-import  { type MouseEventHandler, type ReactNode } from 'react'
+import { type MouseEventHandler, type ReactNode } from 'react'
 
+import { Button as BaseButton } from '@base-ui/react/button'
 import * as stylex from '@stylexjs/stylex'
 
 import { Link } from '~/i18n/navigation'
@@ -110,6 +111,13 @@ export type ButtonProps = ActionProps | LinkProps
  * colour, height, padding and radius comes from the `button` component tokens —
  * no variant hard-codes a value.
  *
+ * The acting branch is Base UI's `Button`, which owns the disabled semantics
+ * (it drops interaction handlers rather than relying on the attribute alone)
+ * and can be composed through `render`. The navigating branches stay a real
+ * anchor on purpose: Base UI's button applied to a link adds button semantics
+ * — `role="button"` among them — and a link announced as a button loses what
+ * makes it a link, from how a screen reader reads it to opening in a new tab.
+ *
  * The prop surface is deliberately narrow rather than a DOM passthrough: widen
  * it when something concrete needs it.
  */
@@ -144,8 +152,14 @@ export function Button(props: ButtonProps) {
   }
 
   return (
-    <button type={props.type ?? 'button'} onClick={props.onClick} disabled={disabled} aria-label={label} {...applied}>
+    <BaseButton
+      type={props.type ?? 'button'}
+      onClick={props.onClick}
+      disabled={disabled}
+      aria-label={label}
+      {...applied}
+    >
       {children}
-    </button>
+    </BaseButton>
   )
 }

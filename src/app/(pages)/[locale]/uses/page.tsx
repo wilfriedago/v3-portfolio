@@ -1,6 +1,7 @@
-import  { type Metadata } from 'next'
+import { type Metadata } from 'next'
 
 import * as stylex from '@stylexjs/stylex'
+import { ArrowUpRightIcon } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 
 import { Container } from '~/components/atoms/container'
@@ -8,8 +9,9 @@ import { PageHeader } from '~/components/organisms/page-header'
 
 import { site } from '~/config/site'
 import { routing } from '~/i18n/routing'
-import  { type Locale } from '~/i18n/routing'
+import { type Locale } from '~/i18n/routing'
 import { localizedAlternates, localizedUrl } from '~/lib/seo'
+import { icon } from '~/styles/icon'
 import { media } from '~/styles/media.stylex'
 import { color, font, fontSize, letterSpacing, lineHeight, motion, radius, space } from '~/styles/tokens.stylex'
 
@@ -74,6 +76,9 @@ const styles = stylex.create({
   items: { display: 'flex', flexDirection: 'column', gap: space.x1, listStyle: 'none', margin: 0, padding: 0 },
   link: {
     color: { ':hover': color.accent, default: color.fg },
+    display: 'inline-flex',
+    gap: space.x1,
+    alignItems: 'center',
     textDecorationColor: color.accentBorder,
     textDecorationLine: 'underline',
     textUnderlineOffset: '3px',
@@ -107,13 +112,13 @@ const groups: { title: string; items: UsesItem[] }[] = [
     title: 'Editor & terminal'
   },
   {
+    title: 'Languages & tools',
     items: [
       { name: 'Next.js', note: 'App Router and server components — this site runs on it.', href: 'https://nextjs.org' },
       { name: 'StyleX', note: 'Compile-time atomic CSS with typed design tokens.', href: 'https://stylexjs.com' },
       { name: 'Velite', note: 'Type-safe content layer: MDX in, validated data out.', href: 'https://velite.js.org' },
       { name: 'TypeScript', note: 'Strict mode, everywhere, no exceptions.' }
-    ],
-    title: 'Languages & tools'
+    ]
   },
   {
     items: [
@@ -170,7 +175,7 @@ export default async function UsesPage({ params }: { params: Promise<{ locale: L
                     <span {...stylex.props(styles.name)}>
                       {item.href ? (
                         <a href={item.href} target="_blank" rel="noreferrer" {...stylex.props(styles.link)}>
-                          {item.name} <span aria-hidden="true">↗</span>
+                          {item.name} <ArrowUpRightIcon aria-hidden="true" {...stylex.props(icon.inline)} />
                         </a>
                       ) : (
                         item.name

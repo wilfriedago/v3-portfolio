@@ -1,8 +1,10 @@
-import  { type ReactNode } from 'react'
+import { type ReactNode } from 'react'
 
 import * as stylex from '@stylexjs/stylex'
+import { ArrowRightIcon } from 'lucide-react'
 
 import { Link } from '~/i18n/navigation'
+import { icon } from '~/styles/icon'
 import { media } from '~/styles/media.stylex'
 import {
   color,
@@ -117,11 +119,11 @@ export function NowCard({ headingPrefix, headingAccent, date, entries, footerLin
           </h2>
           <p {...stylex.props(styles.date)}>{date}</p>
         </div>
-        {footerLink ? (
+        {footerLink && (
           <Link href={footerLink.href} {...stylex.props(styles.footerLink)}>
-            {footerLink.label} →
+            {footerLink.label} <ArrowRightIcon aria-hidden="true" {...stylex.props(icon.inline)} />
           </Link>
-        ) : null}
+        )}
       </div>
 
       <ul {...stylex.props(styles.list)}>

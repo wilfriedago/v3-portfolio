@@ -1,6 +1,7 @@
-import  { type Metadata } from 'next'
+import { type Metadata } from 'next'
 
 import * as stylex from '@stylexjs/stylex'
+import { ArrowUpRightIcon } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 
 import { Container } from '~/components/atoms/container'
@@ -8,8 +9,9 @@ import { PageHeader } from '~/components/organisms/page-header'
 
 import { resumeUrl, site, socials } from '~/config/site'
 import { routing } from '~/i18n/routing'
-import  { type Locale } from '~/i18n/routing'
+import { type Locale } from '~/i18n/routing'
 import { localizedAlternates, localizedUrl } from '~/lib/seo'
+import { icon } from '~/styles/icon'
 import { media } from '~/styles/media.stylex'
 import {
   color,
@@ -160,7 +162,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           <dd {...stylex.props(styles.value)}>
             {socials.map((social, index) => (
               <span key={social.label}>
-                {index > 0 ? ' · ' : null}
+                {index > 0 && ' · '}
                 <a
                   href={social.href}
                   target={social.href.startsWith('mailto:') ? undefined : '_blank'}
@@ -182,7 +184,8 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
               aria-label="Resume PDF (opens in new tab)"
               {...stylex.props(styles.link)}
             >
-              {resumeUrl(locale).split('/').pop()} <span aria-hidden="true">↗</span>
+              {resumeUrl(locale).split('/').pop()}{' '}
+              <ArrowUpRightIcon aria-hidden="true" {...stylex.props(icon.inline)} />
             </a>
           </dd>
         </dl>

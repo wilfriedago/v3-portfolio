@@ -1,6 +1,6 @@
 # Wilfried Ago — portfolio
 
-Personal site: work, projects, writing, and the usual `/about`, `/now` and
+Personal site: work, projects, notes, and the usual `/about`, `/now` and
 `/uses` pages, in English, French and German.
 
 Built with **Next.js 16** (App Router, server components), **StyleX** for
@@ -37,9 +37,9 @@ Content lives in `contents/<locale>/<collection>/*.mdx`:
 
 ```
 contents/
-  en/writing/hello-world.mdx
-  fr/writing/hello-world.mdx
-  de/writing/hello-world.mdx
+  en/notes/hello-world.mdx
+  fr/notes/hello-world.mdx
+  de/notes/hello-world.mdx
 ```
 
 - **A file's language comes from its directory**, not from frontmatter. The
@@ -50,7 +50,7 @@ contents/
 - Reading time and word count are derived from the body, so they cannot drift.
 - `draft: true` hides an entry without deleting it.
 
-Collections: `writing` (essays), `work` (longer case studies), `projects`
+Collections: `notes` (essays), `work` (longer case studies), `projects`
 (personal work and open-source contributions). Any project with a `liveUrl` is
 surfaced automatically in the nav's Projects dropdown.
 

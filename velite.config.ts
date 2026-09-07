@@ -22,7 +22,7 @@ import { defineCollection, defineConfig, s } from 'velite'
  * silently make everything fall back to the default locale.
  */
 const LOCALES = new Set(['en', 'fr', 'de']),
-  COLLECTION_DIRS = new Set(['writing', 'work', 'projects'])
+  COLLECTION_DIRS = new Set(['notes', 'work', 'projects'])
 
 function localeFrom(path: string): string {
   const segments = path.replaceAll('\\', '/').split('/'),
@@ -61,9 +61,9 @@ const stat = s
     order: s.number().optional(),
     title: s.string().max(120)
   },
-  writing = defineCollection({
-    name: 'Writing',
-    pattern: '*/writing/**/*.mdx',
+  notes = defineCollection({
+    name: 'Note',
+    pattern: '*/notes/**/*.mdx',
     schema: s
       .object({
         ...shared,
@@ -80,7 +80,7 @@ const stat = s
       })
       .transform((data, { meta }) => {
         const locale = localeFrom(meta.path)
-        return { ...data, locale, permalink: `/writing/${data.slug}` }
+        return { ...data, locale, permalink: `/notes/${data.slug}` }
       })
   }),
   work = defineCollection({
@@ -132,7 +132,7 @@ const stat = s
   })
 
 export default defineConfig({
-  collections: { projects, work, writing },
+  collections: { projects, work, notes },
   mdx: {
     // Headings get ids and become linkable; `prose.css` reveals the anchor on hover.
     remarkPlugins: [remarkGfm],

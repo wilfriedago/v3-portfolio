@@ -1,14 +1,14 @@
-import  { type MetadataRoute } from 'next'
+import { type MetadataRoute } from 'next'
 
 import { site } from '~/config/site'
 import { routing } from '~/i18n/routing'
-import { getProjectEntries, getWorkEntries, getWritingEntries } from '~/lib/content'
+import { getProjectEntries, getWorkEntries, getNoteEntries } from '~/lib/content'
 
 const STATIC_PATHS = [
   { changeFrequency: 'weekly' as const, path: '', priority: 1 },
   { changeFrequency: 'monthly' as const, path: '/work', priority: 0.8 },
   { changeFrequency: 'monthly' as const, path: '/projects', priority: 0.7 },
-  { changeFrequency: 'weekly' as const, path: '/writing', priority: 0.8 },
+  { changeFrequency: 'weekly' as const, path: '/notes', priority: 0.8 },
   { changeFrequency: 'yearly' as const, path: '/about', priority: 0.5 },
   { changeFrequency: 'monthly' as const, path: '/now', priority: 0.6 },
   { changeFrequency: 'yearly' as const, path: '/uses', priority: 0.4 }
@@ -56,7 +56,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       })
     }
 
-    for (const entry of getWritingEntries(locale)) {
+    for (const entry of getNoteEntries(locale)) {
       entries.push({
         alternates: alternates(entry.permalink),
         changeFrequency: 'monthly',

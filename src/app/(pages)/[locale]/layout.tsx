@@ -1,21 +1,23 @@
 import '~/styles/app.css'
 
-import  { type Metadata, type Viewport } from 'next'
+import { type Metadata, type Viewport } from 'next'
 import { notFound } from 'next/navigation'
 
 import * as stylex from '@stylexjs/stylex'
 import { Analytics } from '@vercel/analytics/next'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 import { NextIntlClientProvider, hasLocale } from 'next-intl'
 import { getTranslations } from 'next-intl/server'
 
 import { BackToTop } from '~/components/molecules/back-to-top'
+import { SkipLink } from '~/components/molecules/skip-link'
 import { Cursor } from '~/components/organisms/cursor'
 import { Footer } from '~/components/organisms/footer'
 import { Nav } from '~/components/organisms/nav'
 
 import { site } from '~/config/site'
 import { localeTags, routing } from '~/i18n/routing'
-import  { type Locale } from '~/i18n/routing'
+import { type Locale } from '~/i18n/routing'
 import { getLiveProjects } from '~/lib/content'
 import { localizedAlternates, localizedUrl } from '~/lib/seo'
 import { fontVariables } from '~/styles/fonts'
@@ -55,7 +57,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     notFound()
   }
 
-  const t = await getTranslations({ locale, namespace: 'writing' })
+  const t = await getTranslations({ locale, namespace: 'notes' })
 
   return {
     alternates: {
@@ -92,34 +94,29 @@ export const viewport: Viewport = {
   themeColor: '#0b0d10'
 }
 
-export default async function LocaleLayout({
-  children,
-  params
-}: {
+interface LocaleLayoutProps {
   children: React.ReactNode
   params: Promise<{ locale: string }>
-}) {
+}
+
+export default async function LocaleLayout({ children, params }: LocaleLayoutProps) {
   const { locale } = await params
+
   if (!hasLocale(routing.locales, locale)) {
     notFound()
   }
 
-  // Opts this layout into static rendering for the locale.
-
-  const t = await getTranslations({ locale, namespace: 'nav' }),
-    liveProjects = getLiveProjects(locale as Locale).map(({ slug, title, liveUrl }) => ({
-      liveUrl,
-      slug,
-      title
-    }))
+  const liveProjects = getLiveProjects(locale as Locale).map(({ slug, title, liveUrl }) => ({
+    liveUrl,
+    slug,
+    title
+  }))
 
   return (
-    <html lang={locale} className={fontVariables}>
+    <html lang={locale} className={fontVariables} data-scroll-behavior="smooth">
       <body>
         <NextIntlClientProvider>
-          <a href="#main-content" {...stylex.props(styles.skipLink)}>
-            {t('skipToContent')}
-          </a>
+          <SkipLink />
           <Cursor />
           <Nav liveProjects={liveProjects} />
           <main id="main-content" {...stylex.props(styles.main)}>
@@ -127,6 +124,7 @@ export default async function LocaleLayout({
           </main>
           <Footer />
           <BackToTop />
+          <SpeedInsights />
           <Analytics mode={process.env.NODE_ENV === 'production' ? 'production' : 'development'} />
         </NextIntlClientProvider>
       </body>

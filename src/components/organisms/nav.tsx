@@ -3,23 +3,24 @@
 import { useEffect, useRef, useState } from 'react'
 
 import * as stylex from '@stylexjs/stylex'
+import { ArrowRightIcon, ArrowUpRightIcon, ChevronDownIcon } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 
 import { Button } from '~/components/atoms/button'
-import { Icon } from '~/components/atoms/icon'
 import { Monogram } from '~/components/atoms/monogram'
 import { LanguageSwitcher } from '~/components/molecules/language-switcher'
 
 import { resumeUrl, site } from '~/config/site'
 import { Link, usePathname } from '~/i18n/navigation'
-import  { type Project } from '~/lib/content'
+import { type Project } from '~/lib/content'
+import { icon } from '~/styles/icon'
 import { media } from '~/styles/media.stylex'
 import { color, font, fontSize, layout, letterSpacing, motion, radius, shadow, space } from '~/styles/tokens.stylex'
 
-/* Projects sits between Work and Writing as a dropdown, not a plain link. */
+/* Projects sits between Work and Notes as a dropdown, not a plain link. */
 const itemsBeforeProjects = [{ href: '/work', key: 'work' }] as const,
   itemsAfterProjects = [
-    { href: '/writing', key: 'writing' },
+    { href: '/notes', key: 'notes' },
     { href: '/about', key: 'about' },
     { href: '/now', key: 'now' },
     { href: '/uses', key: 'uses' }
@@ -29,7 +30,9 @@ const itemsBeforeProjects = [{ href: '/work', key: 'work' }] as const,
       color: color.accent
     },
     chevron: {
-      fontSize: fontSize.xs4,
+      // No font size: the icon is sized in `em`, so it tracks the trigger's
+      // own text. The 9px the old ▾ glyph used reads as a hairline once the
+      // glyph is a stroked chevron.
       transform: 'none',
       transitionDuration: motion.fast,
       transitionProperty: 'transform',
@@ -162,6 +165,9 @@ const itemsBeforeProjects = [{ href: '/work', key: 'work' }] as const,
       position: 'fixed',
       right: 0,
       top: 0,
+      // Lifts the bar out of the page snapshot so it stays put while pages
+      // slide underneath; see view-transitions.css.
+      viewTransitionName: 'persistent-nav',
       zIndex: 500
     }
   })
@@ -214,7 +220,9 @@ function ProjectsDropdown({ liveProjects }: NavProps) {
   // Clear any pending close on unmount so it cannot fire against a stale root.
   useEffect(
     () => () => {
-      if (closeTimeoutRef.current) {clearTimeout(closeTimeoutRef.current)}
+      if (closeTimeoutRef.current) {
+        clearTimeout(closeTimeoutRef.current)
+      }
     },
     []
   )
@@ -267,11 +275,12 @@ function ProjectsDropdown({ liveProjects }: NavProps) {
           {...stylex.props(styles.link, (onProjectsPage || open) && styles.active)}
         >
           {t('projects')}
-          <span aria-hidden="true" {...stylex.props(styles.chevron, open && styles.chevronOpen)}>
-            ▾
-          </span>
+          <ChevronDownIcon
+            aria-hidden="true"
+            {...stylex.props(icon.inline, styles.chevron, open && styles.chevronOpen)}
+          />
         </button>
-        {open ? (
+        {open && (
           <ul role="menu" aria-label={t('projects')} {...stylex.props(styles.dropdown)}>
             <li role="none" {...stylex.props(styles.dropdownLabel)}>
               {t('live')}
@@ -286,7 +295,7 @@ function ProjectsDropdown({ liveProjects }: NavProps) {
                   {...stylex.props(styles.dropdownItem)}
                 >
                   {entry.title}
-                  <span aria-hidden="true">↗</span>
+                  <ArrowUpRightIcon aria-hidden="true" {...stylex.props(icon.inline)} />
                 </a>
               </li>
             ))}
@@ -296,11 +305,11 @@ function ProjectsDropdown({ liveProjects }: NavProps) {
             <li role="none">
               <Link role="menuitem" href="/projects" {...stylex.props(styles.dropdownCta)}>
                 {t('allProjects')}
-                <span aria-hidden="true">→</span>
+                <ArrowRightIcon aria-hidden="true" {...stylex.props(icon.inline)} />
               </Link>
             </li>
           </ul>
-        ) : null}
+        )}
       </div>
     </li>
   )
@@ -354,7 +363,7 @@ export function Nav({ liveProjects }: NavProps) {
           <li>
             <Button href={resumeUrl(locale)} external variant="outline" size="sm" label={t('resumeAria')}>
               {t('resume')}
-              <Icon name="arrowUpRight" />
+              <ArrowUpRightIcon aria-hidden="true" {...stylex.props(icon.inline)} />
             </Button>
           </li>
 

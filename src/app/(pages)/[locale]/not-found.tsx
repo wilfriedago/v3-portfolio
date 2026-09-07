@@ -1,9 +1,11 @@
 import * as stylex from '@stylexjs/stylex'
+import { ArrowRightIcon } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 
 import { Container } from '~/components/atoms/container'
 
 import { Link } from '~/i18n/navigation'
+import { icon } from '~/styles/icon'
 import { color, font, fontSize, fontWeight, letterSpacing, lineHeight, motion, space } from '~/styles/tokens.stylex'
 
 const styles = stylex.create({
@@ -61,10 +63,10 @@ export default function NotFound() {
         <p {...stylex.props(styles.subtitle)}>{t('body')}</p>
         <div {...stylex.props(styles.actions)}>
           <Link href="/" {...stylex.props(styles.link)}>
-            {t('home')} <span aria-hidden="true">→</span>
+            {t('home')} <ArrowRightIcon aria-hidden="true" {...stylex.props(icon.inline)} />
           </Link>
-          <Link href="/writing" {...stylex.props(styles.link)}>
-            {t('writing')} <span aria-hidden="true">→</span>
+          <Link href="/notes" {...stylex.props(styles.link)}>
+            {t('notes')} <ArrowRightIcon aria-hidden="true" {...stylex.props(icon.inline)} />
           </Link>
         </div>
       </Container>

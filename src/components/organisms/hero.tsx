@@ -1,17 +1,18 @@
-import  { type ReactNode } from 'react'
+import { type ReactNode } from 'react'
 
 import * as stylex from '@stylexjs/stylex'
+import { ArrowRightIcon, ArrowUpRightIcon } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 
 import { Button } from '~/components/atoms/button'
 import { Container } from '~/components/atoms/container'
-import { Icon } from '~/components/atoms/icon'
 import { PhotoFrame } from '~/components/atoms/photo-frame'
 import { StatusCard } from '~/components/molecules/status-card'
 
 import { resumeUrl, site } from '~/config/site'
 import { Link } from '~/i18n/navigation'
-import  { type Writing } from '~/lib/content'
+import { type Note } from '~/lib/content'
+import { icon } from '~/styles/icon'
 import { media } from '~/styles/media.stylex'
 import {
   color,
@@ -100,7 +101,7 @@ const richTags = { strong: (chunks: ReactNode) => <strong>{chunks}</strong> },
 
 interface HeroProps {
   /** The most recent post, surfaced as a "Latest:" link. Passed in by the page. */
-  latest?: Writing
+  latest?: Note
 }
 
 export function Hero({ latest }: HeroProps) {
@@ -126,18 +127,19 @@ export function Hero({ latest }: HeroProps) {
             <div {...stylex.props(styles.ctas)}>
               <Button href={resumeUrl(locale)} external variant="primary">
                 {t('viewResume')}
-                <Icon name="arrowUpRight" />
+                <ArrowUpRightIcon aria-hidden="true" {...stylex.props(icon.inline)} />
               </Button>
               <Button href={`mailto:${site.email}`} external variant="secondary">
                 {t('getInTouch')}
               </Button>
             </div>
 
-            {latest ? (
+            {latest && (
               <Link href={latest.permalink} {...stylex.props(styles.latest)}>
-                {tHome('latest', { title: latest.title })} <span aria-hidden="true">→</span>
+                {tHome('latest', { title: latest.title })}
+                <ArrowRightIcon aria-hidden="true" {...stylex.props(icon.inline)} />
               </Link>
-            ) : null}
+            )}
           </div>
 
           <div {...stylex.props(styles.right)}>

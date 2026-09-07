@@ -1,19 +1,21 @@
-import  { type Metadata } from 'next'
+import { type Metadata } from 'next'
 
 import * as stylex from '@stylexjs/stylex'
 import { getTranslations } from 'next-intl/server'
 
 import { Container } from '~/components/atoms/container'
 import { EmptyState } from '~/components/atoms/empty-state'
+import { PageTransition } from '~/components/atoms/page-transition'
 import { FilterBar } from '~/components/molecules/filter-bar'
-import  { type FilterOption } from '~/components/molecules/filter-bar'
+import { type FilterOption } from '~/components/molecules/filter-bar'
 import { PageHeader } from '~/components/organisms/page-header'
 import { WorkCard } from '~/components/organisms/work-card'
 
 import { routing } from '~/i18n/routing'
-import  { type Locale } from '~/i18n/routing'
+import { type Locale } from '~/i18n/routing'
 import { collectTech, getWorkEntries } from '~/lib/content'
 import { localizedAlternates, localizedUrl } from '~/lib/seo'
+import { titleTransitionName } from '~/lib/view-transitions'
 import { space } from '~/styles/tokens.stylex'
 
 const styles = stylex.create({
@@ -62,33 +64,36 @@ export default async function WorkIndexPage({
     ]
 
   return (
-    <section aria-labelledby="work-index-title" {...stylex.props(styles.page)}>
-      <Container>
-        <PageHeader eyebrow={tNav('work')} title={t('title')} titleId="work-index-title" intro={t('intro')}>
-          <FilterBar label={t('filterLabel')} options={filters} />
-        </PageHeader>
+    <PageTransition>
+      <section aria-labelledby="work-index-title" {...stylex.props(styles.page)}>
+        <Container>
+          <PageHeader eyebrow={tNav('work')} title={t('title')} titleId="work-index-title" intro={t('intro')}>
+            <FilterBar label={t('filterLabel')} options={filters} />
+          </PageHeader>
 
-        {entries.length === 0 ? (
-          <EmptyState>{selectedTech ? t('emptyFiltered', { tech: selectedTech }) : t('empty')}</EmptyState>
-        ) : (
-          <div {...stylex.props(styles.grid)}>
-            {entries.map((entry) => (
-              <WorkCard
-                key={entry.slug}
-                href={entry.permalink}
-                eyebrow={entry.eyebrow}
-                title={entry.title}
-                description={entry.description}
-                tech={entry.tech}
-                stat={entry.stat}
-                diagram={entry.diagram}
-                variant={entry.featured ? 'hero' : 'small'}
-                linkLabel={entry.featured ? t('readCaseStudy') : t('caseStudy')}
-              />
-            ))}
-          </div>
-        )}
-      </Container>
-    </section>
+          {entries.length === 0 ? (
+            <EmptyState>{selectedTech ? t('emptyFiltered', { tech: selectedTech }) : t('empty')}</EmptyState>
+          ) : (
+            <div {...stylex.props(styles.grid)}>
+              {entries.map((entry) => (
+                <WorkCard
+                  key={entry.slug}
+                  transitionName={titleTransitionName('work', entry.slug)}
+                  href={entry.permalink}
+                  eyebrow={entry.eyebrow}
+                  title={entry.title}
+                  description={entry.description}
+                  tech={entry.tech}
+                  stat={entry.stat}
+                  diagram={entry.diagram}
+                  variant={entry.featured ? 'hero' : 'small'}
+                  linkLabel={entry.featured ? t('readCaseStudy') : t('caseStudy')}
+                />
+              ))}
+            </div>
+          )}
+        </Container>
+      </section>
+    </PageTransition>
   )
 }

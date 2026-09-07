@@ -1,7 +1,9 @@
 import { Fragment } from 'react'
 
 import * as stylex from '@stylexjs/stylex'
+import { ArrowRightIcon } from 'lucide-react'
 
+import { icon } from '~/styles/icon'
 import { color, font, fontSize, radius, space } from '~/styles/tokens.stylex'
 
 const styles = stylex.create({
@@ -57,8 +59,7 @@ export interface WorkDiagramProps {
   caption?: string
 }
 
-/** A compact flow sketch used as the visual on work and project cards. */
-export function WorkDiagram({ nodes, separator = '→', separators, caption }: WorkDiagramProps) {
+export function WorkDiagram({ nodes, separator, separators, caption }: WorkDiagramProps) {
   if (nodes.length === 0) {
     return null
   }
@@ -69,13 +70,16 @@ export function WorkDiagram({ nodes, separator = '→', separators, caption }: W
         {nodes.map((node, index) => (
           <Fragment key={`${node}-${index}`}>
             <span {...stylex.props(styles.node)}>{node}</span>
-            {index < nodes.length - 1 ? (
-              <span {...stylex.props(styles.separator)}>{separators?.[index] ?? separator}</span>
-            ) : null}
+            {index < nodes.length - 1 && (
+              <span {...stylex.props(styles.separator)}>
+                {/* Content may supply its own connector; ours is an icon. */}
+                {separators?.[index] ?? separator ?? <ArrowRightIcon {...stylex.props(icon.inline)} />}
+              </span>
+            )}
           </Fragment>
         ))}
       </div>
-      {caption ? <p {...stylex.props(styles.caption)}>{caption}</p> : null}
+      {caption && <p {...stylex.props(styles.caption)}>{caption}</p>}
     </div>
   )
 }

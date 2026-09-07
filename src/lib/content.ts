@@ -1,11 +1,11 @@
-import  { type Locale } from '~/i18n/routing'
+import { type Locale } from '~/i18n/routing'
 
 // The only module that reaches into Velite's generated output directly. A
 // Relative path rather than an alias so bundler resolution can never be
 // Ambiguous; everything else imports from here.
-import { projects as rawProjects, work as rawWork, writing as rawWriting } from '../../.velite'
+import { projects as rawProjects, work as rawWork, notes as rawNotes } from '../../.velite'
 
-export type Writing = (typeof rawWriting)[number]
+export type Note = (typeof rawNotes)[number]
 export type Work = (typeof rawWork)[number]
 export type Project = (typeof rawProjects)[number]
 
@@ -37,8 +37,8 @@ const newestFirst = (a: { date: string }, b: { date: string }) =>
   forLocale = <T extends { locale: string }>(entries: T[], locale: Locale): T[] =>
     entries.filter((e) => e.locale === locale)
 
-export function getWritingEntries(locale: Locale): Writing[] {
-  return forLocale(published(rawWriting), locale).toSorted(newestFirst)
+export function getNoteEntries(locale: Locale): Note[] {
+  return forLocale(published(rawNotes), locale).toSorted(newestFirst)
 }
 
 export function getWorkEntries(locale: Locale): Work[] {
@@ -52,11 +52,11 @@ export function getProjectEntries(locale: Locale): Project[] {
 /** Anything with a live URL is surfaced in the nav dropdown, data-driven. */
 export const getLiveProjects = (locale: Locale): Project[] => getProjectEntries(locale).filter((e) => e.liveUrl)
 
-export const getWriting = (locale: Locale, slug: string) => getWritingEntries(locale).find((e) => e.slug === slug)
+export const getNote = (locale: Locale, slug: string) => getNoteEntries(locale).find((e) => e.slug === slug)
 export const getWork = (locale: Locale, slug: string) => getWorkEntries(locale).find((e) => e.slug === slug)
 export const getProject = (locale: Locale, slug: string) => getProjectEntries(locale).find((e) => e.slug === slug)
 
-export type CollectionName = 'writing' | 'work' | 'projects'
+export type CollectionName = 'notes' | 'work' | 'projects'
 
 /**
  * The identifying fields shared by all three collections. Narrowing to this
@@ -71,8 +71,8 @@ interface Identity {
 const pick = ({ locale, slug }: Identity): Identity => ({ locale, slug })
 
 function identities(collection: CollectionName): Identity[] {
-  if (collection === 'writing') {
-    return published(rawWriting).map(pick)
+  if (collection === 'notes') {
+    return published(rawNotes).map(pick)
   }
   if (collection === 'work') {
     return published(rawWork).map(pick)

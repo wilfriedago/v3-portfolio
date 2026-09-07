@@ -1,0 +1,162 @@
+/*
+ * View transition animations.
+ *
+ * These cannot live in StyleX: every selector here is a
+ * `::view-transition-*` pseudo-element matched by a *view transition class*,
+ * which React assigns from the `enter` / `exit` / `share` / `default` props on
+ * `<ViewTransition>`. StyleX has no way to express either.
+ *
+ * The class names below are the contract with the components:
+ *
+ *   nav-forward / nav-back   src/components/atoms/page-transition.tsx
+ *   text-morph               shared titles: cards -> detail headings
+ *   persistent-*             fixed chrome, pinned so it does not slide
+ *
+ * Adapted from .agents/skills/vercel-react-view-transitions.
+ */
+
+:root {
+  --duration-exit: 150ms;
+  --duration-enter: 210ms;
+  --duration-move: 400ms;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide {
+  from {
+    translate: var(--slide-offset);
+  }
+  to {
+    translate: 0;
+  }
+}
+
+/* ---- Directional navigation ----------------------------------------- */
+
+/*
+ * Going deeper (index -> detail) slides the new page in from the right;
+ * coming back reverses it. Direction is the whole point: it says which way
+ * you moved through the hierarchy.
+ */
+
+::view-transition-old(.nav-forward) {
+  --slide-offset: -60px;
+
+  animation:
+    var(--duration-exit) ease-in both fade reverse,
+    var(--duration-move) ease-in-out both slide reverse;
+}
+
+::view-transition-new(.nav-forward) {
+  --slide-offset: 60px;
+
+  animation:
+    var(--duration-enter) ease-out var(--duration-exit) both fade,
+    var(--duration-move) ease-in-out both slide;
+}
+
+::view-transition-old(.nav-back) {
+  --slide-offset: 60px;
+
+  animation:
+    var(--duration-exit) ease-in both fade reverse,
+    var(--duration-move) ease-in-out both slide reverse;
+}
+
+::view-transition-new(.nav-back) {
+  --slide-offset: -60px;
+
+  animation:
+    var(--duration-enter) ease-out var(--duration-exit) both fade,
+    var(--duration-move) ease-in-out both slide;
+}
+
+/* ---- Shared title morph --------------------------------------------- */
+
+/*
+ * A card title and the heading it opens are the same words at two sizes, so
+ * they morph rather than cross-fade. `text-morph` rather than a plain morph:
+ * a shared element is a raster snapshot, and scaling a small snapshot up to
+ * an h1 leaves a visible ghost. Hiding the old snapshot and pinning the new
+ * one to its top-left renders the text crisply at its real size instead.
+ */
+
+::view-transition-group(.text-morph) {
+  animation-duration: var(--duration-move);
+}
+
+::view-transition-old(.text-morph) {
+  display: none;
+}
+
+::view-transition-new(.text-morph) {
+  animation: none;
+  object-fit: none;
+  object-position: left top;
+}
+
+/* ---- Persistent chrome ---------------------------------------------- */
+
+/*
+ * Fixed elements are captured in the page snapshot and would slide with it.
+ * Naming them lifts each into its own group, and freezing that group keeps
+ * them still while the page moves underneath.
+ */
+
+::view-transition-group(persistent-nav),
+::view-transition-group(persistent-cursor-corner),
+::view-transition-group(persistent-cursor-dot),
+::view-transition-group(persistent-back-to-top),
+::view-transition-group(persistent-reading-progress) {
+  animation: none;
+  z-index: 100;
+}
+
+/*
+ * The nav carries a `backdrop-filter`. Its old snapshot flashes as an opaque
+ * rectangle because the blur is baked into the image, so drop the old
+ * snapshot rather than cross-fading it.
+ */
+
+::view-transition-old(persistent-nav) {
+  display: none;
+}
+
+::view-transition-new(persistent-nav) {
+  animation: none;
+}
+
+::view-transition-old(persistent-cursor-corner),
+::view-transition-new(persistent-cursor-corner),
+::view-transition-old(persistent-cursor-dot),
+::view-transition-new(persistent-cursor-dot),
+::view-transition-old(persistent-back-to-top),
+::view-transition-new(persistent-back-to-top),
+::view-transition-old(persistent-reading-progress),
+::view-transition-new(persistent-reading-progress) {
+  animation: none;
+}
+
+/* ---- Reduced motion -------------------------------------------------- */
+
+/*
+ * The transition still runs — so the DOM swap stays a single atomic frame —
+ * but with no duration, which reads as an instant cut.
+ */
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
