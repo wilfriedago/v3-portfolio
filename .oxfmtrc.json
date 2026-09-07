@@ -5,5 +5,26 @@
   "trailingComma": "none",
   "tabWidth": 2,
   "printWidth": 120,
-  "jsxSingleQuote": false
+  "jsxSingleQuote": false,
+  "sortImports": {
+    "customGroups": [
+      { "elementNamePattern": ["react", "react-native", "react-dom/*"], "groupName": "react" },
+      { "elementNamePattern": ["next", "next/*"], "groupName": "next" },
+      { "elementNamePattern": ["~/components/**"], "groupName": "components" },
+      { "elementNamePattern": ["~/features/**"], "groupName": "features" }
+    ],
+    "groups": [
+      "side_effect",
+      "type-import",
+      "value-builtin",
+      "react",
+      "next",
+      ["type-external", "value-external"],
+      "components",
+      "features",
+      ["type-internal", "value-internal"],
+      ["value-parent", "value-sibling", "value-index", "type-parent", "type-sibling", "type-index"],
+      "unknown"
+    ]
+  }
 }

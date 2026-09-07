@@ -1,9 +1,5 @@
-# Native postinstall builds this project actually needs:
-#   esbuild / @swc/core - bundling and transforms
-#   sharp               - image processing during `next build`
-#   @parcel/watcher     - Velite's --watch during `next dev`
-allowBuilds:
-  esbuild: true
-  sharp: true
-  '@swc/core': true
-  '@parcel/watcher': true
+onlyBuiltDependencies:
+  - '@parcel/watcher'
+  - '@swc/core'
+  - esbuild
+  - sharp

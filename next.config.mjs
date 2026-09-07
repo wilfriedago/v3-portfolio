@@ -1,3 +1,5 @@
+// @ts-check
+
 /**
  * Velite compiles `content/**` into `.velite/` before Next reads it.
  *
@@ -5,36 +7,38 @@
  * is incompatible with Turbopack, and running it as a separate npm script would
  * lose the `--watch` rebuild during `next dev`.
  */
-const isDev = process.argv.includes('dev')
-const isBuild = process.argv.includes('build')
+import createNextIntlPlugin from 'next-intl/plugin'
+
+const isDev = process.argv.includes('dev'),
+  isBuild = process.argv.includes('build')
 
 if (!process.env.VELITE_STARTED && (isDev || isBuild)) {
   process.env.VELITE_STARTED = '1'
   const { build } = await import('velite')
-  await build({ watch: isDev, clean: !isDev })
+  await build({ clean: !isDev, watch: isDev })
 }
 
-import createNextIntlPlugin from 'next-intl/plugin'
+const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts'),
+  /** @type {import('next').NextConfig} */
+  nextConfig = {
+    reactStrictMode: true,
+    reactCompiler: true,
+    typedRoutes: true,
+    poweredByHeader: false, // Avoid leaking information about the server stack to clients.
 
-const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts')
+    // The StyleX Babel plugin needs to see the source; see babel.config.js.
+    experimental: {
+      optimizePackageImports: ['@stylexjs/stylex']
+    },
 
-/** @type {import('next').NextConfig} */
-const nextConfig = {
-  reactStrictMode: true,
-  poweredByHeader: false,
-
-  // The StyleX Babel plugin needs to see the source; see babel.config.cjs.
-  experimental: {
-    optimizePackageImports: ['@stylexjs/stylex']
-  },
-
-  async redirects() {
-    // Both legacy paths point at the current feed route.
-    return [
-      { source: '/rss.xml', destination: '/feed', permanent: true },
-      { source: '/feed.xml', destination: '/feed', permanent: true }
-    ]
+    async redirects() {
+      // Both legacy paths point at the current feed route.
+      return [{ destination: '/feed.xml', permanent: true, source: '/rss.xml' }]
+    },
+    rewrites() {
+      // Implement redirect for the locales that are not supported by the app.
+      return []
+    }
   }
-}
 
 export default withNextIntl(nextConfig)

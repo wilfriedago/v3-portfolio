@@ -1,12 +1,22 @@
 {
   "cSpell.language": "en,fr,de-de",
-  "cSpell.words": ["Benco", "firstname", "lastname", "Sourcemind", "stylex", "Wilfried", "wilfriedago"],
+  "cSpell.words": [
+    "Benco",
+    "firstname",
+    "lastname",
+    "plex",
+    "Sourcemind",
+    "stylesheet",
+    "stylex",
+    "stylexjs",
+    "typst",
+    "velite",
+    "Wilfried",
+    "wilfriedago"
+  ],
   "editor.codeActionsOnSave": {
     "source.fixAll.oxc": "explicit"
   },
   "editor.defaultFormatter": "oxc.oxc-vscode",
-  "editor.formatOnSave": true,
-  "files.associations": {
-    "*.css": "css"
-  }
+  "editor.formatOnSave": true
 }

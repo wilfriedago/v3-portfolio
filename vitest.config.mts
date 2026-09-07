@@ -19,7 +19,7 @@ export default defineConfig({
     globals: false,
     include: ['src/**/*.{test,spec}.{ts,tsx}'],
     setupFiles: ['./src/test/setup.ts'],
-    // jsdom keeps handles open past the run; forks let the worker exit cleanly.
+    // Jsdom keeps handles open past the run; forks let the worker exit cleanly.
     pool: 'forks'
   }
 })

@@ -1,14 +1,14 @@
-const path = require('node:path')
+import path from 'node:path'
 
-const dev = process.env.NODE_ENV !== 'production'
+const dev = process.env.NODE_ENV !== 'production',
+  rootDir = import.meta.dirname
 
 /**
  * StyleX compiles at build time, which means a Babel pass. Next 16.0.3+ runs
  * this alongside Turbopack, so the rest of the pipeline is unaffected.
- * `postcss.config.cjs` reuses these plugins to collect the generated CSS.
+ * `postcss.config.js` reuses these plugins to collect the generated CSS.
  */
-module.exports = {
-  presets: ['next/babel'],
+export default {
   plugins: [
     [
       '@stylexjs/babel-plugin',
@@ -18,9 +18,10 @@ module.exports = {
         runtimeInjection: false,
         enableInlinedConditionalMerge: true,
         treeshakeCompensation: true,
-        aliases: { '~/*': [path.join(__dirname, 'src', '*')] },
-        unstable_moduleResolution: { type: 'commonJS', rootDir: __dirname }
+        aliases: { '~/*': [path.join(rootDir, 'src', '*')] },
+        unstable_moduleResolution: { type: 'commonJS', rootDir }
       }
     ]
-  ]
+  ],
+  presets: ['next/babel']
 }

@@ -1,42 +1,182 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "ignorePatterns": ["dist", "out", ".next", ".velite", "public", "contents", "node_modules"],
   "plugins": ["react", "react-perf", "typescript", "unicorn", "jsx-a11y", "import", "promise", "oxc", "vitest"],
+  "jsPlugins": [
+    { "name": "react-doctor", "specifier": "oxlint-plugin-react-doctor" },
+    { "name": "playwright", "specifier": "eslint-plugin-playwright" }
+  ],
   "categories": {
     "correctness": "error",
     "suspicious": "warn",
+    "perf": "warn",
+    "style": "warn",
     "pedantic": "off"
   },
+  // "options": {
+  //   "reportUnusedDisableDirectives": "error",
+  //   "typeAware": true,
+  //   "typeCheck": true
+  // },
   "env": {
     "builtin": true,
     "browser": true,
     "node": true,
     "es2024": true
   },
-  "ignorePatterns": ["dist", "out", ".next", ".velite", "public", "contents", "node_modules"],
   "rules": {
-    "unicorn/filename-case": [
+    // eslint
+    "no-console": "warn",
+    "no-continue": "off",
+    "no-debugger": "error",
+    "one-var": "off",
+    "sort-keys": "off",
+    "sort-imports": "off",
+    "capitalized-comments": "off",
+    "max-statements": "off",
+    "func-style": "off",
+    "no-magic-numbers": "off",
+    "no-ternary": "off",
+    "no-nested-ternary": "off",
+    "max-params": "off",
+    "id-length": "off",
+    "init-declarations": "off",
+    "no-underscore-dangle": "off",
+    "no-duplicate-imports": "off",
+    "no-use-before-define": [
       "error",
       {
-        "case": "kebabCase"
+        "functions": true,
+        "classes": true,
+        "variables": true,
+        "enums": true,
+        "typedefs": false,
+        "ignoreTypeReferences": true,
+        "allowNamedExports": false
       }
     ],
-    "react/react-in-jsx-scope": "off",
+    "no-await-in-loop": "off",
+    "no-param-reassign": ["error", { "props": false }],
+    "prefer-arrow-callback": ["warn", { "allowNamedFunctions": true }],
+    "no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          {
+            "name": "tailwind-variants",
+            "importNames": ["tv", "createTV"],
+            "message": "Import `tv` from '~/utils' (or '@cbs/ui/utils') — the configured instance. Importing it here bypasses twMergeConfig and silently drops colours that collide with a semantic text-* size."
+          }
+        ]
+      }
+    ],
+
+    // promise
+    "promise/prefer-await-to-then": "off",
+    "promise/always-return": ["warn", { "ignoreLastCallback": true }],
+
+    // import
+    "import/no-namespace": "off",
+    "import/exports-last": "off",
+    "import/group-exports": "off",
+    "import/no-named-export": "off",
     "import/no-unassigned-import": "off",
+    "import/prefer-default-export": "off",
+    "import/consistent-type-specifier-style": ["warn", "prefer-inline"],
+    "import/no-nodejs-modules": ["error", { "allow": ["node:path", "node:fs", "node:url"] }],
+
+    // unicorn
+    "unicorn/number-literal-case": "off",
+    "unicorn/no-null": "off",
+    "unicorn/no-array-reduce": "off",
+    "unicorn/max-nested-calls": "off",
+    "unicorn/no-useless-spread": "warn",
+    "unicorn/no-nested-ternary": "off",
+    "unicorn/consistent-function-scoping": "off",
+    "unicorn/filename-case": ["error", { "case": "kebabCase" }],
+
+    // node
+    "node/callback-return": "off",
+
+    // oxc
+    "oxc/no-map-spread": "off",
+
     "eslint/no-underscore-dangle": "off",
-    "import/no-named-as-default-member": "off"
+    "import/no-named-as-default-member": "off",
+
+    // react
+    "react/react-in-jsx-scope": "off",
+    "react/jsx-props-no-spreading": "off",
+    "react/jsx-max-depth": ["warn", { "max": 20 }],
+    "react/no-unstable-nested-components": ["error", { "allowAsProps": true }],
+    "react/jsx-handler-names": "off",
+    "react/hook-use-state": "off",
+    "react/no-set-state": "off",
+    "react/state-in-constructor": "off",
+    "react/immutability": "warn",
+    "react/incompatible-library": "off",
+    "react/refs": "warn",
+    "react/set-state-in-effect": "warn",
+    "react/static-components": "warn",
+    "react-perf/jsx-no-new-array-as-prop": "off",
+    "react-perf/jsx-no-new-object-as-prop": "off",
+    "react-perf/jsx-no-new-function-as-prop": "off",
+    "react-perf/jsx-no-jsx-as-prop": "off",
+
+    // react doctor
+    "react-doctor/no-fetch-in-effect": "warn",
+    "react-doctor/no-derived-state-effect": "warn",
+
+    // jsx-a11y
+    "jsx-a11y/prefer-tag-over-role": "off"
   },
   "overrides": [
-    {
-      "files": ["src/app/**/*.tsx", "src/app/**/*.ts"],
-      "rules": {
-        "unicorn/filename-case": "off"
-      }
-    },
     {
       "files": ["src/components/organisms/mdx.tsx"],
       "rules": {
         "no-new-func": "off",
         "react/static-components": "off"
+      }
+    },
+    {
+      "files": ["**/*.test.{ts,tsx}", "**/tests/**/*.{ts,tsx}"],
+      "plugins": ["vitest"],
+      "rules": {
+        "init-declarations": "off",
+        "prefer-destructuring": "off",
+        "prefer-named-capture-group": "off",
+        "unicorn/no-await-expression-member": "off",
+        "promise/avoid-new": "off",
+        "react/jsx-no-constructed-context-values": "off",
+        "vitest/expect-expect": ["error", { "assertFunctionNames": ["expect", "expectNoA11yViolations"] }],
+        "vitest/consistent-test-filename": ["error", { "pattern": ".*\\.(test|spec)\\.[tj]sx?$" }],
+        "vitest/prefer-importing-vitest-globals": "off",
+        "vitest/no-hooks": "off",
+        "vitest/require-hook": "off",
+        "vitest/require-top-level-describe": "off",
+        "vitest/prefer-hooks-in-order": "off",
+        "vitest/padding-around-after-all-blocks": "off",
+        "vitest/prefer-describe-function-title": "off",
+        "vitest/prefer-expect-assertions": "off",
+        "vitest/prefer-to-be-truthy": "off",
+        "vitest/prefer-to-be-falsy": "off",
+        "vitest/prefer-strict-boolean-matchers": "off",
+        "vitest/prefer-called-once": "off",
+        "vitest/prefer-called-times": "off",
+        "vitest/prefer-comparison-matcher": "off",
+        "vitest/prefer-strict-equal": "off",
+        "vitest/prefer-expect-resolves": "off",
+        "vitest/prefer-lowercase-title": "off",
+        "vitest/max-expects": "off"
+      }
+    },
+    {
+      "files": ["**/*.spec.{ts,tsx}", "**/tests/e2e/**/*.{ts,tsx}"],
+      "rules": {
+        "no-empty-pattern": ["error", { "allowObjectPatternsAsParameters": true }],
+        "node/no-sync": "off"
+        // "playwright/no-skipped-test": "off",
+        // "playwright/no-conditional-in-test": "off"
       }
     }
   ]

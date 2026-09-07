@@ -83,3 +83,5 @@ temp/
 *.tmp
 *.pid
 *.seed
+
+certificates
