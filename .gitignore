@@ -1,35 +1,85 @@
-# Dependencies
-node_modules
+# ---- Dependencies ----
+node_modules/
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/releases
 
-# Build output
+# ---- Build output ----
 .next/
 out/
 dist/
+build/
 next-env.d.ts
 
-# Generated content layer (rebuilt by `next dev` / `next build`)
+# ---- Generated content layer ----
+# Velite compiles contents/ into these on every dev/build run.
 .velite/
 public/static/
 
-# Logs
+# ---- Typst ----
+# Fonts decompressed from node_modules by `pnpm resume:fonts`. Regenerated, never
+# committed — the packages in the lockfile are the source of truth.
+.fonts/
+# NOTE: public/pdfs/ is deliberately NOT ignored. The compiled resumes are
+# served by the site, and Typst is not available in a Vercel build, so the PDFs
+# have to be committed as deploy artefacts. Rebuild them with `pnpm resume:build`
+# whenever a .typ source changes.
+
+# ---- Tests and coverage ----
+coverage/
+test-results/
+playwright-report/
+blob-report/
+.vitest/
+
+# ---- Environment ----
+# .env.example is tracked on purpose; anything with real values is not.
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+.env.test
+!.env.example
+
+# ---- Caches ----
+*.tsbuildinfo
+tsconfig.tsbuildinfo
+.turbo/
+.eslintcache
+.oxlintcache
+.cache/
+.swc/
+
+# ---- Logs ----
 *.log
 npm-debug.log*
 pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
-# Env
-.env
-.env.local
-.env*.local
-
-# Editors and OS
+# ---- OS ----
 .DS_Store
-.idea
+.DS_Store?
+._*
+Thumbs.db
+Desktop.ini
+
+# ---- Editors ----
+.idea/
 *.swp
+*.swo
+*~
+# VS Code: the shared formatter and extension recommendations are tracked so the
+# whole team gets the same setup; anything personal is not.
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
 
-# Tooling caches
-*.tsbuildinfo
-.turbo/
-tsconfig.tsbuildinfo
+# ---- Temporary ----
+tmp/
+temp/
+*.tmp
+*.pid
+*.seed

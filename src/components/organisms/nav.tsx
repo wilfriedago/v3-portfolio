@@ -1,14 +1,14 @@
 'use client'
 
 import * as stylex from '@stylexjs/stylex'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { useEffect, useRef, useState } from 'react'
 
 import { Button } from '~/components/atoms/button'
 import { Icon } from '~/components/atoms/icon'
 import { LanguageSwitcher } from '~/components/molecules/language-switcher'
 import { Monogram } from '~/components/atoms/monogram'
-import { site } from '~/config/site'
+import { resumeUrl, site } from '~/config/site'
 import { Link, usePathname } from '~/i18n/navigation'
 import type { Project } from '~/lib/content'
 import { media } from '~/styles/media.stylex'
@@ -90,7 +90,7 @@ const styles = stylex.create({
     color: color.accent
   },
   chevron: {
-    fontSize: '9px',
+    fontSize: fontSize.xs4,
     transform: 'none',
     transitionProperty: 'transform',
     transitionDuration: motion.fast,
@@ -122,7 +122,7 @@ const styles = stylex.create({
     paddingBlock: space.x2,
     paddingInline: space.x3,
     fontFamily: font.mono,
-    fontSize: '10px',
+    fontSize: fontSize.xs3,
     letterSpacing: letterSpacing.wider,
     textTransform: 'uppercase',
     color: color.fgSubtle
@@ -304,6 +304,7 @@ function ProjectsDropdown({ liveProjects }: NavProps) {
 
 export function Nav({ liveProjects }: NavProps) {
   const t = useTranslations('nav')
+  const locale = useLocale()
   const pathname = usePathname()
 
   /** A section is current when the URL is that page or anything beneath it. */
@@ -347,7 +348,7 @@ export function Nav({ liveProjects }: NavProps) {
           ))}
 
           <li>
-            <Button href={site.resumeUrl} external variant="outline" size="sm" label={t('resumeAria')}>
+            <Button href={resumeUrl(locale)} external variant="outline" size="sm" label={t('resumeAria')}>
               {t('resume')}
               <Icon name="arrowUpRight" />
             </Button>

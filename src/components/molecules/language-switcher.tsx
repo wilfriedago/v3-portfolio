@@ -32,7 +32,7 @@ const styles = stylex.create({
   chevron: {
     position: 'absolute',
     right: space.x2,
-    fontSize: '9px',
+    fontSize: fontSize.xs4,
     color: color.fgSubtle,
     pointerEvents: 'none'
   }

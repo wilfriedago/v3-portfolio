@@ -97,7 +97,7 @@ const styles = stylex.create({
     borderRadius: radius.sm,
     backgroundColor: color.surfaceOverlay,
     fontFamily: font.mono,
-    fontSize: '10px',
+    fontSize: fontSize.xs3,
     color: color.fgMuted
   },
   stat: {

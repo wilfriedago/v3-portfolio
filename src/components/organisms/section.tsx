@@ -2,8 +2,9 @@ import * as stylex from '@stylexjs/stylex'
 import type { ReactNode } from 'react'
 
 import { Container } from '~/components/atoms/container'
+import { Text } from '~/components/atoms/text'
 import { media } from '~/styles/media.stylex'
-import { color, font, fontSize, fontWeight, letterSpacing, motion, space } from '~/styles/tokens.stylex'
+import { color, motion, space } from '~/styles/tokens.stylex'
 
 /*
  * Transform only, deliberately no opacity. A fade would leave every section
@@ -55,24 +56,15 @@ const styles = stylex.create({
     borderBottomColor: color.border
   },
   title: {
-    fontFamily: font.display,
-    fontSize: { default: fontSize.xl3, [media.sm]: fontSize.xl2 },
-    fontWeight: fontWeight.regular,
-    letterSpacing: letterSpacing.tighter,
     color: color.fg
   },
   num: {
-    fontFamily: font.mono,
-    fontSize: fontSize.sm,
     color: color.accentDim,
     marginRight: space.x4,
     verticalAlign: '6px'
   },
   meta: {
-    fontFamily: font.mono,
-    fontSize: fontSize.xs,
-    color: color.fgSubtle,
-    letterSpacing: letterSpacing.wide
+    color: color.fgSubtle
   }
 })
 
@@ -92,11 +84,17 @@ export function Section({ id, num, title, meta, children }: SectionProps) {
     <section id={id} aria-labelledby={headingId} {...stylex.props(styles.section, styles.reveal)}>
       <Container>
         <div {...stylex.props(styles.header)}>
-          <h2 id={headingId} {...stylex.props(styles.title)}>
-            <span {...stylex.props(styles.num)}>{num}</span>
+          <Text variant="heading2" id={headingId} style={styles.title}>
+            <Text variant="caption" as="span" style={styles.num}>
+              {num}
+            </Text>
             {title}
-          </h2>
-          {meta ? <div {...stylex.props(styles.meta)}>{meta}</div> : null}
+          </Text>
+          {meta ? (
+            <Text variant="caption" as="div" style={styles.meta}>
+              {meta}
+            </Text>
+          ) : null}
         </div>
         {children}
       </Container>

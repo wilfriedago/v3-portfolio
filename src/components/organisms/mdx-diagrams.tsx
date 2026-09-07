@@ -50,7 +50,7 @@ const styles = stylex.create({
   },
   label: {
     fontFamily: font.mono,
-    fontSize: '10px',
+    fontSize: fontSize.xs3,
     letterSpacing: letterSpacing.wider,
     textTransform: 'uppercase',
     color: color.fgSubtle,
@@ -105,7 +105,7 @@ const styles = stylex.create({
     borderRadius: radius.full,
     backgroundColor: color.surfaceOverlay,
     fontFamily: font.mono,
-    fontSize: '10px',
+    fontSize: fontSize.xs3,
     color: color.fgMuted
   },
   loopDecision: {
@@ -123,7 +123,7 @@ const styles = stylex.create({
   },
   decisionMeta: {
     fontFamily: font.mono,
-    fontSize: '10px',
+    fontSize: fontSize.xs3,
     color: color.fgSubtle
   },
 
@@ -181,7 +181,7 @@ const styles = stylex.create({
   },
   laneTitle: {
     fontFamily: font.mono,
-    fontSize: '10px',
+    fontSize: fontSize.xs3,
     letterSpacing: letterSpacing.wide,
     textTransform: 'uppercase',
     color: color.fgSubtle,
@@ -219,7 +219,7 @@ const styles = stylex.create({
   },
   layerTitle: {
     fontFamily: font.mono,
-    fontSize: '10px',
+    fontSize: fontSize.xs3,
     letterSpacing: letterSpacing.wider,
     textTransform: 'uppercase',
     color: color.accent,
@@ -256,7 +256,7 @@ const styles = stylex.create({
   },
   comparisonEyebrow: {
     fontFamily: font.mono,
-    fontSize: '10px',
+    fontSize: fontSize.xs3,
     letterSpacing: letterSpacing.wider,
     textTransform: 'uppercase',
     color: color.fgSubtle,
@@ -306,7 +306,7 @@ const styles = stylex.create({
     borderColor: color.accentBorder,
     backgroundColor: color.accentSurface,
     fontFamily: font.mono,
-    fontSize: '10px',
+    fontSize: fontSize.xs3,
     color: color.accent
   },
   timelineTitle: {

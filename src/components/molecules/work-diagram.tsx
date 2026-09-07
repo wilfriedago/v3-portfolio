@@ -1,7 +1,7 @@
 import * as stylex from '@stylexjs/stylex'
 import { Fragment } from 'react'
 
-import { color, font, radius, space } from '~/styles/tokens.stylex'
+import { color, font, fontSize, radius, space } from '~/styles/tokens.stylex'
 
 const styles = stylex.create({
   diagram: {
@@ -18,7 +18,7 @@ const styles = stylex.create({
     flexWrap: 'wrap',
     gap: space.x2,
     fontFamily: font.mono,
-    fontSize: '10px'
+    fontSize: fontSize.xs3
   },
   node: {
     paddingBlock: space.x1,
@@ -43,7 +43,7 @@ const styles = stylex.create({
     borderColor: color.border,
     borderRadius: radius.sm,
     fontFamily: font.mono,
-    fontSize: '9px',
+    fontSize: fontSize.xs4,
     color: color.fgSubtle,
     textAlign: 'center'
   }

@@ -25,7 +25,7 @@ const styles = stylex.create({
     alignItems: 'center',
     gap: space.x2,
     fontFamily: font.mono,
-    fontSize: '10px',
+    fontSize: fontSize.xs3,
     letterSpacing: letterSpacing.wider,
     textTransform: 'uppercase',
     color: color.fgSubtle,

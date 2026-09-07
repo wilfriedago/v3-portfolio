@@ -1,32 +1,24 @@
 import * as stylex from '@stylexjs/stylex'
 import type { ReactNode } from 'react'
 
+import { Text } from '~/components/atoms/text'
 import { media } from '~/styles/media.stylex'
-import { color, font, fontSize, fontWeight, letterSpacing, lineHeight, space } from '~/styles/tokens.stylex'
+import { color, space } from '~/styles/tokens.stylex'
 
+// Only layout and colour live here; the type comes from the named scale.
 const styles = stylex.create({
   header: {
     marginBottom: { default: space.x16, [media.md]: space.x12 }
   },
   eyebrow: {
-    fontFamily: font.mono,
-    fontSize: fontSize.xs,
-    letterSpacing: letterSpacing.wider,
-    textTransform: 'uppercase',
     color: color.accent,
     marginBottom: space.x4
   },
   title: {
-    fontFamily: font.display,
-    fontSize: { default: 'clamp(34px, 6vw, 56px)' },
-    fontWeight: fontWeight.regular,
-    letterSpacing: letterSpacing.tighter,
-    lineHeight: lineHeight.tight,
     color: color.fg,
     marginBottom: space.x5
   },
   intro: {
-    fontSize: fontSize.lg,
     color: color.fgMuted,
     maxWidth: '62ch'
   },
@@ -49,11 +41,17 @@ interface PageHeaderProps {
 export function PageHeader({ eyebrow, title, titleId, intro, children }: PageHeaderProps) {
   return (
     <header {...stylex.props(styles.header)}>
-      <p {...stylex.props(styles.eyebrow)}>{eyebrow}</p>
-      <h1 id={titleId} {...stylex.props(styles.title)}>
+      <Text variant="eyebrow" style={styles.eyebrow}>
+        {eyebrow}
+      </Text>
+      <Text variant="heading1" id={titleId} style={styles.title}>
         {title}
-      </h1>
-      {intro ? <p {...stylex.props(styles.intro)}>{intro}</p> : null}
+      </Text>
+      {intro ? (
+        <Text variant="lead" style={styles.intro}>
+          {intro}
+        </Text>
+      ) : null}
       {children ? <div {...stylex.props(styles.children)}>{children}</div> : null}
     </header>
   )

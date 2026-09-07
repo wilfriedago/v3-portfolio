@@ -1,5 +1,5 @@
 import * as stylex from '@stylexjs/stylex'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 
 import { Button } from '~/components/atoms/button'
 import { Icon } from '~/components/atoms/icon'
@@ -9,7 +9,7 @@ import { Link } from '~/i18n/navigation'
 import { Container } from '~/components/atoms/container'
 import { PhotoFrame } from '~/components/atoms/photo-frame'
 import { StatusCard } from '~/components/molecules/status-card'
-import { site } from '~/config/site'
+import { resumeUrl, site } from '~/config/site'
 import type { Writing } from '~/lib/content'
 import { media } from '~/styles/media.stylex'
 import {
@@ -105,6 +105,7 @@ interface HeroProps {
 
 export function Hero({ latest }: HeroProps) {
   const t = useTranslations('hero')
+  const locale = useLocale()
   const tHome = useTranslations('home')
 
   return (
@@ -123,7 +124,7 @@ export function Hero({ latest }: HeroProps) {
             <p {...stylex.props(styles.description)}>{t('description')}</p>
 
             <div {...stylex.props(styles.ctas)}>
-              <Button href={site.resumeUrl} external variant="primary">
+              <Button href={resumeUrl(locale)} external variant="primary">
                 {t('viewResume')}
                 <Icon name="arrowUpRight" />
               </Button>

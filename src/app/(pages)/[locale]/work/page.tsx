@@ -45,6 +45,7 @@ export default async function WorkIndexPage({
   setRequestLocale(locale)
 
   const t = await getTranslations({ locale, namespace: 'work' })
+  const tNav = await getTranslations({ locale, namespace: 'nav' })
   const tProjects = await getTranslations({ locale, namespace: 'projects' })
   const { tech: selectedTech } = await searchParams
 
@@ -63,7 +64,7 @@ export default async function WorkIndexPage({
   return (
     <section aria-labelledby="work-index-title" {...stylex.props(styles.page)}>
       <Container>
-        <PageHeader eyebrow={t('title')} title={t('title')} titleId="work-index-title" intro={t('intro')}>
+        <PageHeader eyebrow={tNav('work')} title={t('title')} titleId="work-index-title" intro={t('intro')}>
           <FilterBar label={t('filterLabel')} options={filters} />
         </PageHeader>
 

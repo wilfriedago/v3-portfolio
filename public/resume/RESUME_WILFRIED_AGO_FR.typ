@@ -67,7 +67,7 @@
   language: "fr",
   accent-color: accent,
   paper-size: "us-letter",
-  font: "Source Sans Pro",
+  font: font-sans,
 )
 
 = Profil

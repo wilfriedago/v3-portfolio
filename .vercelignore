@@ -1,0 +1,37 @@
+# Files not worth uploading to a Vercel build.
+#
+# Vercel already excludes .gitignore'd paths, so this covers what is tracked but
+# irrelevant to the build. Nothing here is needed by `next build`.
+#
+# Take care: public/resume/*.typ and scripts/ ARE needed if the resume is ever
+# built in CI, so neither is listed.
+
+# Tests — never run during a Vercel build.
+**/*.test.ts
+**/*.test.tsx
+**/*.spec.ts
+**/*.spec.tsx
+src/test/
+vitest.config.mts
+coverage/
+test-results/
+playwright-report/
+
+# Tooling config that does not affect the build output.
+.oxlintrc.json
+.oxfmtrc.json
+.vscode/
+.editorconfig
+
+# Repo documentation and metadata.
+README.md
+AGENTS.md
+CLAUDE.md
+LICENSE
+docs/
+.github/
+
+# Local-only artefacts.
+.fonts/
+*.log
+.DS_Store

@@ -1,8 +1,9 @@
 import * as stylex from '@stylexjs/stylex'
 import type { ReactNode } from 'react'
 
+import { Text } from '~/components/atoms/text'
 import { media } from '~/styles/media.stylex'
-import { color, font, fontSize, fontWeight, letterSpacing, lineHeight, radius, space } from '~/styles/tokens.stylex'
+import { color, radius, space } from '~/styles/tokens.stylex'
 
 const styles = stylex.create({
   header: {
@@ -13,24 +14,14 @@ const styles = stylex.create({
     borderBottomColor: color.border
   },
   eyebrow: {
-    fontFamily: font.mono,
-    fontSize: fontSize.xs,
-    letterSpacing: letterSpacing.wide,
     color: color.accent,
     marginBottom: space.x4
   },
   title: {
-    fontFamily: font.display,
-    fontSize: { default: 'clamp(30px, 5vw, 46px)' },
-    fontWeight: fontWeight.regular,
-    letterSpacing: letterSpacing.tighter,
-    lineHeight: lineHeight.tight,
     color: color.fg,
     marginBottom: space.x5
   },
   description: {
-    fontSize: fontSize.lg,
-    lineHeight: lineHeight.relaxed,
     color: color.fgMuted,
     maxWidth: '62ch'
   },
@@ -71,9 +62,17 @@ interface ArticleHeaderProps {
 export function ArticleHeader({ eyebrow, title, description, diagram, meta, stat }: ArticleHeaderProps) {
   return (
     <header {...stylex.props(styles.header)}>
-      <div {...stylex.props(styles.eyebrow)}>{eyebrow}</div>
-      <h1 {...stylex.props(styles.title)}>{title}</h1>
-      {description && <p {...stylex.props(styles.description)}>{description}</p>}
+      <Text variant="caption" as="div" style={styles.eyebrow}>
+        {eyebrow}
+      </Text>
+      <Text variant="heading1" style={styles.title}>
+        {title}
+      </Text>
+      {description && (
+        <Text variant="lead" style={styles.description}>
+          {description}
+        </Text>
+      )}
       {diagram && <div {...stylex.props(styles.diagram)}>{diagram}</div>}
       {meta && <div {...stylex.props(styles.meta)}>{meta}</div>}
       {stat && <div {...stylex.props(styles.stat)}>{stat}</div>}

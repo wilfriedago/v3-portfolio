@@ -6,10 +6,18 @@
 
 #let default-accent = rgb("#004f90")
 
+// Typography, matching the website: sans for reading, serif for the name and
+// section headings, mono for dates and other metadata. The faces come from
+// node_modules via `pnpm resume:fonts`, which decompresses them into .fonts/ —
+// see scripts/prepare-resume-fonts.mjs. Nothing is vendored into the repo.
+#let font-sans = "IBM Plex Sans"
+#let font-serif = "IBM Plex Serif"
+#let font-mono = "IBM Plex Mono"
+
 // LaTeX advances one line by \baselineskip (12pt at 10pt) and adds \vspace on
 // top of it. Typst's `leading`/`spacing` instead *replace* that inter-line gap,
 // so a LaTeX \vspace{x} becomes `leading + x`.
-#let base-leading = 5.4pt // yields a 12pt baseline advance in Source Sans Pro
+#let base-leading = 5.4pt // yields a 12pt baseline advance at 10pt body size
 #let vgap(x) = base-leading + x
 
 // Metrics lifted from the LaTeX preamble.
@@ -88,13 +96,14 @@
 // \color{gray}\textit{\small Page \thepage{} sur \pageref*{LastPage}}
 // xcolor's `gray` is 50% grey, which is darker than Typst's built-in `gray`.
 #let resume-footer(language) = context {
-  let separator = if language == "fr" { "sur" } else { "of" }
+  let label = if language == "de" { "Seite" } else { "Page" }
+  let separator = if language == "fr" { "sur" } else if language == "de" { "von" } else { "of" }
   let current = counter(page).get().at(0)
   let total = counter(page).final().at(0)
 
   align(center)[
     #text(fill: luma(128), size: 9pt, style: "italic")[
-      Page #current #separator #total
+      #label #current #separator #total
     ]
   ]
 }
@@ -107,12 +116,14 @@
   language: "en",
   accent-color: default-accent,
   paper-size: "us-letter",
-  font: "Source Sans Pro",
+  font: font-sans,
   body,
 ) = {
   set document(
     author: author.firstname + " " + author.lastname,
-    title: if language == "fr" { "Curriculum Vitae" } else { "Resume" },
+    title: if language == "fr" { "Curriculum Vitae" } else if language == "de" { "Lebenslauf" } else {
+      "Resume"
+    },
     description: description,
     keywords: keywords,
   )
@@ -131,11 +142,9 @@
     // footskip = 1.0 cm, which LaTeX measures to the footer baseline
     footer-descent: 0.79cm,
   )
-  // The original uses the Type1 `sourcesanspro`, whose advances run ~0.3% narrower
-  // than the vendored OTF build. Without compensation, borderline lines wrap one
-  // word early and the CV spills onto a third page (pdflatex even lets one KCNA
-  // line run overfull into the date column). This tracking is calibrated so the
-  // line breaks and the 2-page pagination match the reference exactly.
+  // Slight negative tracking, carried over from the LaTeX original: it keeps
+  // borderline lines from wrapping one word early and spilling the CV onto a
+  // third page. Re-check the page count if the body font or size changes.
   set text(
     font: font,
     size: 10pt,
@@ -174,9 +183,10 @@
         column-gutter: metrics.heading-rule-gap,
         align: bottom,
         text(
+          font: font-serif,
           fill: accent-color,
           size: metrics.heading-size,
-          weight: "bold",
+          weight: "semibold",
           bottom-edge: "baseline",
           heading.body,
         ),
@@ -191,9 +201,10 @@
   // \begin{header}: centred, primaryColor, \linespread{1.5}
   align(center)[
     #text(
+      font: font-serif,
       fill: accent-color,
       size: 28pt,
-      weight: "bold",
+      weight: "semibold",
       author.firstname + " " + author.lastname,
     )
     #v(calibrated.header-name-gap)
@@ -229,12 +240,14 @@
   } else {
     [#linked-title, #description]
   }
-  let right-content = if is-certification or location == "" {
-    date
-  } else {
-    [#date \
-    #location]
-  }
+  // Dates and locations set in mono: they are tabular data, and the fixed
+  // advance keeps the right column visually aligned down the page.
+  let right-content = text(font: font-mono, size: 8.6pt)[#if is-certification or location == "" {
+      date
+    } else {
+      [#date \
+      #location]
+    }]
 
   block(above: 0pt, below: calibrated.entry-to-list, sticky: true)[
     #grid(

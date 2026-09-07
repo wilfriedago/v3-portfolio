@@ -4,7 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server'
 
 import { Container } from '~/components/atoms/container'
 import { PageHeader } from '~/components/organisms/page-header'
-import { site, socials } from '~/config/site'
+import { resumeUrl, site, socials } from '~/config/site'
 import { routing, type Locale } from '~/i18n/routing'
 
 import { localizedAlternates, localizedUrl } from '~/lib/seo'
@@ -176,13 +176,13 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           <dt {...stylex.props(styles.label)}>{t('resume')}</dt>
           <dd {...stylex.props(styles.value)}>
             <a
-              href={site.resumeUrl}
+              href={resumeUrl(locale)}
               target="_blank"
               rel="noreferrer"
               aria-label="Resume PDF (opens in new tab)"
               {...stylex.props(styles.link)}
             >
-              {site.resumeUrl.replace('/', '')} <span aria-hidden="true">↗</span>
+              {resumeUrl(locale).split('/').pop()} <span aria-hidden="true">↗</span>
             </a>
           </dd>
         </dl>

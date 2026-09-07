@@ -105,6 +105,7 @@ export default async function ProjectsIndexPage({
   setRequestLocale(locale)
 
   const t = await getTranslations({ locale, namespace: 'projects' })
+  const tNav = await getTranslations({ locale, namespace: 'nav' })
   const query = await searchParams
   const selectedKind = parseKind(query.kind)
   const selectedTag = query.tag ?? null
@@ -146,7 +147,7 @@ export default async function ProjectsIndexPage({
   return (
     <section aria-labelledby="projects-index-title" {...stylex.props(styles.page)}>
       <Container>
-        <PageHeader eyebrow={t('title')} title={t('title')} titleId="projects-index-title" intro={t('intro')}>
+        <PageHeader eyebrow={tNav('projects')} title={t('title')} titleId="projects-index-title" intro={t('intro')}>
           <div {...stylex.props(styles.filterStack)}>
             <FilterBar label={t('filterKind')} options={kindFilters} />
             <FilterBar label={t('filterTag')} options={tagFilters} />

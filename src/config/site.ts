@@ -24,10 +24,23 @@ export const site = {
     'Software engineer. Placeholder description — one or two sentences on what you build and what you care about.',
   locale: 'en',
   location: 'Paris',
-  email: 'wilfried.ago@bftgroup.co',
-  /** Served from `public/`; drop the file in or remove the links that use it. */
-  resumeUrl: '/resume.pdf'
+  email: 'wilfried.ago@bftgroup.co'
 } as const
+
+/**
+ * One resume per language, built from the Typst sources in `public/resume/` by
+ * `pnpm resume:build`. Keyed by locale so a French reader is never handed the
+ * English CV.
+ */
+export const resumeUrls = {
+  en: '/pdfs/RESUME_WILFRIED_AGO.pdf',
+  fr: '/pdfs/RESUME_WILFRIED_AGO_FR.pdf',
+  de: '/pdfs/RESUME_WILFRIED_AGO_DE.pdf'
+} as const
+
+export function resumeUrl(locale: string): string {
+  return resumeUrls[locale as keyof typeof resumeUrls] ?? resumeUrls.en
+}
 
 export const socials: SocialLink[] = [
   { label: 'GitHub', href: 'https://github.com/wilfriedago', handle: '@wilfriedago' },

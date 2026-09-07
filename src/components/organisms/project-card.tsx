@@ -58,7 +58,7 @@ const styles = stylex.create({
     alignItems: 'center',
     gap: space.x3,
     fontFamily: font.mono,
-    fontSize: '10px',
+    fontSize: fontSize.xs3,
     letterSpacing: letterSpacing.wide,
     textTransform: 'uppercase',
     color: color.fgSubtle,
@@ -106,7 +106,7 @@ const styles = stylex.create({
     borderRadius: radius.sm,
     backgroundColor: { default: color.surfaceOverlay, ':hover': color.accentSurface },
     fontFamily: font.mono,
-    fontSize: '10px',
+    fontSize: fontSize.xs3,
     color: { default: color.fgMuted, ':hover': color.accent },
     transitionProperty: 'color, background-color',
     transitionDuration: motion.fast,
@@ -135,7 +135,7 @@ const styles = stylex.create({
   },
   statLabel: {
     fontFamily: font.mono,
-    fontSize: '10px',
+    fontSize: fontSize.xs3,
     color: color.fgSubtle
   },
   actions: {

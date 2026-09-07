@@ -1,10 +1,10 @@
 import * as stylex from '@stylexjs/stylex'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { Link } from '~/i18n/navigation'
 
 import { Container } from '~/components/atoms/container'
 import { Monogram } from '~/components/atoms/monogram'
-import { site, socials } from '~/config/site'
+import { resumeUrl, site, socials } from '~/config/site'
 import { media } from '~/styles/media.stylex'
 import { color, font, fontSize, fontWeight, letterSpacing, lineHeight, motion, space } from '~/styles/tokens.stylex'
 
@@ -43,7 +43,7 @@ const styles = stylex.create({
   },
   columnTitle: {
     fontFamily: font.mono,
-    fontSize: '10px',
+    fontSize: fontSize.xs3,
     fontWeight: fontWeight.medium,
     letterSpacing: letterSpacing.wider,
     textTransform: 'uppercase',
@@ -97,6 +97,7 @@ const styles = stylex.create({
 
 export function Footer() {
   const t = useTranslations('footer')
+  const locale = useLocale()
   const tNav = useTranslations('nav')
   const year = new Date().getFullYear()
 
@@ -148,7 +149,7 @@ export function Footer() {
               ))}
               <li>
                 <a
-                  href={site.resumeUrl}
+                  href={resumeUrl(locale)}
                   target="_blank"
                   rel="noreferrer"
                   aria-label={tNav('resumeAria')}

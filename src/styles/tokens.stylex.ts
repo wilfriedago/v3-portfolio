@@ -55,6 +55,7 @@ export const font = stylex.defineVars({
 })
 
 export const fontSize = stylex.defineVars({
+  xs4: 'var(--font-size-4xs)',
   xs3: 'var(--font-size-3xs)',
   xs2: 'var(--font-size-2xs)',
   xs: 'var(--font-size-xs)',

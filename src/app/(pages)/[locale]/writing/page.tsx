@@ -45,6 +45,7 @@ export default async function WritingIndexPage({
   setRequestLocale(locale)
 
   const t = await getTranslations({ locale, namespace: 'writing' })
+  const tNav = await getTranslations({ locale, namespace: 'nav' })
   const { tag: selectedTag } = await searchParams
 
   const all = getWritingEntries(locale)
@@ -64,7 +65,7 @@ export default async function WritingIndexPage({
   return (
     <section aria-labelledby="writing-index-title" {...stylex.props(styles.page)}>
       <Container>
-        <PageHeader eyebrow={t('title')} title={t('title')} titleId="writing-index-title" intro={t('intro')}>
+        <PageHeader eyebrow={tNav('writing')} title={t('title')} titleId="writing-index-title" intro={t('intro')}>
           <FilterBar label={t('filterLabel')} options={filters} />
         </PageHeader>
 
