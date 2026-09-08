@@ -112,7 +112,7 @@
  */
 
 ::view-transition-group(persistent-nav),
-::view-transition-group(persistent-cursor-corner),
+::view-transition-group(.persistent-cursor-corner),
 ::view-transition-group(persistent-cursor-dot),
 ::view-transition-group(persistent-back-to-top),
 ::view-transition-group(persistent-reading-progress) {
@@ -134,8 +134,8 @@
   animation: none;
 }
 
-::view-transition-old(persistent-cursor-corner),
-::view-transition-new(persistent-cursor-corner),
+::view-transition-old(.persistent-cursor-corner),
+::view-transition-new(.persistent-cursor-corner),
 ::view-transition-old(persistent-cursor-dot),
 ::view-transition-new(persistent-cursor-dot),
 ::view-transition-old(persistent-back-to-top),
