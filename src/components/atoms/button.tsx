@@ -140,6 +140,18 @@ export function Button(props: ButtonProps) {
       ...applied
     }
 
+    // `mailto:` and `tel:` are handed to the OS rather than navigated to: a new
+    // tab would be left behind empty, and the locale router has no prefix to add.
+    const handoff = props.href.startsWith('mailto:') || props.href.startsWith('tel:')
+
+    if (handoff) {
+      return (
+        <a href={props.href} {...shared}>
+          {children}
+        </a>
+      )
+    }
+
     return props.external ? (
       <a href={props.href} target="_blank" rel="noreferrer" {...shared}>
         {children}

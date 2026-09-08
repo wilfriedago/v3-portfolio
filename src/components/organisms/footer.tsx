@@ -16,7 +16,8 @@ const navLinks = [
   { href: '/projects', key: 'projects' },
   { href: '/notes', key: 'notes' },
   { href: '/now', key: 'now' },
-  { href: '/uses', key: 'uses' }
+  { href: '/uses', key: 'uses' },
+  { href: '/contact', key: 'contact' }
 ] as const
 const styles = stylex.create({
   accent: {
