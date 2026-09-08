@@ -60,6 +60,13 @@ const styles = stylex.create({
     outline: 'none',
     padding: space.x2
   },
+  positioner: {
+    // The popup is portalled to the end of the body, so it sits outside the
+    // nav's stacking context and has to out-rank the bar it drops out of
+    // (`nav.tsx` names itself 500). The positioner is the element that carries
+    // the fixed position, so the ranking belongs here rather than on the popup.
+    zIndex: 600
+  },
   trigger: {
     alignItems: 'center',
     backgroundColor: { ':hover': color.surface, default: 'transparent' },
@@ -97,12 +104,12 @@ function itemClass(state: { highlighted: boolean; selected: boolean }): string |
  * semantics come with the primitive instead of being approximated.
  */
 export function LanguageSwitcher() {
-  const t = useTranslations('nav'),
-    router = useRouter(),
-    pathname = usePathname(),
-    params = useParams(),
-    [isPending, startTransition] = useTransition(),
-    current = (params.locale as Locale | undefined) ?? routing.defaultLocale
+  const t = useTranslations('nav')
+  const router = useRouter()
+  const pathname = usePathname()
+  const { locale } = useParams<{ locale?: Locale | undefined }>()
+  const [isPending, startTransition] = useTransition()
+  const current = locale ?? routing.defaultLocale
 
   return (
     <Select.Root
@@ -113,6 +120,7 @@ export function LanguageSwitcher() {
         if (!next || next === current) {
           return
         }
+
         startTransition(() => {
           // `usePathname` from the i18n navigation returns the resolved path
           // without its locale prefix, so dynamic segments are already filled in.
@@ -128,14 +136,20 @@ export function LanguageSwitcher() {
       </Select.Trigger>
       <Select.Portal>
         {/* Sits below the trigger rather than over it, like the nav's dropdown. */}
-        <Select.Positioner side="bottom" align="end" sideOffset={8} alignItemWithTrigger={false}>
+        <Select.Positioner
+          side="bottom"
+          align="end"
+          sideOffset={8}
+          alignItemWithTrigger={false}
+          {...stylex.props(styles.positioner)}
+        >
           <Select.Popup {...stylex.props(styles.popup)}>
-            {routing.locales.map((locale) => (
-              <Select.Item key={locale} value={locale} className={itemClass}>
+            {routing.locales.map((lang) => (
+              <Select.Item key={lang} value={lang} className={itemClass}>
                 <Select.ItemIndicator {...stylex.props(styles.indicator)}>
                   <CheckIcon {...stylex.props(icon.inline)} />
                 </Select.ItemIndicator>
-                <Select.ItemText>{localeNames[locale]}</Select.ItemText>
+                <Select.ItemText>{localeNames[lang]}</Select.ItemText>
               </Select.Item>
             ))}
           </Select.Popup>
