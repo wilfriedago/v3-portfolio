@@ -5,6 +5,7 @@ import { ArrowUpRightIcon } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 
 import { Container } from '~/components/atoms/container'
+import { GithubActivity } from '~/components/organisms/github-activity'
 import { PageHeader } from '~/components/organisms/page-header'
 
 import { resumeUrl, site, socials } from '~/config/site'
@@ -106,6 +107,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'about' })
   const tHero = await getTranslations({ locale, namespace: 'hero' })
+  const tActivity = await getTranslations({ locale, namespace: 'activity' })
   // Marks the site owner as a Person for search engines and knowledge panels.
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -186,9 +188,12 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             >
               {resumeUrl(locale).split('/').pop()}{' '}
               <ArrowUpRightIcon aria-hidden="true" {...stylex.props(icon.inline)} />
-            </a>
+            </Link>
           </dd>
         </dl>
+
+        <h2 {...stylex.props(styles.sectionTitle)}>{tActivity('githubTitle')}</h2>
+        <GithubActivity locale={locale} />
       </Container>
     </section>
   )

@@ -136,6 +136,24 @@
     "readingBody": "Les tendances tech plus que des livres en ce moment, et une rotation régulière de podcasts.",
     "outsideBody": "La musique. Je faisais des beats bien avant d'écrire du code en production."
   },
+  "activity": {
+    "coding": "Code",
+    "thisWeek": "{total} cette semaine",
+    "dailyAverage": "{average} par jour",
+    "stale": "WakaTime n'a pas encore rattrapé son retard.",
+    "githubTitle": "Dernièrement sur GitHub",
+    "githubLink": "Toute l’activité",
+    "commits": "{count, plural, one {# commit} other {# commits}}",
+    "kind": {
+      "created": "création de",
+      "forked": "fork de",
+      "issue": "ouverture d’un ticket dans",
+      "pullRequest": "une pull request dans",
+      "pushed": "push sur",
+      "released": "publication de",
+      "starred": "étoile à"
+    }
+  },
   "uses": {
     "title": "Ce que j'utilise",
     "introBefore": "Les outils derrière le travail — matériel, logiciels, et les petits choix qui s'accumulent. Fait partie de l'annuaire",

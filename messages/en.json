@@ -136,6 +136,24 @@
     "readingBody": "Tech trends more than books at the moment, plus a steady rotation of podcasts.",
     "outsideBody": "Music. I was making beats long before I was shipping software."
   },
+  "activity": {
+    "coding": "Coding",
+    "thisWeek": "{total} this week",
+    "dailyAverage": "{average} a day",
+    "stale": "WakaTime has not caught up with itself yet.",
+    "githubTitle": "Lately on GitHub",
+    "githubLink": "All activity",
+    "commits": "{count, plural, one {# commit} other {# commits}}",
+    "kind": {
+      "created": "created",
+      "forked": "forked",
+      "issue": "opened an issue in",
+      "pullRequest": "a pull request in",
+      "pushed": "pushed to",
+      "released": "released",
+      "starred": "starred"
+    }
+  },
   "uses": {
     "title": "What I use",
     "introBefore": "The tools behind the work — hardware, software, and the small choices that add up. Part of the",

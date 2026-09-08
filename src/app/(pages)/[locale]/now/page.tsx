@@ -6,6 +6,7 @@ import * as stylex from '@stylexjs/stylex'
 import { getTranslations } from 'next-intl/server'
 
 import { Container } from '~/components/atoms/container'
+import { CodingActivity } from '~/components/organisms/coding-activity'
 import { PageHeader } from '~/components/organisms/page-header'
 
 import { NOW_DATE, site } from '~/config/site'
@@ -70,15 +71,17 @@ export default async function NowPage({ params }: { params: Promise<{ locale: Lo
   const { locale } = await params
   const t = await getTranslations({ locale, namespace: 'now' })
   const tNav = await getTranslations({ locale, namespace: 'nav' })
-  /* TODO(wilfried): replace these with what is actually true right now. */
+  const tActivity = await getTranslations({ locale, namespace: 'activity' })
   const entries: { label: string; value: ReactNode }[] = [
     { label: t('building'), value: <p>{t('buildingBody')}</p> },
     { label: t('learning'), value: <p>{t('learningBody')}</p> },
-    {
-      label: t('reading'),
-      value: <p>{t('readingBody')}</p>
-    },
-    { label: t('outsideWork'), value: <p>{t('outsideBody')}</p> }
+    { label: t('reading'), value: <p>{t('readingBody')}</p> },
+    { label: t('outsideWork'), value: <p>{t('outsideBody')}</p> },
+    /*
+     * Measured rather than written: this row is the only one on the page that
+     * cannot go stale. It disappears entirely when WakaTime has nothing to say.
+     */
+    { label: tActivity('coding'), value: <CodingActivity /> }
   ]
 
   return (
@@ -93,7 +96,7 @@ export default async function NowPage({ params }: { params: Promise<{ locale: Lo
               {t('introBefore')}{' '}
               <a href="https://nownownow.com/about" target="_blank" rel="noreferrer" {...stylex.props(styles.link)}>
                 {t('introLink')}
-              </a>
+              </a>{' '}
               {t('introAfter')}
             </>
           }

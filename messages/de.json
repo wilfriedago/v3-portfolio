@@ -136,6 +136,24 @@
     "readingBody": "Derzeit mehr Tech-Trends als Bücher, dazu eine feste Rotation an Podcasts.",
     "outsideBody": "Musik. Ich habe Beats gebaut, lange bevor ich Software ausgeliefert habe."
   },
+  "activity": {
+    "coding": "Code",
+    "thisWeek": "{total} diese Woche",
+    "dailyAverage": "{average} pro Tag",
+    "stale": "WakaTime ist noch nicht auf dem aktuellen Stand.",
+    "githubTitle": "Zuletzt auf GitHub",
+    "githubLink": "Alle Aktivität",
+    "commits": "{count, plural, one {# Commit} other {# Commits}}",
+    "kind": {
+      "created": "angelegt:",
+      "forked": "geforkt:",
+      "issue": "Issue eröffnet in",
+      "pullRequest": "ein Pull Request in",
+      "pushed": "gepusht nach",
+      "released": "veröffentlicht:",
+      "starred": "markiert:"
+    }
+  },
   "uses": {
     "title": "Was ich benutze",
     "introBefore": "Die Werkzeuge hinter der Arbeit — Hardware, Software und die kleinen Entscheidungen, die sich summieren. Teil des Verzeichnisses",
