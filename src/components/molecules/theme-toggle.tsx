@@ -1,13 +1,13 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 
 import { Toggle } from '@base-ui/react/toggle'
 import * as stylex from '@stylexjs/stylex'
 import { MoonIcon, SunIcon } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 
-import { applyTheme, currentTheme, hasExplicitChoice, type Theme } from '~/lib/theme'
+import { applyTheme, hasExplicitChoice, resolveTheme, type Theme } from '~/lib/theme'
 import { icon } from '~/styles/icon'
 import { color, font, fontSize, motion, radius, space } from '~/styles/tokens.stylex'
 
@@ -51,11 +51,19 @@ function iconProps(swapClass: string) {
  * cannot disagree with it on the first frame.
  */
 export function ThemeToggle() {
-  const t = useTranslations('nav'),
-    // Read back what the init script stamped, so `aria-pressed` agrees with the
-    // painted palette from the first client render rather than a pass later.
-    // The server cannot know it and renders the default.
-    [theme, setTheme] = useState<Theme>(() => (typeof document === 'undefined' ? 'dark' : currentTheme()))
+  const t = useTranslations('nav')
+  // Derive the theme the same way the init script did, so `aria-pressed`
+  // agrees with the painted palette from the first client render rather than a
+  // pass later. The server cannot know it and renders the default.
+  const [theme, setTheme] = useState<Theme>(() => (typeof document === 'undefined' ? 'dark' : resolveTheme()))
+
+  // Keeps the attribute the palette is keyed on in step with the state. Only
+  // ever a no-op except in development, where Strict Mode's remount resets
+  // `<html>` to the attributes React manages from JSX and so drops the one the
+  // init script stamped.
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = theme
+  }, [theme])
 
   useEffect(() => {
     if (hasExplicitChoice()) {
@@ -63,12 +71,8 @@ export function ThemeToggle() {
     }
 
     // No choice made yet, so keep following the system if it changes mid-visit.
-    const media = globalThis.matchMedia('(prefers-color-scheme: light)'),
-      follow = (event: MediaQueryListEvent) => {
-        const next: Theme = event.matches ? 'light' : 'dark'
-        document.documentElement.dataset.theme = next
-        setTheme(next)
-      }
+    const media = globalThis.matchMedia('(prefers-color-scheme: light)')
+    const follow = (event: MediaQueryListEvent) => setTheme(event.matches ? 'light' : 'dark')
 
     media.addEventListener('change', follow)
     return () => media.removeEventListener('change', follow)

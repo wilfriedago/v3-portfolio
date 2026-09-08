@@ -21,9 +21,22 @@ export const THEME_STORAGE_KEY = 'theme'
  */
 export const THEME_INIT_SCRIPT = `try{var t=localStorage.getItem('${THEME_STORAGE_KEY}');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}`
 
-/** The theme currently on the document. Client only. */
-export function currentTheme(): Theme {
-  return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'
+/**
+ * The theme the init script resolves to: an explicit choice when there is one,
+ * the system preference otherwise. Mirrors `THEME_INIT_SCRIPT` exactly, down to
+ * falling back to dark when storage cannot be read, so reading it back and
+ * re-deriving it can never disagree. Client only.
+ */
+export function resolveTheme(): Theme {
+  try {
+    const stored = localStorage.getItem(THEME_STORAGE_KEY)
+    if (stored === 'light' || stored === 'dark') {
+      return stored
+    }
+    return globalThis.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
+  } catch {
+    return 'dark'
+  }
 }
 
 /** Applies a theme and remembers it as an explicit choice. Client only. */

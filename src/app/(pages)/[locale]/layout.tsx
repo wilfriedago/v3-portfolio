@@ -9,6 +9,7 @@ import { SpeedInsights } from '@vercel/speed-insights/next'
 import { NextIntlClientProvider, hasLocale } from 'next-intl'
 import { getTranslations } from 'next-intl/server'
 
+import { InlineScript } from '~/components/atoms/inline-script'
 import { BackToTop } from '~/components/molecules/back-to-top'
 import { SkipLink } from '~/components/molecules/skip-link'
 import { Cursor } from '~/components/organisms/cursor'
@@ -120,8 +121,8 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   return (
     <html lang={locale} className={fontVariables} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
-        {/* First thing in the document: sets the palette before anything paints. */}
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        {/* First thing in the body: sets the palette before anything paints. */}
+        <InlineScript html={THEME_INIT_SCRIPT} />
         <NextIntlClientProvider>
           <SkipLink />
           <Cursor />
