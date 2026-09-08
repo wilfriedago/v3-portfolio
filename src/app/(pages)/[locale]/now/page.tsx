@@ -22,9 +22,9 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  const { locale } = await params,
-    t = await getTranslations({ locale, namespace: 'nav' }),
-    path = '/now'
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'nav' })
+  const path = '/now'
 
   return {
     alternates: localizedAlternates(locale, path),
@@ -67,19 +67,19 @@ const styles = stylex.create({
 })
 
 export default async function NowPage({ params }: { params: Promise<{ locale: Locale }> }) {
-  const { locale } = await params,
-    t = await getTranslations({ locale, namespace: 'now' }),
-    tNav = await getTranslations({ locale, namespace: 'nav' }),
-    /* TODO(wilfried): replace these with what is actually true right now. */
-    entries: { label: string; value: ReactNode }[] = [
-      { label: t('building'), value: <p>{t('buildingBody')}</p> },
-      { label: t('learning'), value: <p>{t('learningBody')}</p> },
-      {
-        label: t('reading'),
-        value: <p>{t('readingBody')}</p>
-      },
-      { label: t('outsideWork'), value: <p>{t('outsideBody')}</p> }
-    ]
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'now' })
+  const tNav = await getTranslations({ locale, namespace: 'nav' })
+  /* TODO(wilfried): replace these with what is actually true right now. */
+  const entries: { label: string; value: ReactNode }[] = [
+    { label: t('building'), value: <p>{t('buildingBody')}</p> },
+    { label: t('learning'), value: <p>{t('learningBody')}</p> },
+    {
+      label: t('reading'),
+      value: <p>{t('readingBody')}</p>
+    },
+    { label: t('outsideWork'), value: <p>{t('outsideBody')}</p> }
+  ]
 
   return (
     <section aria-labelledby="now-title" {...stylex.props(styles.page)}>

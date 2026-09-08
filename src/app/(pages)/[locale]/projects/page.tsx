@@ -93,9 +93,9 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  const { locale } = await params,
-    t = await getTranslations({ locale, namespace: 'projects' }),
-    path = '/projects'
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'projects' })
+  const path = '/projects'
 
   return {
     alternates: localizedAlternates(locale, path),
@@ -112,41 +112,41 @@ export default async function ProjectsIndexPage({
   params: Promise<{ locale: Locale }>
   searchParams: Promise<{ kind?: string; tag?: string }>
 }) {
-  const { locale } = await params,
-    t = await getTranslations({ locale, namespace: 'projects' }),
-    tNav = await getTranslations({ locale, namespace: 'nav' }),
-    query = await searchParams,
-    selectedKind = parseKind(query.kind),
-    selectedTag = query.tag ?? null,
-    all = getProjectEntries(locale),
-    entries = all.filter((entry) => {
-      const kindMatches = selectedKind === 'all' || entry.kind === selectedKind,
-        tagMatches = !selectedTag || entry.tags.includes(selectedTag)
-      return kindMatches && tagMatches
-    }),
-    featured = entries.filter((entry) => entry.featured),
-    personal = entries.filter((entry) => entry.kind === 'personal'),
-    contributions = entries.filter((entry) => entry.kind === 'contribution'),
-    kindOptions = [
-      ['all', t('all')],
-      ['personal', t('personal')],
-      ['contribution', t('contribution')]
-    ] as const,
-    kindFilters: FilterOption[] = kindOptions.map(([kind, label]) => {
-      const active = selectedKind === kind,
-        // An active chip other than "All" toggles the axis back off.
-        target: KindFilter = active && kind !== 'all' ? 'all' : kind
-      return { active, href: projectsPath(target, selectedTag), label, value: kind }
-    }),
-    tagFilters: FilterOption[] = [
-      { active: !selectedTag, href: projectsPath(selectedKind, null), label: t('allTags'), value: 'all-tags' },
-      ...collectTags(all).map((tag) => ({
-        active: selectedTag === tag,
-        href: projectsPath(selectedKind, selectedTag === tag ? null : tag),
-        label: `#${tag}`,
-        value: tag
-      }))
-    ]
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'projects' })
+  const tNav = await getTranslations({ locale, namespace: 'nav' })
+  const query = await searchParams
+  const selectedKind = parseKind(query.kind)
+  const selectedTag = query.tag ?? null
+  const all = getProjectEntries(locale)
+  const entries = all.filter((entry) => {
+    const kindMatches = selectedKind === 'all' || entry.kind === selectedKind
+    const tagMatches = !selectedTag || entry.tags.includes(selectedTag)
+    return kindMatches && tagMatches
+  })
+  const featured = entries.filter((entry) => entry.featured)
+  const personal = entries.filter((entry) => entry.kind === 'personal')
+  const contributions = entries.filter((entry) => entry.kind === 'contribution')
+  const kindOptions = [
+    ['all', t('all')],
+    ['personal', t('personal')],
+    ['contribution', t('contribution')]
+  ] as const
+  const kindFilters: FilterOption[] = kindOptions.map(([kind, label]) => {
+    const active = selectedKind === kind
+    // An active chip other than "All" toggles the axis back off.
+    const target: KindFilter = active && kind !== 'all' ? 'all' : kind
+    return { active, href: projectsPath(target, selectedTag), label, value: kind }
+  })
+  const tagFilters: FilterOption[] = [
+    { active: !selectedTag, href: projectsPath(selectedKind, null), label: t('allTags'), value: 'all-tags' },
+    ...collectTags(all).map((tag) => ({
+      active: selectedTag === tag,
+      href: projectsPath(selectedKind, selectedTag === tag ? null : tag),
+      label: `#${tag}`,
+      value: tag
+    }))
+  ]
 
   return (
     <PageTransition>

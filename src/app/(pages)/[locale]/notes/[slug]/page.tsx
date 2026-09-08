@@ -48,15 +48,15 @@ export async function generateMetadata({
 }: {
   params: Promise<{ locale: Locale; slug: string }>
 }): Promise<Metadata> {
-  const { locale, slug } = await params,
-    entry = getNote(locale, slug)
+  const { locale, slug } = await params
+  const entry = getNote(locale, slug)
   if (!entry) {
     return {}
   }
 
-  const url = localizedUrl(locale, entry.permalink),
-    // Only advertise the languages this post has actually been translated into.
-    translated = localesFor('notes', slug)
+  const url = localizedUrl(locale, entry.permalink)
+  // Only advertise the languages this post has actually been translated into.
+  const translated = localesFor('notes', slug)
   return {
     alternates: localizedAlternates(locale, entry.permalink, translated),
     description: entry.excerpt,
@@ -75,34 +75,34 @@ export async function generateMetadata({
 }
 
 export default async function NoteDetailPage({ params }: { params: Promise<{ locale: Locale; slug: string }> }) {
-  const { locale, slug } = await params,
-    entry = getNote(locale, slug)
+  const { locale, slug } = await params
+  const entry = getNote(locale, slug)
   if (!entry) {
     notFound()
   }
 
-  const t = await getTranslations({ locale, namespace: 'notes' }),
-    { prev, next } = getAdjacent(getNoteEntries(locale), entry.slug),
-    externalLinks = [
-      entry.liveUrl ? { href: entry.liveUrl, label: entry.liveLabel ?? 'Live demo' } : null,
-      entry.pypiUrl ? { href: entry.pypiUrl, label: 'PyPI' } : null,
-      entry.repo ? { href: entry.repo, label: 'GitHub' } : null
-    ].filter((item) => item !== null),
-    // Tells Google this is an article, who wrote it and when the structured
-    // data that plain meta tags cannot express.
-    jsonLd = {
-      '@context': 'https://schema.org',
-      '@type': 'BlogPosting',
-      author: { '@type': 'Person', name: site.name, url: site.origin },
-      dateModified: entry.date,
-      datePublished: entry.date,
-      description: entry.excerpt,
-      headline: entry.title,
-      inLanguage: locale,
-      keywords: entry.tags.join(', '),
-      mainEntityOfPage: `${site.origin}${entry.permalink}`,
-      wordCount: entry.metadata.wordCount
-    }
+  const t = await getTranslations({ locale, namespace: 'notes' })
+  const { prev, next } = getAdjacent(getNoteEntries(locale), entry.slug)
+  const externalLinks = [
+    entry.liveUrl ? { href: entry.liveUrl, label: entry.liveLabel ?? 'Live demo' } : null,
+    entry.pypiUrl ? { href: entry.pypiUrl, label: 'PyPI' } : null,
+    entry.repo ? { href: entry.repo, label: 'GitHub' } : null
+  ].filter((item) => item !== null)
+  // Tells Google this is an article, who wrote it and when the structured
+  // data that plain meta tags cannot express.
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    author: { '@type': 'Person', name: site.name, url: site.origin },
+    dateModified: entry.date,
+    datePublished: entry.date,
+    description: entry.excerpt,
+    headline: entry.title,
+    inLanguage: locale,
+    keywords: entry.tags.join(', '),
+    mainEntityOfPage: `${site.origin}${entry.permalink}`,
+    wordCount: entry.metadata.wordCount
+  }
 
   return (
     <PageTransition>

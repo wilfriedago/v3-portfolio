@@ -42,9 +42,9 @@ export function ReadingProgress() {
     let raf = 0
     function update() {
       raf = 0
-      const doc = document.documentElement,
-        max = doc.scrollHeight - window.innerHeight,
-        progress = max > 0 ? Math.min(window.scrollY / max, 1) : 0
+      const doc = document.documentElement
+      const max = doc.scrollHeight - window.innerHeight
+      const progress = max > 0 ? Math.min(window.scrollY / max, 1) : 0
       bar!.style.transform = `scaleX(${progress})`
     }
     function schedule() {

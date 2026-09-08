@@ -32,8 +32,8 @@ function alternates(path: string) {
  * translation is in the sitemap the moment it exists.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date(),
-    entries: MetadataRoute.Sitemap = []
+  const now = new Date()
+  const entries: MetadataRoute.Sitemap = []
 
   for (const locale of routing.locales) {
     for (const route of STATIC_PATHS) {

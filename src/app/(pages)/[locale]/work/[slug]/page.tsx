@@ -36,8 +36,8 @@ export async function generateMetadata({
 }: {
   params: Promise<{ locale: Locale; slug: string }>
 }): Promise<Metadata> {
-  const { locale, slug } = await params,
-    entry = getWork(locale, slug)
+  const { locale, slug } = await params
+  const entry = getWork(locale, slug)
   if (!entry) {
     return {}
   }
@@ -60,14 +60,14 @@ export async function generateMetadata({
 }
 
 export default async function WorkDetailPage({ params }: { params: Promise<{ locale: Locale; slug: string }> }) {
-  const { locale, slug } = await params,
-    entry = getWork(locale, slug)
+  const { locale, slug } = await params
+  const entry = getWork(locale, slug)
   if (!entry) {
     notFound()
   }
 
-  const t = await getTranslations({ locale, namespace: 'work' }),
-    { prev, next } = getAdjacent(getWorkEntries(locale), entry.slug)
+  const t = await getTranslations({ locale, namespace: 'work' })
+  const { prev, next } = getAdjacent(getWorkEntries(locale), entry.slug)
 
   return (
     <PageTransition>

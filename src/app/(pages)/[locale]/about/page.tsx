@@ -30,11 +30,11 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  const { locale } = await params,
-    t = await getTranslations({ locale, namespace: 'about' }),
-    tHero = await getTranslations({ locale, namespace: 'hero' }),
-    path = '/about',
-    description = tHero('description')
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'about' })
+  const tHero = await getTranslations({ locale, namespace: 'hero' })
+  const path = '/about'
+  const description = tHero('description')
 
   return {
     alternates: localizedAlternates(locale, path),
@@ -102,20 +102,20 @@ const styles = stylex.create({
 })
 
 export default async function AboutPage({ params }: { params: Promise<{ locale: Locale }> }) {
-  const { locale } = await params,
-    t = await getTranslations({ locale, namespace: 'about' }),
-    tHero = await getTranslations({ locale, namespace: 'hero' }),
-    // Marks the site owner as a Person for search engines and knowledge panels.
-    jsonLd = {
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      address: { '@type': 'PostalAddress', addressLocality: site.location },
-      email: site.email,
-      jobTitle: site.role,
-      name: site.name,
-      sameAs: socials.filter((s) => !s.href.startsWith('mailto:')).map((s) => s.href),
-      url: site.origin
-    }
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'about' })
+  const tHero = await getTranslations({ locale, namespace: 'hero' })
+  // Marks the site owner as a Person for search engines and knowledge panels.
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    address: { '@type': 'PostalAddress', addressLocality: site.location },
+    email: site.email,
+    jobTitle: site.role,
+    name: site.name,
+    sameAs: socials.filter((s) => !s.href.startsWith('mailto:')).map((s) => s.href),
+    url: site.origin
+  }
 
   return (
     <section aria-labelledby="about-title" {...stylex.props(styles.page)}>

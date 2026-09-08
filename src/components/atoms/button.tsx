@@ -122,15 +122,15 @@ export type ButtonProps = ActionProps | LinkProps
  * it when something concrete needs it.
  */
 export function Button(props: ButtonProps) {
-  const { variant = 'primary', size = 'md', fullWidth = false, disabled = false, children, label, sx } = props,
-    applied = stylex.props(
-      styles.base,
-      styles[size],
-      styles[variant],
-      fullWidth && styles.fullWidth,
-      disabled && styles.disabled,
-      sx
-    )
+  const { variant = 'primary', size = 'md', fullWidth = false, disabled = false, children, label, sx } = props
+  const applied = stylex.props(
+    styles.base,
+    styles[size],
+    styles[variant],
+    fullWidth && styles.fullWidth,
+    disabled && styles.disabled,
+    sx
+  )
 
   if (props.href !== undefined) {
     const shared = {

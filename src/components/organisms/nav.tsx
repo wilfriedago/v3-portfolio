@@ -19,159 +19,159 @@ import { media } from '~/styles/media.stylex'
 import { color, font, fontSize, layout, letterSpacing, motion, radius, shadow, space } from '~/styles/tokens.stylex'
 
 /* Projects sits between Work and Notes as a dropdown, not a plain link. */
-const itemsBeforeProjects = [{ href: '/work', key: 'work' }] as const,
-  itemsAfterProjects = [
-    { href: '/notes', key: 'notes' },
-    { href: '/about', key: 'about' },
-    { href: '/now', key: 'now' },
-    { href: '/uses', key: 'uses' }
-  ] as const,
-  styles = stylex.create({
-    active: {
-      color: color.accent
-    },
-    chevron: {
-      // No font size: the icon is sized in `em`, so it tracks the trigger's
-      // own text. The 9px the old ▾ glyph used reads as a hairline once the
-      // glyph is a stroked chevron.
-      transform: 'none',
-      transitionDuration: motion.fast,
-      transitionProperty: 'transform',
-      transitionTimingFunction: motion.ease
-    },
-    chevronOpen: {
-      transform: 'rotate(180deg)'
-    },
-    dropdown: {
-      backgroundColor: color.surfaceRaised,
-      borderColor: color.border,
-      borderRadius: radius.lg,
-      borderStyle: 'solid',
-      borderWidth: '1px',
-      boxShadow: shadow.lg,
-      left: 0,
-      listStyle: 'none',
-      margin: 0,
-      minWidth: '232px',
-      padding: space.x2,
-      position: 'absolute',
-      top: 'calc(100% + 8px)'
-    },
-    dropdownCta: {
-      alignItems: 'center',
-      backgroundColor: { ':hover': color.surfaceOverlay, default: color.accentSurface },
-      borderRadius: radius.md,
-      color: color.accent,
-      display: 'flex',
-      fontFamily: font.mono,
-      fontSize: fontSize.sm,
-      gap: space.x4,
-      justifyContent: 'space-between',
-      paddingBlock: space.x2,
-      paddingInline: space.x3,
-      transitionDuration: motion.fast,
-      transitionProperty: 'background-color',
-      transitionTimingFunction: motion.ease
-    },
-    dropdownItem: {
-      alignItems: 'center',
-      backgroundColor: { ':hover': color.surfaceOverlay, default: 'transparent' },
-      borderRadius: radius.md,
-      color: { ':hover': color.fg, default: color.fgMuted },
-      display: 'flex',
-      fontSize: fontSize.base,
-      gap: space.x4,
-      justifyContent: 'space-between',
-      paddingBlock: space.x2,
-      paddingInline: space.x3,
-      transitionDuration: motion.fast,
-      transitionProperty: 'color, background-color',
-      transitionTimingFunction: motion.ease
-    },
-    dropdownLabel: {
-      color: color.fgSubtle,
-      fontFamily: font.mono,
-      fontSize: fontSize.xs3,
-      letterSpacing: letterSpacing.wider,
-      paddingBlock: space.x2,
-      paddingInline: space.x3,
-      textTransform: 'uppercase'
-    },
-    dropdownRoot: {
-      position: 'relative'
-    },
-    dropdownRule: {
-      backgroundColor: color.border,
-      height: '1px',
-      marginBlock: space.x2,
-      marginInline: space.x3
-    },
-    inner: {
-      alignItems: 'center',
-      display: 'flex',
-      gap: space.x6,
-      height: '100%',
-      justifyContent: 'space-between',
-      marginInline: 'auto',
-      maxWidth: layout.maxWidth,
-      paddingInline: layout.gutter
-    },
-    link: {
-      alignItems: 'center',
-      backgroundColor: { ':hover': color.surface, default: 'transparent' },
-      borderRadius: radius.md,
-      color: { ':hover': color.fg, default: color.fgMuted },
-      display: 'inline-flex',
-      fontFamily: font.mono,
-      fontSize: { default: fontSize.sm, [media.md]: fontSize.xs },
-      gap: space.x1,
-      paddingBlock: space.x2,
-      paddingInline: { default: space.x3, [media.md]: space.x2 },
-      position: 'relative',
-      transitionDuration: motion.fast,
-      transitionProperty: 'color, background-color',
-      transitionTimingFunction: motion.ease
-    },
-    links: {
-      alignItems: 'center',
-      display: 'flex',
-      gap: { default: space.x1, [media.md]: space.none },
-      listStyle: 'none',
-      margin: 0,
-      padding: 0
-    },
-    logo: {
-      alignItems: 'center',
-      color: { ':hover': color.accent, default: color.fg },
-      display: 'inline-flex',
-      fontFamily: font.display,
-      fontSize: fontSize.lg,
-      gap: space.x3,
-      letterSpacing: letterSpacing.tight,
-      transitionDuration: motion.fast,
-      transitionProperty: 'color',
-      transitionTimingFunction: motion.ease
-    },
-    logoText: {
-      display: { default: 'inline', [media.sm]: 'none' }
-    },
-    nav: {
-      backdropFilter: 'blur(12px) saturate(1.4)',
-      backgroundColor: 'color-mix(in srgb, var(--color-bg) 82%, transparent)',
-      borderBottomColor: color.border,
-      borderBottomStyle: 'solid',
-      borderBottomWidth: '1px',
-      height: layout.navHeight,
-      left: 0,
-      position: 'fixed',
-      right: 0,
-      top: 0,
-      // Lifts the bar out of the page snapshot so it stays put while pages
-      // slide underneath; see view-transitions.css.
-      viewTransitionName: 'persistent-nav',
-      zIndex: 500
-    }
-  })
+const itemsBeforeProjects = [{ href: '/work', key: 'work' }] as const
+const itemsAfterProjects = [
+  { href: '/notes', key: 'notes' },
+  { href: '/about', key: 'about' },
+  { href: '/now', key: 'now' },
+  { href: '/uses', key: 'uses' }
+] as const
+const styles = stylex.create({
+  active: {
+    color: color.accent
+  },
+  chevron: {
+    // No font size: the icon is sized in `em`, so it tracks the trigger's
+    // own text. The 9px the old ▾ glyph used reads as a hairline once the
+    // glyph is a stroked chevron.
+    transform: 'none',
+    transitionDuration: motion.fast,
+    transitionProperty: 'transform',
+    transitionTimingFunction: motion.ease
+  },
+  chevronOpen: {
+    transform: 'rotate(180deg)'
+  },
+  dropdown: {
+    backgroundColor: color.surfaceRaised,
+    borderColor: color.border,
+    borderRadius: radius.lg,
+    borderStyle: 'solid',
+    borderWidth: '1px',
+    boxShadow: shadow.lg,
+    left: 0,
+    listStyle: 'none',
+    margin: 0,
+    minWidth: '232px',
+    padding: space.x2,
+    position: 'absolute',
+    top: 'calc(100% + 8px)'
+  },
+  dropdownCta: {
+    alignItems: 'center',
+    backgroundColor: { ':hover': color.surfaceOverlay, default: color.accentSurface },
+    borderRadius: radius.md,
+    color: color.accent,
+    display: 'flex',
+    fontFamily: font.mono,
+    fontSize: fontSize.sm,
+    gap: space.x4,
+    justifyContent: 'space-between',
+    paddingBlock: space.x2,
+    paddingInline: space.x3,
+    transitionDuration: motion.fast,
+    transitionProperty: 'background-color',
+    transitionTimingFunction: motion.ease
+  },
+  dropdownItem: {
+    alignItems: 'center',
+    backgroundColor: { ':hover': color.surfaceOverlay, default: 'transparent' },
+    borderRadius: radius.md,
+    color: { ':hover': color.fg, default: color.fgMuted },
+    display: 'flex',
+    fontSize: fontSize.base,
+    gap: space.x4,
+    justifyContent: 'space-between',
+    paddingBlock: space.x2,
+    paddingInline: space.x3,
+    transitionDuration: motion.fast,
+    transitionProperty: 'color, background-color',
+    transitionTimingFunction: motion.ease
+  },
+  dropdownLabel: {
+    color: color.fgSubtle,
+    fontFamily: font.mono,
+    fontSize: fontSize.xs3,
+    letterSpacing: letterSpacing.wider,
+    paddingBlock: space.x2,
+    paddingInline: space.x3,
+    textTransform: 'uppercase'
+  },
+  dropdownRoot: {
+    position: 'relative'
+  },
+  dropdownRule: {
+    backgroundColor: color.border,
+    height: '1px',
+    marginBlock: space.x2,
+    marginInline: space.x3
+  },
+  inner: {
+    alignItems: 'center',
+    display: 'flex',
+    gap: space.x6,
+    height: '100%',
+    justifyContent: 'space-between',
+    marginInline: 'auto',
+    maxWidth: layout.maxWidth,
+    paddingInline: layout.gutter
+  },
+  link: {
+    alignItems: 'center',
+    backgroundColor: { ':hover': color.surface, default: 'transparent' },
+    borderRadius: radius.md,
+    color: { ':hover': color.fg, default: color.fgMuted },
+    display: 'inline-flex',
+    fontFamily: font.mono,
+    fontSize: { default: fontSize.sm, [media.md]: fontSize.xs },
+    gap: space.x1,
+    paddingBlock: space.x2,
+    paddingInline: { default: space.x3, [media.md]: space.x2 },
+    position: 'relative',
+    transitionDuration: motion.fast,
+    transitionProperty: 'color, background-color',
+    transitionTimingFunction: motion.ease
+  },
+  links: {
+    alignItems: 'center',
+    display: 'flex',
+    gap: { default: space.x1, [media.md]: space.none },
+    listStyle: 'none',
+    margin: 0,
+    padding: 0
+  },
+  logo: {
+    alignItems: 'center',
+    color: { ':hover': color.accent, default: color.fg },
+    display: 'inline-flex',
+    fontFamily: font.display,
+    fontSize: fontSize.lg,
+    gap: space.x3,
+    letterSpacing: letterSpacing.tight,
+    transitionDuration: motion.fast,
+    transitionProperty: 'color',
+    transitionTimingFunction: motion.ease
+  },
+  logoText: {
+    display: { default: 'inline', [media.sm]: 'none' }
+  },
+  nav: {
+    backdropFilter: 'blur(12px) saturate(1.4)',
+    backgroundColor: 'color-mix(in srgb, var(--color-bg) 82%, transparent)',
+    borderBottomColor: color.border,
+    borderBottomStyle: 'solid',
+    borderBottomWidth: '1px',
+    height: layout.navHeight,
+    left: 0,
+    position: 'fixed',
+    right: 0,
+    top: 0,
+    // Lifts the bar out of the page snapshot so it stays put while pages
+    // slide underneath; see view-transitions.css.
+    viewTransitionName: 'persistent-nav',
+    zIndex: 500
+  }
+})
 
 interface NavProps {
   /**
@@ -182,14 +182,14 @@ interface NavProps {
 }
 
 function ProjectsDropdown({ liveProjects }: NavProps) {
-  const t = useTranslations('nav'),
-    pathname = usePathname(),
-    [open, setOpen] = useState(false),
-    rootRef = useRef<HTMLDivElement>(null),
-    closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null),
-    // Navigating anywhere closes the menu. Adjusted during render rather than in
-    // an effect, so the menu never paints open on the page it just left.
-    [lastPathname, setLastPathname] = useState(pathname)
+  const t = useTranslations('nav')
+  const pathname = usePathname()
+  const [open, setOpen] = useState(false)
+  const rootRef = useRef<HTMLDivElement>(null)
+  const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  // Navigating anywhere closes the menu. Adjusted during render rather than in
+  // an effect, so the menu never paints open on the page it just left.
+  const [lastPathname, setLastPathname] = useState(pathname)
   if (pathname !== lastPathname) {
     setLastPathname(pathname)
     setOpen(false)
@@ -317,9 +317,9 @@ function ProjectsDropdown({ liveProjects }: NavProps) {
 }
 
 export function Nav({ liveProjects }: NavProps) {
-  const t = useTranslations('nav'),
-    locale = useLocale(),
-    pathname = usePathname()
+  const t = useTranslations('nav')
+  const locale = useLocale()
+  const pathname = usePathname()
 
   /** A section is current when the URL is that page or anything beneath it. */
   function isActive(href: string): boolean {

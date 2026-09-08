@@ -172,28 +172,28 @@ function stopPropagation(event: MouseEvent) {
 
 export function ProjectCard({ project, compact = false }: ProjectCardProps) {
   const {
-      permalink,
-      slug,
-      title,
-      description,
-      kind,
-      year,
-      tags,
-      link,
-      repo,
-      liveUrl,
-      liveLabel,
-      upstream,
-      prUrl,
-      prNumber,
-      status,
-      stat
-    } = project,
-    t = useTranslations('projects'),
-    isContribution = kind === 'contribution',
-    primaryHref = isContribution ? (prUrl ?? link) : (repo ?? link),
-    primaryLabel = isContribution ? t('viewPr') : t('viewRepo'),
-    headerLabel = isContribution && upstream ? upstream : t(`kind.${kind}`)
+    permalink,
+    slug,
+    title,
+    description,
+    kind,
+    year,
+    tags,
+    link,
+    repo,
+    liveUrl,
+    liveLabel,
+    upstream,
+    prUrl,
+    prNumber,
+    status,
+    stat
+  } = project
+  const t = useTranslations('projects')
+  const isContribution = kind === 'contribution'
+  const primaryHref = isContribution ? (prUrl ?? link) : (repo ?? link)
+  const primaryLabel = isContribution ? t('viewPr') : t('viewRepo')
+  const headerLabel = isContribution && upstream ? upstream : t(`kind.${kind}`)
 
   return (
     <article {...stylex.props(styles.card, compact && styles.compact)}>

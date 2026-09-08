@@ -60,8 +60,8 @@ function scrollToTop() {
 
 /** Fades in once the page is scrolled past roughly one viewport. */
 export function BackToTop() {
-  const t = useTranslations('common'),
-    [visible, setVisible] = useState(false)
+  const t = useTranslations('common')
+  const [visible, setVisible] = useState(false)
 
   useEffect(() => {
     function onScroll() {

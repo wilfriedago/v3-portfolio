@@ -29,7 +29,7 @@
     "no-console": "warn",
     "no-continue": "off",
     "no-debugger": "error",
-    "one-var": "off",
+    "one-var": ["error", "never"],
     "sort-keys": "off",
     "sort-imports": "off",
     "capitalized-comments": "off",

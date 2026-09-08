@@ -28,9 +28,9 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  const { locale } = await params,
-    t = await getTranslations({ locale, namespace: 'work' }),
-    path = '/work'
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'work' })
+  const path = '/work'
 
   return {
     alternates: localizedAlternates(locale, path),
@@ -47,21 +47,21 @@ export default async function WorkIndexPage({
   params: Promise<{ locale: Locale }>
   searchParams: Promise<{ tech?: string }>
 }) {
-  const { locale } = await params,
-    t = await getTranslations({ locale, namespace: 'work' }),
-    tNav = await getTranslations({ locale, namespace: 'nav' }),
-    tProjects = await getTranslations({ locale, namespace: 'projects' }),
-    { tech: selectedTech } = await searchParams,
-    all = getWorkEntries(locale),
-    entries = selectedTech ? all.filter((entry) => entry.tech.includes(selectedTech)) : all,
-    filters: FilterOption[] = [
-      { active: !selectedTech, href: '/work', label: tProjects('all'), value: 'all' },
-      ...collectTech(all).map((tech) => ({
-        active: selectedTech === tech,
-        href: selectedTech === tech ? '/work' : `/work?tech=${encodeURIComponent(tech)}`,
-        value: tech
-      }))
-    ]
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'work' })
+  const tNav = await getTranslations({ locale, namespace: 'nav' })
+  const tProjects = await getTranslations({ locale, namespace: 'projects' })
+  const { tech: selectedTech } = await searchParams
+  const all = getWorkEntries(locale)
+  const entries = selectedTech ? all.filter((entry) => entry.tech.includes(selectedTech)) : all
+  const filters: FilterOption[] = [
+    { active: !selectedTech, href: '/work', label: tProjects('all'), value: 'all' },
+    ...collectTech(all).map((tech) => ({
+      active: selectedTech === tech,
+      href: selectedTech === tech ? '/work' : `/work?tech=${encodeURIComponent(tech)}`,
+      value: tech
+    }))
+  ]
 
   return (
     <PageTransition>

@@ -30,9 +30,9 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  const { locale } = await params,
-    t = await getTranslations({ locale, namespace: 'notes' }),
-    path = '/notes'
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'notes' })
+  const path = '/notes'
 
   return {
     alternates: localizedAlternates(locale, path),
@@ -49,22 +49,22 @@ export default async function NoteIndexPage({
   params: Promise<{ locale: Locale }>
   searchParams: Promise<{ tag?: string }>
 }) {
-  const { locale } = await params,
-    t = await getTranslations({ locale, namespace: 'notes' }),
-    tNav = await getTranslations({ locale, namespace: 'nav' }),
-    { tag: selectedTag } = await searchParams,
-    all = getNoteEntries(locale),
-    entries = selectedTag ? all.filter((entry) => entry.tags.includes(selectedTag)) : all,
-    filters: FilterOption[] = [
-      { active: !selectedTag, href: '/notes', label: t('all'), value: 'all' },
-      ...collectTags(all).map((tag) => ({
-        value: tag,
-        label: `#${tag}`,
-        // An active chip toggles the filter back off.
-        href: selectedTag === tag ? '/notes' : `/notes?tag=${encodeURIComponent(tag)}`,
-        active: selectedTag === tag
-      }))
-    ]
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'notes' })
+  const tNav = await getTranslations({ locale, namespace: 'nav' })
+  const { tag: selectedTag } = await searchParams
+  const all = getNoteEntries(locale)
+  const entries = selectedTag ? all.filter((entry) => entry.tags.includes(selectedTag)) : all
+  const filters: FilterOption[] = [
+    { active: !selectedTag, href: '/notes', label: t('all'), value: 'all' },
+    ...collectTags(all).map((tag) => ({
+      value: tag,
+      label: `#${tag}`,
+      // An active chip toggles the filter back off.
+      href: selectedTag === tag ? '/notes' : `/notes?tag=${encodeURIComponent(tag)}`,
+      active: selectedTag === tag
+    }))
+  ]
 
   return (
     <PageTransition>

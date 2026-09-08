@@ -73,8 +73,8 @@ interface ErrorFallbackProps {
 }
 
 export function ErrorFallback({ error, resetErrorBoundary }: ErrorFallbackProps) {
-  const t = useTranslations('error'),
-    message = error.message || t('fallback')
+  const t = useTranslations('error')
+  const message = error.message || t('fallback')
 
   return (
     <div {...stylex.props(styles.shell)}>

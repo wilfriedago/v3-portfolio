@@ -15,23 +15,23 @@ import { localizedUrl } from '~/lib/seo'
  * its format `rss2()`, `atom1()` or `json1()` all render the same content.
  */
 export function buildNoteFeed(): Feed {
-  const entries = getNoteEntries(routing.defaultLocale),
-    author = { email: site.email, link: site.origin, name: site.name },
-    feed = new Feed({
-      id: localizedUrl(routing.defaultLocale, '/notes'),
-      title: site.title,
-      description: site.description,
-      link: localizedUrl(routing.defaultLocale, '/notes'),
-      language: routing.defaultLocale,
-      copyright: `© ${new Date().getFullYear()} ${site.name}`,
-      // The newest post, not the build time: a feed that changes on every deploy
-      // Tells readers something happened when nothing did.
-      updated: entries[0] ? new Date(entries[0].date) : undefined,
-      feedLinks: {
-        rss: `${site.origin}/feed`
-      },
-      author
-    })
+  const entries = getNoteEntries(routing.defaultLocale)
+  const author = { email: site.email, link: site.origin, name: site.name }
+  const feed = new Feed({
+    id: localizedUrl(routing.defaultLocale, '/notes'),
+    title: site.title,
+    description: site.description,
+    link: localizedUrl(routing.defaultLocale, '/notes'),
+    language: routing.defaultLocale,
+    copyright: `© ${new Date().getFullYear()} ${site.name}`,
+    // The newest post, not the build time: a feed that changes on every deploy
+    // Tells readers something happened when nothing did.
+    updated: entries[0] ? new Date(entries[0].date) : undefined,
+    feedLinks: {
+      rss: `${site.origin}/feed`
+    },
+    author
+  })
 
   for (const entry of entries) {
     const url = localizedUrl(routing.defaultLocale, entry.permalink)

@@ -53,28 +53,28 @@ export function generateStaticParams() {
 }
 
 export default async function HomePage({ params }: { params: Promise<{ locale: Locale }> }) {
-  const { locale } = await params,
-    t = await getTranslations({ locale, namespace: 'home' }),
-    tWork = await getTranslations({ locale, namespace: 'work' }),
-    tNotes = await getTranslations({ locale, namespace: 'notes' }),
-    tNow = await getTranslations({ locale, namespace: 'now' }),
-    featuredWork = getWorkEntries(locale)
-      .filter((entry) => entry.featured)
-      .slice(0, 3),
-    [primaryWork, ...secondaryWork] = featuredWork,
-    featuredProjects = getProjectEntries(locale)
-      .filter((entry) => entry.featured)
-      .slice(0, 3),
-    latestNotes = getNoteEntries(locale).slice(0, 3),
-    // Sections are numbered by what actually renders, so an empty collection
-    // never leaves a gap in the sequence.
-    sections = [
-      featuredWork.length > 0 && 'work',
-      featuredProjects.length > 0 && 'projects',
-      latestNotes.length > 0 && 'notes',
-      'now'
-    ].filter((value): value is string => Boolean(value)),
-    numberOf = (id: string) => String(sections.indexOf(id) + 1).padStart(2, '0')
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'home' })
+  const tWork = await getTranslations({ locale, namespace: 'work' })
+  const tNotes = await getTranslations({ locale, namespace: 'notes' })
+  const tNow = await getTranslations({ locale, namespace: 'now' })
+  const featuredWork = getWorkEntries(locale)
+    .filter((entry) => entry.featured)
+    .slice(0, 3)
+  const [primaryWork, ...secondaryWork] = featuredWork
+  const featuredProjects = getProjectEntries(locale)
+    .filter((entry) => entry.featured)
+    .slice(0, 3)
+  const latestNotes = getNoteEntries(locale).slice(0, 3)
+  // Sections are numbered by what actually renders, so an empty collection
+  // never leaves a gap in the sequence.
+  const sections = [
+    featuredWork.length > 0 && 'work',
+    featuredProjects.length > 0 && 'projects',
+    latestNotes.length > 0 && 'notes',
+    'now'
+  ].filter((value): value is string => Boolean(value))
+  const numberOf = (id: string) => String(sections.indexOf(id) + 1).padStart(2, '0')
 
   return (
     <PageTransition>

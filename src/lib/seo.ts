@@ -4,8 +4,8 @@ import { type Locale } from '~/i18n/routing'
 
 /** The default locale is served unprefixed; the others carry their prefix. */
 export function localizedUrl(locale: string, path = ''): string {
-  const prefix = locale === routing.defaultLocale ? '' : `/${locale}`,
-    suffix = `${prefix}${path}`
+  const prefix = locale === routing.defaultLocale ? '' : `/${locale}`
+  const suffix = `${prefix}${path}`
   // The home page in the default locale would otherwise be a bare origin.
   return `${site.origin}${suffix === '' ? '/' : suffix}`
 }

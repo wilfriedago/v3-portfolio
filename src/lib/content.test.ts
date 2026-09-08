@@ -36,8 +36,8 @@ describe('content layer', () => {
   })
 
   it('titles differ between locales, proving content is not shared', () => {
-    const en = getNoteEntries('en')[0],
-      fr = getNoteEntries('fr')[0]
+    const en = getNoteEntries('en')[0]
+    const fr = getNoteEntries('fr')[0]
     expect(en?.slug).toBe(fr?.slug)
     expect(en?.title).not.toBe(fr?.title)
   })

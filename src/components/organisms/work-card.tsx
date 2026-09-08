@@ -163,8 +163,8 @@ export function WorkCard({
   visual,
   linkLabel
 }: WorkCardProps) {
-  const small = variant === 'small',
-    content = visual ?? (diagram ? <WorkDiagram {...diagram} /> : null)
+  const small = variant === 'small'
+  const content = visual ?? (diagram ? <WorkDiagram {...diagram} /> : null)
 
   return (
     <Link

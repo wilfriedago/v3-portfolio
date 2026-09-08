@@ -33,9 +33,9 @@ function byOrderThen<T extends { order?: number }>(entries: T[], fallback: (a: T
 }
 
 const newestFirst = (a: { date: string }, b: { date: string }) =>
-    new Date(b.date).valueOf() - new Date(a.date).valueOf(),
-  forLocale = <T extends { locale: string }>(entries: T[], locale: Locale): T[] =>
-    entries.filter((e) => e.locale === locale)
+  new Date(b.date).valueOf() - new Date(a.date).valueOf()
+const forLocale = <T extends { locale: string }>(entries: T[], locale: Locale): T[] =>
+  entries.filter((e) => e.locale === locale)
 
 export function getNoteEntries(locale: Locale): Note[] {
   return forLocale(published(rawNotes), locale).toSorted(newestFirst)

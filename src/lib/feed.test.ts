@@ -9,8 +9,8 @@ const entries = getNoteEntries(routing.defaultLocale)
 
 describe('notes feed', () => {
   it('emits well-formed RSS', () => {
-    const xml = buildNoteFeed().rss2(),
-      doc = new DOMParser().parseFromString(xml, 'application/xml')
+    const xml = buildNoteFeed().rss2()
+    const doc = new DOMParser().parseFromString(xml, 'application/xml')
     expect(doc.querySelector('parsererror')).toBeNull()
     expect(doc.documentElement.tagName).toBe('rss')
   })
@@ -23,8 +23,8 @@ describe('notes feed', () => {
   })
 
   it('includes every published entry, with absolute links', () => {
-    const doc = new DOMParser().parseFromString(buildNoteFeed().rss2(), 'application/xml'),
-      items = [...doc.querySelectorAll('item')]
+    const doc = new DOMParser().parseFromString(buildNoteFeed().rss2(), 'application/xml')
+    const items = [...doc.querySelectorAll('item')]
     expect(items).toHaveLength(entries.length)
 
     for (const item of items) {
@@ -35,10 +35,10 @@ describe('notes feed', () => {
   })
 
   it('is the default locale only, so subscribers get one canonical feed', () => {
-    const doc = new DOMParser().parseFromString(buildNoteFeed().rss2(), 'application/xml'),
-      titles = [...doc.querySelectorAll('item > title')].map((n) => n.textContent),
-      // The French translation shares a slug but has a different title.
-      frenchTitles = getNoteEntries('fr').map((e) => e.title)
+    const doc = new DOMParser().parseFromString(buildNoteFeed().rss2(), 'application/xml')
+    const titles = [...doc.querySelectorAll('item > title')].map((n) => n.textContent)
+    // The French translation shares a slug but has a different title.
+    const frenchTitles = getNoteEntries('fr').map((e) => e.title)
     for (const french of frenchTitles) {
       expect(titles).not.toContain(french)
     }
