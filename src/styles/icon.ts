@@ -15,6 +15,11 @@ import * as stylex from '@stylexjs/stylex'
 export const icon = stylex.create({
   inline: {
     blockSize: '1em',
+    // The reset makes every `svg` a block, which is right for an illustration
+    // and wrong for a glyph: as a block it takes its own line, and
+    // `vertical-align` below is ignored. Inline-block puts it back in the text
+    // flow, and is blockified anyway inside the flex rows icons often sit in.
+    display: 'inline-block',
     // Never let flex layout squash an icon next to a long label.
     flexShrink: 0,
     inlineSize: '1em',

@@ -98,6 +98,16 @@
 
 /* ---- Lists ---- */
 
+/* The reset clears list markers document-wide; running text wants them back. */
+
+.prose ul {
+  list-style: disc;
+}
+
+.prose ol {
+  list-style: decimal;
+}
+
 .prose ul,
 .prose ol {
   padding-left: var(--space-6);

@@ -1,18 +1,24 @@
 /*
- * The stylesheet entry point. Order matters:
+ * The stylesheet entry point. Order matters.
  *
- *   primitives -> semantics -> components -> reset/base -> prose ->
- *   theme -> view transitions -> @stylex
+ * The token layers come first and unlayered, so a custom property is defined
+ * before anything reads it. The cascade layers follow, and their order is the
+ * order these imports appear in: `reset` (`preflight.css`), then `base`
+ * (`global.css`), then StyleX's own `priority*` layers, declared where
+ * `@stylex` is expanded. That puts every component style above the element
+ * defaults it means to override, without a single specificity trick.
  *
- * Each token layer may only reference the one above it, and `@stylex` is the
- * marker the StyleX PostCSS plugin replaces with every atomic rule it collected,
- * so component styles land after the element defaults they override.
+ * `prose.css`, `theme.css` and `view-transitions.css` stay unlayered on
+ * purpose: unlayered rules beat layered ones, and each of the three styles
+ * markup no component owns — an essay's body, the palette swap, the transition
+ * pseudo-tree.
  */
 @import './tokens/primitives.css';
 @import './tokens/semantics.css';
 @import './tokens/components.css';
-
+@import './preflight.css';
 @import './global.css';
+
 @import './prose.css';
 @import './theme.css';
 @import './view-transitions.css';
