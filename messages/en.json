@@ -102,6 +102,7 @@
     "emptyFiltered": "No posts tagged #{tag}.",
     "backToAll": "All notes",
     "adjacent": "Adjacent posts",
+    "onThisPage": "On this page",
     "newer": "Newer",
     "older": "Older",
     "readTime": "{minutes} min read"
@@ -175,6 +176,8 @@
     "fallback": "Something unexpected happened."
   },
   "common": {
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "copyCode": "Copy code",
+    "copied": "Copied"
   }
 }

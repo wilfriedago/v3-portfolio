@@ -140,6 +140,66 @@
   font-size: inherit;
 }
 
+/*
+ * Shiki highlighting.
+ *
+ * Both palettes are compiled into every token as custom properties, and the
+ * theme decides which one is read — the same `data-theme` the palette itself is
+ * keyed on, so code follows the toggle rather than the OS setting. Dark is the
+ * default here for the same reason it is in `semantics.css`: it is what an
+ * unstamped document falls back to.
+ *
+ * The `data-theme*=' '` selector is Shiki's own marker for a dual-theme block
+ * (the attribute holds both theme names), so single-theme output is untouched.
+ */
+
+.prose [data-theme*=' '],
+.prose [data-theme*=' '] span {
+  color: var(--shiki-dark);
+}
+
+:root[data-theme='light'] .prose [data-theme*=' '],
+:root[data-theme='light'] .prose [data-theme*=' '] span {
+  color: var(--shiki-light);
+}
+
+/*
+ * Line numbers, drawn with a counter rather than written into the markup: the
+ * copy button reads the block's `textContent`, and a number that lived in the
+ * DOM would be copied along with the code. Shiki gives every line its own
+ * `[data-line]` element and sets `display: grid` on the block, so each one is a
+ * row and the marker sits in the row's own inline flow.
+ */
+
+.prose pre code {
+  counter-reset: line;
+}
+
+.prose pre code > [data-line]::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 1.75em;
+  margin-right: var(--space-4);
+  color: var(--color-fg-subtle);
+  text-align: right;
+  user-select: none;
+}
+
+/*
+ * A `title="…"` on a fence names the file the sample came from. It reads as a
+ * label above the block, not as the centred caption an image gets below one.
+ */
+
+.prose figure[data-rehype-pretty-code-figure] figcaption {
+  margin-top: 0;
+  margin-bottom: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--color-fg-subtle);
+  text-align: left;
+}
+
 /* ---- Blocks ---- */
 
 .prose blockquote {

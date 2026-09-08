@@ -11,6 +11,7 @@ import { Prose } from '~/components/atoms/prose'
 import { ReadingProgress } from '~/components/atoms/reading-progress'
 import { AdjacentNav } from '~/components/molecules/adjacent-nav'
 import { BackLink } from '~/components/molecules/back-link'
+import { TableOfContents } from '~/components/molecules/table-of-contents'
 import { TagList } from '~/components/molecules/tag-list'
 import { ArticleHeader } from '~/components/organisms/article-header'
 import { Mdx } from '~/components/organisms/mdx'
@@ -24,6 +25,10 @@ import { icon } from '~/styles/icon'
 import { color, font, fontSize, motion, space } from '~/styles/tokens.stylex'
 
 const styles = stylex.create({
+  /** Anchors the absolutely positioned table of contents. */
+  column: {
+    position: 'relative'
+  },
   dateline: { display: 'flex', gap: space.x4 },
   link: {
     alignItems: 'center',
@@ -109,8 +114,11 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ loc
       <article {...stylex.props(styles.page)}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <ReadingProgress />
-        {/* Narrow: header and prose share one reading column. */}
-        <Container narrow>
+        {/* Narrow: header and prose share one reading column. The contents sit
+            in the gutter beside it, and fold into the flow when there is none. */}
+        <Container narrow style={styles.column}>
+          <TableOfContents entries={entry.toc} />
+
           <BackLink href="/notes">{t('backToAll')}</BackLink>
 
           <ArticleHeader

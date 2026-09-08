@@ -1,4 +1,5 @@
 import rehypeAutolinkHeadings from 'rehype-autolink-headings'
+import rehypePrettyCode from 'rehype-pretty-code'
 import rehypeSlug from 'rehype-slug'
 import remarkGfm from 'remark-gfm'
 import { defineCollection, defineConfig, s } from 'velite'
@@ -76,7 +77,9 @@ const notes = defineCollection({
       pypiUrl: s.string().url().optional(),
       repo: s.string().url().optional(),
       slug: s.string(),
-      tags: s.array(s.string()).default([])
+      tags: s.array(s.string()).default([]),
+      /** Headings for the in-page nav. Two levels is as deep as a post goes. */
+      toc: s.toc({ maxDepth: 3 })
     })
     .transform((data, { meta }) => {
       const locale = localeFrom(meta.path)
@@ -136,7 +139,22 @@ export default defineConfig({
   mdx: {
     // Headings get ids and become linkable; `prose.css` reveals the anchor on hover.
     remarkPlugins: [remarkGfm],
-    rehypePlugins: [rehypeSlug, [rehypeAutolinkHeadings, { behavior: 'wrap' }]]
+    rehypePlugins: [
+      rehypeSlug,
+      /*
+       * Shiki highlights at build time, so no highlighter reaches the browser.
+       * Both palettes are emitted as `--shiki-light` / `--shiki-dark` custom
+       * properties on each token and `prose.css` picks one from `data-theme`,
+       * which keeps the code in step with the site's own toggle rather than
+       * with `prefers-color-scheme` alone.
+       *
+       * `keepBackground: false` drops Shiki's own background: the block keeps
+       * the surface `prose.css` gives it, and only the token colours come from
+       * the theme.
+       */
+      [rehypePrettyCode, { keepBackground: false, theme: { dark: 'vitesse-dark', light: 'vitesse-light' } }],
+      [rehypeAutolinkHeadings, { behavior: 'wrap' }]
+    ]
   },
   output: {
     assets: 'public/static',

@@ -1,5 +1,6 @@
 import * as runtime from 'react/jsx-runtime'
 
+import { CodeBlock } from '~/components/molecules/code-block'
 import * as diagrams from '~/components/organisms/mdx-diagrams'
 
 /**
@@ -21,8 +22,12 @@ function buildMdxComponent(code: string): MdxComponent {
   return new Function(code)({ ...runtime }).default as MdxComponent
 }
 
-/** Components an essay can use without importing anything. */
-const shared = { ...diagrams }
+/**
+ * Components an essay can use without importing anything, plus the one element
+ * override: every fenced block renders through `CodeBlock`, which adds the copy
+ * button. Highlighting is already baked into `code` by Shiki at build time.
+ */
+const shared = { ...diagrams, pre: CodeBlock }
 
 interface MdxProps {
   code: string
