@@ -36,11 +36,11 @@
     "typecheck": "tsc --noEmit",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm i18n:lint",
     "resume:build": "pnpm resume:fonts && pnpm resume:build:en && pnpm resume:build:fr && pnpm resume:build:de",
-    "resume:build:en": "typst compile --font-path .fonts --ignore-system-fonts public/resume/RESUME_WILFRIED_AGO.typ public/pdf/RESUME_WILFRIED_AGO.pdf",
-    "resume:build:fr": "typst compile --font-path .fonts --ignore-system-fonts public/resume/RESUME_WILFRIED_AGO_FR.typ public/pdf/RESUME_WILFRIED_AGO_FR.pdf",
-    "resume:build:de": "typst compile --font-path .fonts --ignore-system-fonts public/resume/RESUME_WILFRIED_AGO_DE.typ public/pdf/RESUME_WILFRIED_AGO_DE.pdf",
+    "resume:build:en": "typst compile --font-path .fonts --ignore-system-fonts public/resume/RESUME_WILFRIED_AGO.typ public/pdfs/RESUME_WILFRIED_AGO.pdf",
+    "resume:build:fr": "typst compile --font-path .fonts --ignore-system-fonts public/resume/RESUME_WILFRIED_AGO_FR.typ public/pdfs/RESUME_WILFRIED_AGO_FR.pdf",
+    "resume:build:de": "typst compile --font-path .fonts --ignore-system-fonts public/resume/RESUME_WILFRIED_AGO_DE.typ public/pdfs/RESUME_WILFRIED_AGO_DE.pdf",
     "resume:fonts": "node scripts/prepare-resume-fonts.mjs",
-    "clean": "git clean -xdf out .next .velite certificates .fonts public/pdf"
+    "clean": "git clean -xdf out .next .velite certificates .fonts public/pdfs"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",

@@ -1,0 +1,32 @@
+---
+title: Suivre le sang du donneur au receveur
+slug: tec-internal-tools
+eyebrow: TEC SARL · Développeur Web Full Stack, stage
+description: Une application de gestion pour les centres de collecte et de don de sang — stocks, donneurs et bénéficiaires — en parallèle de contributions aux projets internes.
+date: 2022-12-01
+tech: []
+diagram:
+  nodes:
+    - Donneur
+    - Collecte
+    - Stock
+    - Receveur
+  separator: '→'
+  caption: une chaîne où un enregistrement manquant est une poche inutilisable
+---
+
+Ma première mission, en stage : les projets internes de TEC SARL — Monetic et
+Tec-ticket notamment — menés avec des équipes pluridisciplinaires.
+
+## La banque de sang
+
+Ce que je porte sur cette période, c'est une application de gestion pour les
+centres de collecte et de don de sang. Elle suit les stocks sanguins, les
+donneurs et les bénéficiaires : ce qui a été collecté, auprès de qui, ce qui
+reste en stock, et qui l'a reçu.
+
+Une application modeste, qui donne une leçon immodeste sur les données. Une
+poche qui existe physiquement mais pas dans le système est une poche que
+personne n'utilisera à temps ; et un enregistrement qui survit à la poche est
+pire encore — il promet ce que l'étagère ne peut pas donner. Ici, la traçabilité
+n'était pas une demande fonctionnelle : c'était la raison d'être du logiciel.

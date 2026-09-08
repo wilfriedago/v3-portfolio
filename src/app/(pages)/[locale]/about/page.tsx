@@ -8,6 +8,7 @@ import { Container } from '~/components/atoms/container'
 import { PageHeader } from '~/components/organisms/page-header'
 
 import { resumeUrl, site, socials } from '~/config/site'
+import { Link } from '~/i18n/navigation'
 import { routing } from '~/i18n/routing'
 import { type Locale } from '~/i18n/routing'
 import { localizedAlternates, localizedUrl } from '~/lib/seo'
@@ -135,16 +136,15 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           }
         />
 
-        {/* TODO(wilfried): replace these paragraphs with your own. */}
         <div {...stylex.props(styles.body)}>
           <p>{t('body1')}</p>
           <p>{t('body2')}</p>
           <p>
             {t('body3Before')}{' '}
-            <a href={`mailto:${site.email}`} {...stylex.props(styles.link)}>
+            <Link href="/contact" {...stylex.props(styles.link)}>
               {t('body3Link')}
-            </a>
-            .
+            </Link>{' '}
+            {t('body3After')}
           </p>
         </div>
 
@@ -156,7 +156,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           </dd>
 
           <dt {...stylex.props(styles.label)}>{t('stack')}</dt>
-          <dd {...stylex.props(styles.value)}>TypeScript · React {/* TODO(wilfried): your real stack */}</dd>
+          <dd {...stylex.props(styles.value)}>{site.stack.join(' · ')}</dd>
 
           <dt {...stylex.props(styles.label)}>{t('elsewhere')}</dt>
           <dd {...stylex.props(styles.value)}>

@@ -8,6 +8,7 @@
     "about": "About",
     "now": "Now",
     "uses": "Uses",
+    "contact": "Contact",
     "resume": "Resume",
     "resumeAria": "Resume (opens in new tab)",
     "allProjects": "All projects",
@@ -39,13 +40,12 @@
     "latest": "Latest: {title}"
   },
   "hero": {
-    "roleLine": "I build <strong>software that holds up</strong> — the systems, the tooling, and the interfaces on top of them.",
+    "roleLine": "I build <strong>backends that hold up when there is real money on the line</strong> — core banking, domain modelling, and the systems around them.",
     "viewResume": "View resume",
     "getInTouch": "Get in touch",
-    "photoPlaceholder": "your photo here",
     "currently": "Currently",
-    "currentlyBody": "Reworking this site, and building things worth writing about.",
-    "description": "Software engineer. Placeholder description — one or two sentences on what you build and what you care about."
+    "currentlyBody": "OpenCBS at BFT Group — an Apache Fineract-based core banking platform for microfinance institutions and banks.",
+    "description": "Full stack by trade, backend by preference: domain modelling, distributed architecture, and the unglamorous work of keeping financial data traceable."
   },
   "work": {
     "title": "Case studies",
@@ -113,10 +113,11 @@
     "stack": "Stack",
     "elsewhere": "Elsewhere",
     "resume": "Resume",
-    "body1": "A few paragraphs about what you work on and why. What problems you find interesting, what you have shipped, and what you would want someone to know before working with you.",
-    "body2": "This is the place to be specific rather than impressive the concrete details of what you build are more convincing than adjectives about them.",
-    "body3Before": "If you are building something interesting,",
-    "body3Link": "get in touch"
+    "body1": "Computers have been keeping me awake for as long as I can remember. It all started with a Windows XP 32(x86), P55C, 512MB RAM, and 32GB HDD. I was 13 years old, and I was hooked. I spent my days and nights learning how to make the computer do what I wanted it to do. I was a gamer, a beat-maker, a graphic-designer, a hacker, a coder, and a dreamer.",
+    "body2": "Nowadays I spend most of my time architecting, and developing APIs. I'm a software engineer by trade, but at heart, I'm still that curious kid who loves solving problems, pushing boundaries, and creating something out of nothing. Whether it's crafting elegant code, building intuitive interfaces, or optimizing performance, I thrive on bringing ideas to life and making technology more human.",
+    "body3Before": "When I'm not coding, you can find me exploring new productivity tools, reading about the latest tech trends, or listening to podcasts. I'm also a big fan of music. I'm always up for a good conversation, so feel free to",
+    "body3Link": "reach out",
+    "body3After": "if you want to chat about tech, design, or anything in between."
   },
   "now": {
     "title": "What I'm working on",
@@ -129,16 +130,36 @@
     "reading": "Reading",
     "outsideWork": "Outside work",
     "fullPage": "Full /now page",
-    "buildingBody": "This site, and the things it will eventually describe.",
-    "learningBody": "Placeholder — what you are digging into right now.",
-    "readingBody": "Placeholder — what is on the pile.",
-    "outsideBody": "Placeholder — what you do away from a screen."
+    "buildingBody": "OpenCBS at BFT Group: cash operations, teller management, and SYSCOHADA-compliant accounting for the UEMOA region. This site on the side.",
+    "learningBody": "A master's in software engineering at ESGIS, and the cloud-native track past KCNA — distributed systems, DevOps, AWS.",
+    "readingBody": "Tech trends more than books at the moment, plus a steady rotation of podcasts.",
+    "outsideBody": "Music. I was making beats long before I was shipping software."
   },
   "uses": {
     "title": "What I use",
     "introBefore": "The tools behind the work — hardware, software, and the small choices that add up. Part of the",
     "introAfter": "directory.",
     "disclaimer": "Not sponsored, not affiliate-linked — just what is actually on the machine."
+  },
+  "contact": {
+    "title": "Contact",
+    "description": "Write to me — the form composes the message, your own mail app sends it.",
+    "intro": "This form sends nothing on its own. It composes a message, shows you exactly what it wrote, and hands it to your own mail app — so it leaves from your address and you keep a copy of it.",
+    "name": "Your name",
+    "email": "Your email",
+    "subject": "Subject",
+    "message": "Message",
+    "hint": "Plain text. Line breaks are kept.",
+    "compose": "Compose the message",
+    "reviewTitle": "Nothing has been sent",
+    "reviewIntro": "This is exactly what your mail app will open with. Read it over, then send it yourself.",
+    "to": "To",
+    "openMail": "Open my mail app",
+    "copy": "Copy the message",
+    "copied": "Copied to the clipboard",
+    "edit": "Back to the form",
+    "tooLong": "Some mail apps cut long links short. At this length, copying is the safer route.",
+    "directBefore": "Or write to me directly:"
   },
   "notFound": {
     "eyebrow": "Page not found",

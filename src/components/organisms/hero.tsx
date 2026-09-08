@@ -120,7 +120,6 @@ export function Hero({ latest }: HeroProps) {
             <h1 id="hero-title" {...stylex.props(styles.title)}>
               {site.name}
             </h1>
-            {/* TODO(wilfried): your pitch lives in messages/*.json under `hero`. */}
             <p {...stylex.props(styles.role)}>{t.rich('roleLine', richTags)}</p>
             <p {...stylex.props(styles.description)}>{t('description')}</p>
 
@@ -129,7 +128,7 @@ export function Hero({ latest }: HeroProps) {
                 {t('viewResume')}
                 <ArrowUpRightIcon aria-hidden="true" {...stylex.props(icon.inline)} />
               </Button>
-              <Button href={`mailto:${site.email}`} external variant="secondary">
+              <Button href="/contact" variant="secondary">
                 {t('getInTouch')}
               </Button>
             </div>
@@ -143,8 +142,7 @@ export function Hero({ latest }: HeroProps) {
           </div>
 
           <div {...stylex.props(styles.right)}>
-            <PhotoFrame placeholder={t('photoPlaceholder')} />
-            {/* TODO(wilfried): hero.currentlyBody in messages/*.json. */}
+            <PhotoFrame src={site.portrait} alt={site.name} width={800} height={800} />
             <StatusCard label={t('currently')}>{t('currentlyBody')}</StatusCard>
           </div>
         </div>
