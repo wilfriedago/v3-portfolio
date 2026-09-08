@@ -83,7 +83,7 @@
     "import/no-unassigned-import": "off",
     "import/prefer-default-export": "off",
     "import/consistent-type-specifier-style": ["warn", "prefer-inline"],
-    "import/no-nodejs-modules": ["error", { "allow": ["node:path", "node:fs", "node:url"] }],
+    "import/no-nodejs-modules": ["error", { "allow": ["node:path", "node:fs", "node:fs/promises", "node:url"] }],
 
     // unicorn
     "unicorn/number-literal-case": "off",
