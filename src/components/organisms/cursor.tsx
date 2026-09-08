@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react'
 
 import * as stylex from '@stylexjs/stylex'
 
+import { layer } from '~/styles/layers.stylex'
 import { color, motion } from '~/styles/tokens.stylex'
 
 const styles = stylex.create({
@@ -33,7 +34,7 @@ const styles = stylex.create({
     viewTransitionClass: 'persistent-cursor-corner',
     width: '11px',
     willChange: 'transform',
-    zIndex: 9999
+    zIndex: layer.cursor
   },
   cornerNe: { viewTransitionName: 'persistent-cursor-ne' },
   cornerNw: { viewTransitionName: 'persistent-cursor-nw' },
@@ -55,7 +56,7 @@ const styles = stylex.create({
     viewTransitionName: 'persistent-cursor-dot',
     width: '4px',
     willChange: 'transform',
-    zIndex: 9999
+    zIndex: layer.cursor
   },
   ne: { borderRightWidth: '1.5px', borderTopWidth: '1.5px' },
   nw: { borderLeftWidth: '1.5px', borderTopWidth: '1.5px' },

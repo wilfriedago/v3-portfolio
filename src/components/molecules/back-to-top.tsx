@@ -6,6 +6,7 @@ import * as stylex from '@stylexjs/stylex'
 import { ArrowUpIcon } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 
+import { layer } from '~/styles/layers.stylex'
 import { media } from '~/styles/media.stylex'
 import { button, color, motion, shadow, space } from '~/styles/tokens.stylex'
 
@@ -31,7 +32,7 @@ const styles = stylex.create({
     viewTransitionName: 'persistent-back-to-top',
     transitionTimingFunction: motion.ease,
     width: '44px',
-    zIndex: 200
+    zIndex: layer.backToTop
   },
   // Hidden until scrolled; never intercepts clicks while invisible.
   hidden: {

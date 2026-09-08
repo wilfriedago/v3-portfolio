@@ -1,6 +1,7 @@
 import * as stylex from '@stylexjs/stylex'
 import { useTranslations } from 'next-intl'
 
+import { layer } from '~/styles/layers.stylex'
 import { color, font, fontSize, motion, radius, space } from '~/styles/tokens.stylex'
 
 const styles = stylex.create({
@@ -18,7 +19,7 @@ const styles = stylex.create({
     transitionDuration: motion.base,
     transitionProperty: 'top',
     transitionTimingFunction: motion.ease,
-    zIndex: 1000
+    zIndex: layer.skipLink
   }
 })
 

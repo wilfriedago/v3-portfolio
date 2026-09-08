@@ -12,6 +12,7 @@ import { useTranslations } from 'next-intl'
 import { usePathname, useRouter } from '~/i18n/navigation'
 import { localeNames, routing, type Locale } from '~/i18n/routing'
 import { icon } from '~/styles/icon'
+import { layer } from '~/styles/layers.stylex'
 import { color, font, fontSize, motion, radius, shadow, space } from '~/styles/tokens.stylex'
 
 const styles = stylex.create({
@@ -65,7 +66,7 @@ const styles = stylex.create({
     // nav's stacking context and has to out-rank the bar it drops out of
     // (`nav.tsx` names itself 500). The positioner is the element that carries
     // the fixed position, so the ranking belongs here rather than on the popup.
-    zIndex: 600
+    zIndex: layer.popover
   },
   trigger: {
     alignItems: 'center',

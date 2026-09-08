@@ -56,18 +56,17 @@ const styles = stylex.create({
     fontStyle: 'italic'
   },
   item: {
-    ':last-child': {
-      borderBottomWidth: 0,
-      paddingBottom: 0
-    },
     alignItems: 'baseline',
     borderBottomColor: color.border,
     borderBottomStyle: 'solid',
-    borderBottomWidth: '1px',
+    // The rule between rows, so the last one does not draw a line under the
+    // card. A condition per property: a top-level `:last-child` block is the
+    // pre-0.5 syntax, which StyleX still compiles but has deprecated.
+    borderBottomWidth: { ':last-child': 0, default: '1px' },
     display: 'grid',
     gap: { default: space.x5, [media.md]: space.x1 },
     gridTemplateColumns: { default: '110px 1fr', [media.md]: '1fr' },
-    paddingBottom: space.x5
+    paddingBottom: { ':last-child': 0, default: space.x5 }
   },
   label: {
     color: color.fgSubtle,

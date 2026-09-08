@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react'
 
 import * as stylex from '@stylexjs/stylex'
 
+import { layer } from '~/styles/layers.stylex'
 import { color } from '~/styles/tokens.stylex'
 
 const styles = stylex.create({
@@ -25,7 +26,7 @@ const styles = stylex.create({
     // Pinned out of the page snapshot; see view-transitions.css.
     viewTransitionName: 'persistent-reading-progress',
     top: 0,
-    zIndex: 1001
+    zIndex: layer.readingProgress
   }
 })
 

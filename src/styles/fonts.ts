@@ -27,13 +27,18 @@ const sans = IBM_Plex_Sans({
   variable: '--font-ibm-plex-sans'
 })
 
-/** Display and headings. No variable version upstream, so weights are listed. */
+/**
+ * Display and headings. No variable version upstream, so weights are listed —
+ * and 600 has to be among them: `typography.ts` sets every heading to
+ * `fontWeight.semibold`, so without the real face the browser synthesises one
+ * by smearing the 500, which is visible at display sizes.
+ */
 const serif = IBM_Plex_Serif({
   display: 'swap',
   style: ['normal', 'italic'],
   subsets: ['latin'],
   variable: '--font-ibm-plex-serif',
-  weight: ['400', '500']
+  weight: ['400', '500', '600']
 })
 
 /** Metadata, labels and code. */

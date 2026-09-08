@@ -63,6 +63,7 @@
     "@fontsource/ibm-plex-serif": "^5.3.0",
     "@fortawesome/fontawesome-free": "^7.3.1",
     "@stylexjs/babel-plugin": "^0.19.0",
+    "@stylexjs/eslint-plugin": "^0.19.0",
     "@stylexjs/postcss-plugin": "^0.19.0",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",

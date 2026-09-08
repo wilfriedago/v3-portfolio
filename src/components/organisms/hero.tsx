@@ -29,9 +29,6 @@ import {
 /** Tag handlers for `t.rich`, defined once rather than per render. */
 const richTags = { strong: (chunks: ReactNode) => <strong>{chunks}</strong> }
 const styles = stylex.create({
-  accent: {
-    color: color.accent
-  },
   ctas: {
     display: 'flex',
     flexWrap: 'wrap',

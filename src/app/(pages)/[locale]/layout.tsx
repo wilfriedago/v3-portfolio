@@ -23,28 +23,12 @@ import { getLiveProjects } from '~/lib/content'
 import { localizedAlternates, localizedUrl } from '~/lib/seo'
 import { THEME_INIT_SCRIPT } from '~/lib/theme'
 import { fontVariables } from '~/styles/fonts'
-import { color, font, fontSize, layout, motion, radius, space } from '~/styles/tokens.stylex'
+import { layout } from '~/styles/tokens.stylex'
 
 const styles = stylex.create({
   main: {
     paddingTop: layout.navHeight,
     position: 'relative'
-  },
-  skipLink: {
-    backgroundColor: color.accent,
-    borderRadius: radius.sm,
-    color: color.fgOnAccent,
-    fontFamily: font.mono,
-    fontSize: fontSize.xs,
-    left: space.x4,
-    paddingBlock: space.x3,
-    paddingInline: space.x4,
-    position: 'fixed',
-    top: { ':focus': space.x4, default: '-100px' },
-    transitionDuration: motion.base,
-    transitionProperty: 'top',
-    transitionTimingFunction: motion.ease,
-    zIndex: 1000
   }
 })
 

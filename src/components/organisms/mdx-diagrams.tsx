@@ -24,11 +24,6 @@ const styles = stylex.create({
     fontFamily: font.mono,
     fontSize: fontSize.xs
   },
-  body: {
-    color: color.fgMuted,
-    fontSize: fontSize.sm,
-    lineHeight: lineHeight.normal
-  },
   caption: {
     color: color.fgSubtle,
     fontFamily: font.mono,
@@ -165,14 +160,6 @@ const styles = stylex.create({
     color: color.fg,
     fontFamily: font.mono,
     fontSize: fontSize.xs
-  },
-  label: {
-    color: color.fgSubtle,
-    fontFamily: font.mono,
-    fontSize: fontSize.xs3,
-    letterSpacing: letterSpacing.wider,
-    marginBottom: space.x3,
-    textTransform: 'uppercase'
   },
   lane: {
     display: 'flex',

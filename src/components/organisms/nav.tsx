@@ -15,6 +15,7 @@ import { resumeUrl, site } from '~/config/site'
 import { Link, usePathname } from '~/i18n/navigation'
 import { type Project } from '~/lib/content'
 import { icon } from '~/styles/icon'
+import { layer } from '~/styles/layers.stylex'
 import { media } from '~/styles/media.stylex'
 import { color, font, fontSize, layout, letterSpacing, motion, radius, shadow, space } from '~/styles/tokens.stylex'
 
@@ -169,7 +170,7 @@ const styles = stylex.create({
     // Lifts the bar out of the page snapshot so it stays put while pages
     // slide underneath; see view-transitions.css.
     viewTransitionName: 'persistent-nav',
-    zIndex: 500
+    zIndex: layer.nav
   }
 })
 
