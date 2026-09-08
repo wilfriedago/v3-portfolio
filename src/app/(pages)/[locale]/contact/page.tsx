@@ -10,7 +10,7 @@ import { PageHeader } from '~/components/organisms/page-header'
 import { routing } from '~/i18n/routing'
 import { type Locale } from '~/i18n/routing'
 import { localizedAlternates, localizedUrl } from '~/lib/seo'
-import { section, space } from '~/styles/tokens.stylex'
+import { layout, section, space } from '~/styles/tokens.stylex'
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
@@ -32,7 +32,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
 
 const styles = stylex.create({
   form: {
-    maxWidth: '640px'
+    // The same measure the prose uses: a form is read before it is filled in.
+    maxWidth: layout.proseWidth
   },
   page: {
     paddingBottom: section.paddingBlock,

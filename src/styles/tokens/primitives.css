@@ -118,6 +118,14 @@
   --container-6xl: 72rem;
   --container-7xl: 80rem;
 
+  /*
+   * The page's own measures, which `--layout-*` in `semantics.css` reads. Not
+   * steps on the container scale above: the reading column is 42.5rem and the
+   * page 70rem, and neither is a step on a scale that doubles every few rungs.
+   */
+  --size-content-prose: 42.5rem; /* 680px */
+  --size-content-max: 70rem; /* 1120px */
+
   --breakpoint-sm: 40rem;
   --breakpoint-md: 48rem;
   --breakpoint-lg: 64rem;
