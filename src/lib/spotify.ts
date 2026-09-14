@@ -59,8 +59,7 @@ export interface Album {
  * The site's own model of a track, which is not Spotify's.
  *
  * One shape for both halves of the block: the thing playing and the things
- * played before it differ in whether there is a position to report, not in what
- * a track is.
+ * played before it are the same kind of thing, drawn at different sizes.
  */
 export interface Track {
   title: string
@@ -71,15 +70,9 @@ export interface Track {
   albumArt?: { url: string; width: number; height: number }
 }
 
-/** A track with a position, which only the one currently playing has. */
-export interface PlayingTrack extends Track {
-  progressMs: number
-  durationMs: number
-}
-
 export interface SpotifyActivity {
   /** Null whenever nothing is playing, which is most of the time. */
-  playing: PlayingTrack | null
+  playing: Track | null
   /** The last few finished plays, newest first. */
   recent: Track[]
 }
@@ -96,7 +89,6 @@ interface SpotifyExternalUrls {
 
 interface SpotifyTrack {
   name?: string
-  duration_ms?: number
   artists?: { name?: string; external_urls?: SpotifyExternalUrls }[]
   album?: { name?: string; images?: SpotifyImage[]; external_urls?: SpotifyExternalUrls }
   external_urls?: SpotifyExternalUrls
@@ -104,7 +96,6 @@ interface SpotifyTrack {
 
 interface CurrentlyPlaying {
   is_playing?: boolean
-  progress_ms?: number
   currently_playing_type?: string
   item?: SpotifyTrack | null
 }
@@ -232,7 +223,7 @@ function toTrack(track: SpotifyTrack): Track | null {
  * would render as a title with an empty byline. All of them mean the same thing
  * here: there is no track to put at the top of the block.
  */
-async function fetchPlaying(token: string): Promise<PlayingTrack | null> {
+async function fetchPlaying(token: string): Promise<Track | null> {
   const response = await fetch(NOW_PLAYING_ENDPOINT, {
     headers: { Authorization: `Bearer ${token}` },
     cache: 'no-store'
@@ -258,12 +249,7 @@ async function fetchPlaying(token: string): Promise<PlayingTrack | null> {
     return null
   }
 
-  const track = toTrack(data.item)
-  if (!track) {
-    return null
-  }
-
-  return { ...track, durationMs: data.item.duration_ms ?? 0, progressMs: data.progress_ms ?? 0 }
+  return toTrack(data.item)
 }
 
 /**

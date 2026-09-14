@@ -45,13 +45,6 @@ const styles = stylex.create({
     textOverflow: 'ellipsis',
     whiteSpace: 'nowrap'
   },
-  bar: {
-    backgroundColor: color.accentSurface,
-    borderRadius: radius.full,
-    height: '3px',
-    marginTop: space.x3,
-    overflow: 'hidden'
-  },
   caption: {
     alignItems: 'center',
     color: color.fgSubtle,
@@ -65,16 +58,6 @@ const styles = stylex.create({
   },
   /** The track playing now, given the room to be read first. */
   current: { alignItems: 'center', display: 'flex', gap: space.x4 },
-  /** Dynamic, because the width *is* the datum. */
-  fill: (percent: number) => ({
-    backgroundColor: color.accent,
-    borderRadius: radius.full,
-    display: 'block',
-    height: '100%',
-    transitionDuration: motion.slow,
-    transitionProperty: 'width',
-    width: `${percent}%`
-  }),
   item: { alignItems: 'center', display: 'flex', gap: space.x3 },
   /** Every link in a track line shares one hover colour, whatever it points at. */
   link: {

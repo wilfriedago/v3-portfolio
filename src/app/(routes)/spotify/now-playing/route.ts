@@ -1,4 +1,4 @@
-import { type PlayingTrack, type SpotifyActivity, type Track, getSpotifyActivity } from '~/lib/spotify'
+import { type SpotifyActivity, type Track, getSpotifyActivity } from '~/lib/spotify'
 
 /**
  * What is playing and what was, for the browser.
@@ -20,7 +20,7 @@ import { type PlayingTrack, type SpotifyActivity, type Track, getSpotifyActivity
 const EDGE_CACHE_SECONDS = 20
 
 export interface SpotifyActivityResponse {
-  playing: PlayingTrack | null
+  playing: Track | null
   recent: Track[]
 }
 
@@ -50,13 +50,7 @@ function project(activity: SpotifyActivity | null): SpotifyActivityResponse {
   }
 
   return {
-    playing: activity.playing
-      ? {
-          ...projectTrack(activity.playing),
-          durationMs: activity.playing.durationMs,
-          progressMs: activity.playing.progressMs
-        }
-      : null,
+    playing: activity.playing ? projectTrack(activity.playing) : null,
     recent: activity.recent.map(projectTrack)
   }
 }

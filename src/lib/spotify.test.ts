@@ -36,8 +36,7 @@ const OTHER = {
   external_urls: { spotify: 'https://open.spotify.com/track/def' }
 }
 
-const playingResponse = (progress = 1000) =>
-  jsonResponse({ is_playing: true, progress_ms: progress, currently_playing_type: 'track', item: TRACK })
+const playingResponse = () => jsonResponse({ is_playing: true, currently_playing_type: 'track', item: TRACK })
 
 const recentResponse = (...tracks: unknown[]) => jsonResponse({ items: tracks.map((track) => ({ track })) })
 
@@ -82,8 +81,6 @@ describe('getSpotifyActivity', () => {
         { name: 'Bonobo', url: 'https://open.spotify.com/artist/bonobo' },
         { name: 'Guest', url: 'https://open.spotify.com/artist/guest' }
       ],
-      durationMs: 222_000,
-      progressMs: 1000,
       title: 'Kerala',
       url: 'https://open.spotify.com/track/abc'
     })

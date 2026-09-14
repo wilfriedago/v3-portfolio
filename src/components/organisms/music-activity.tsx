@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
 import * as stylex from '@stylexjs/stylex'
 import { useTranslations } from 'next-intl'
 
-import { type PlayingTrack, type Track } from '~/lib/spotify'
+import { type Track } from '~/lib/spotify'
 
 import styles from './music-activity.styles'
 
@@ -14,11 +14,8 @@ const ENDPOINT = '/spotify/now-playing'
 /** Often enough to feel live, rarely enough that the tab costs nothing. */
 const POLL_MS = 30_000
 
-/** How often the bar advances between polls. One second reads as continuous. */
-const TICK_MS = 1000
-
 interface Activity {
-  playing: PlayingTrack | null
+  playing: Track | null
   recent: Track[]
 }
 
@@ -114,8 +111,6 @@ function TrackTitle({ track, t, style }: { track: Track; t: Labels; style?: styl
 export function MusicActivity() {
   const t = useTranslations('activity')
   const [activity, setActivity] = useState<Activity | null>(null)
-  /** Interpolated between polls, so the bar moves with the music. */
-  const [elapsed, setElapsed] = useState(0)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -125,9 +120,7 @@ export function MusicActivity() {
       try {
         const response = await fetch(ENDPOINT, { signal: controller.signal })
         if (response.ok) {
-          const data = (await response.json()) as Activity
-          setActivity(data)
-          setElapsed(data.playing?.progressMs ?? 0)
+          setActivity((await response.json()) as Activity)
         }
       } catch {
         // An abort on unmount, or the network. Keep whatever was last shown.
@@ -157,24 +150,11 @@ export function MusicActivity() {
   }, [])
 
   const playing = activity?.playing ?? null
-  const durationMs = playing?.durationMs
   const recent = activity?.recent ?? []
-
-  useEffect(() => {
-    if (!durationMs) {
-      return undefined
-    }
-    const id = setInterval(() => {
-      setElapsed((value) => Math.min(value + TICK_MS, durationMs))
-    }, TICK_MS)
-    return () => clearInterval(id)
-  }, [durationMs])
 
   if (!activity || (!playing && recent.length === 0)) {
     return null
   }
-
-  const percent = durationMs ? Math.min(100, (elapsed / durationMs) * 100) : 0
 
   return (
     <div {...stylex.props(styles.root)}>
@@ -190,16 +170,6 @@ export function MusicActivity() {
               <TrackTitle track={playing} t={t} style={styles.titleLarge} />
               <Artists track={playing} t={t} />
             </div>
-          </div>
-          <div
-            role="progressbar"
-            aria-label={t('listening')}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-valuenow={Math.round(percent)}
-            {...stylex.props(styles.bar)}
-          >
-            <span {...stylex.props(styles.fill(percent))} />
           </div>
         </div>
       )}

@@ -1,4 +1,4 @@
-import { type PlayingTrack, type SpotifyActivity, type Track } from '~/lib/spotify'
+import { type SpotifyActivity, type Track } from '~/lib/spotify'
 
 const getSpotifyActivity = vi.fn<() => Promise<SpotifyActivity | null>>()
 
@@ -11,7 +11,6 @@ const get = GET
 
 /** Exactly the fields the interface draws. Anything else is a leak. */
 const TRACK_FIELDS = ['album', 'albumArt', 'artists', 'title', 'url']
-const PLAYING_FIELDS = [...TRACK_FIELDS, 'durationMs', 'progressMs'].toSorted()
 
 const TRACK: Track = {
   album: { name: 'Migration', url: 'https://open.spotify.com/album/migration' },
@@ -20,8 +19,6 @@ const TRACK: Track = {
   title: 'Kerala',
   url: 'https://open.spotify.com/track/abc'
 }
-
-const PLAYING: PlayingTrack = { ...TRACK, durationMs: 222_000, progressMs: 1000 }
 
 beforeEach(() => {
   vi.stubEnv('SPOTIFY_CLIENT_ID', 'super-secret-id')
@@ -36,7 +33,7 @@ afterEach(() => {
 
 describe('GET /spotify/now-playing', () => {
   it('returns the current track and the recent ones under stable keys', async () => {
-    getSpotifyActivity.mockResolvedValue({ playing: PLAYING, recent: [TRACK] })
+    getSpotifyActivity.mockResolvedValue({ playing: TRACK, recent: [TRACK] })
 
     const body = (await (await get()).json()) as SpotifyActivity
     expect(body.playing?.title).toBe('Kerala')
@@ -52,16 +49,16 @@ describe('GET /spotify/now-playing', () => {
   })
 
   it('exposes only the fields the interface draws', async () => {
-    getSpotifyActivity.mockResolvedValue({ playing: PLAYING, recent: [TRACK] })
+    getSpotifyActivity.mockResolvedValue({ playing: TRACK, recent: [TRACK] })
 
     const body = (await (await get()).json()) as { playing: Record<string, unknown>; recent: Record<string, unknown>[] }
     expect(Object.keys(body).toSorted()).toStrictEqual(['playing', 'recent'])
-    expect(Object.keys(body.playing).toSorted()).toStrictEqual(PLAYING_FIELDS)
+    expect(Object.keys(body.playing).toSorted()).toStrictEqual(TRACK_FIELDS)
     expect(Object.keys(body.recent[0] ?? {}).toSorted()).toStrictEqual(TRACK_FIELDS)
   })
 
   it('carries the artist and album links the interface needs', async () => {
-    getSpotifyActivity.mockResolvedValue({ playing: PLAYING, recent: [] })
+    getSpotifyActivity.mockResolvedValue({ playing: TRACK, recent: [] })
 
     const body = (await (await get()).json()) as SpotifyActivity
     expect(body.playing?.artists[0]?.url).toBe('https://open.spotify.com/artist/bonobo')
@@ -79,7 +76,7 @@ describe('GET /spotify/now-playing', () => {
   })
 
   it('never puts a credential in the response body', async () => {
-    getSpotifyActivity.mockResolvedValue({ playing: PLAYING, recent: [TRACK] })
+    getSpotifyActivity.mockResolvedValue({ playing: TRACK, recent: [TRACK] })
 
     const serialised = await (await get()).text()
     for (const secret of ['super-secret-id', 'super-secret-secret', 'super-secret-refresh-token']) {

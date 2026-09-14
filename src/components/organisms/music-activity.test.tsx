@@ -16,7 +16,7 @@ const track = (n: number) => ({
   url: `https://open.spotify.com/track/${n}`
 })
 
-const PLAYING = { ...track(0), durationMs: 200_000, progressMs: 50_000 }
+const PLAYING = track(0)
 
 function renderWith(payload: unknown) {
   vi.stubGlobal('fetch', vi.fn<typeof fetch>().mockResolvedValue(Response.json(payload) as never))
@@ -39,13 +39,11 @@ describe('MusicActivity', () => {
     expect(container).toBeEmptyDOMElement()
   })
 
-  it('shows the track playing now with its position', async () => {
+  it('shows the track playing now under its own heading', async () => {
     renderWith({ playing: PLAYING, recent: [] })
 
     expect(await screen.findByText('Track 0')).toBeInTheDocument()
     expect(screen.getByText(t.listening)).toBeInTheDocument()
-    // 50s of 200s.
-    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '25')
   })
 
   it('gives the track, the artist and the album each their own link', async () => {
@@ -121,6 +119,5 @@ describe('MusicActivity', () => {
 
     expect(await screen.findByText('Track 1')).toBeInTheDocument()
     expect(screen.queryByText(t.listening)).not.toBeInTheDocument()
-    expect(screen.queryByRole('progressbar')).not.toBeInTheDocument()
   })
 })
