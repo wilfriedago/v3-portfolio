@@ -37,8 +37,14 @@
 
   --color-fg: light-dark(var(--ink-900), var(--ink-100));
   --color-fg-muted: light-dark(var(--ink-500), var(--ink-300));
-  /* Warm mid-grey, and it clears AA on both grounds — one value serves both. */
-  --color-fg-subtle: var(--ink-400);
+  /*
+   * Warm mid-grey, one step lighter than muted. It has to be a pair: a single
+   * value cannot clear AA on both grounds, because the ranges that pass on
+   * #faf8f5 and on #0b0d10 do not overlap. Each half is checked against the
+   * *lightest* surface of its theme — --color-surface-overlay, not the page
+   * background — since that is the worst case a label sitting in a card meets.
+   */
+  --color-fg-subtle: light-dark(var(--ink-400), var(--ink-350));
   --color-fg-on-accent: light-dark(var(--ink-25), var(--ink-950));
 
   /* ---- Borders ------------------------------------------------------- */
@@ -57,7 +63,13 @@
    */
   --color-accent: light-dark(var(--matcha-700), var(--matcha-500));
   --color-accent-hover: light-dark(var(--matcha-800), var(--matcha-400));
-  --color-accent-dim: var(--matcha-600);
+  /*
+   * A step back from the accent, for the section numbers and the heading
+   * anchors. A pair for the same reason `--color-fg-subtle` is one: matcha-600
+   * alone reads at 3.9:1 on the light ground and 3.1:1 on the dark, so the one
+   * value that looked "between" was in fact below AA on both.
+   */
+  --color-accent-dim: light-dark(var(--matcha-650), var(--matcha-550));
   --color-accent-surface: light-dark(var(--alpha-moss-12), var(--alpha-matcha-10));
   --color-accent-border: light-dark(var(--alpha-moss-32), var(--alpha-matcha-30));
 

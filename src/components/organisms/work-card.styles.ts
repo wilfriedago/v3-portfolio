@@ -25,10 +25,23 @@ const styles = stylex.create({
     display: 'grid',
     gridTemplateColumns: { default: '1fr 1fr', [media.md]: '1fr' },
     overflow: 'hidden',
+    position: 'relative',
     transform: { ':hover': 'translateY(-2px)', default: 'none' },
     transitionDuration: motion.base,
     transitionProperty: 'background-color, border-color, box-shadow, transform',
     transitionTimingFunction: motion.ease
+  },
+  /*
+   * The click target: an overlay that covers the card and carries its name.
+   * Everything the card shows sits above it in the stacking order so that
+   * links inside the content — there are none today, but the tag list is one
+   * change away — stay clickable.
+   */
+  cardLink: {
+    borderRadius: radius.xl,
+    inset: 0,
+    position: 'absolute',
+    zIndex: 0
   },
   content: {
     alignItems: 'flex-start',

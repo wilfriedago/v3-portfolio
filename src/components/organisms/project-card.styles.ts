@@ -136,13 +136,20 @@ const styles = stylex.create({
     flexWrap: 'wrap',
     fontFamily: font.mono,
     fontSize: fontSize.xs,
-    gap: space.x4
+    // Wide enough that two adjacent targets clear the 24px separation rule.
+    gap: space.x5
   },
   action: {
     alignItems: 'center',
     color: { ':hover': color.accent, default: color.fgMuted },
     display: 'inline-flex',
     gap: space.x1,
+    /*
+     * These sit at the foot of a card in 12px mono, which leaves a hit area
+     * about 19px tall — under the 24px a pointer target needs. The box grows
+     * without the text moving, so the card looks unchanged.
+     */
+    minHeight: '24px',
     transitionDuration: motion.fast,
     transitionProperty: 'color',
     transitionTimingFunction: motion.ease

@@ -46,13 +46,28 @@ export function WorkCard({
   const small = variant === 'small'
   const content = visual ?? (diagram ? <WorkDiagram {...diagram} /> : null)
 
+  /*
+   * The whole card is clickable, but only the link carries the title.
+   *
+   * It used to be one `<a>` wrapped around everything with an `aria-label`
+   * naming the case study, which put the diagram's own words — "Teller → Cash
+   * operation → Domain model" — inside a link whose accessible name never
+   * mentioned them. That is the mismatch WCAG 2.5.3 is about: what a person
+   * reads and what a screen reader announces have to agree, and here they could
+   * not, because the visible text of the card is far more than any sensible
+   * name for it.
+   *
+   * So the link is an overlay covering the card with the title inside it, and
+   * the content sits outside. The name is exactly the title, the click target
+   * is still the whole card, and nothing about it looks different. This is the
+   * pattern `ProjectCard` already uses.
+   */
   return (
-    <Link
-      href={href}
-      transitionTypes={['nav-forward']}
-      aria-label={`${title} case study`}
-      {...stylex.props(styles.card, small && styles.small)}
-    >
+    <div {...stylex.props(styles.card, small && styles.small)}>
+      <Link href={href} transitionTypes={['nav-forward']} {...stylex.props(styles.cardLink)}>
+        <span className="visually-hidden">{title}</span>
+      </Link>
+
       {content && <div {...stylex.props(styles.visual, small && styles.visualSmall)}>{content}</div>}
 
       <div {...stylex.props(styles.content)}>
@@ -84,6 +99,6 @@ export function WorkCard({
           <ArrowRightIcon aria-hidden="true" {...stylex.props(icon.inline)} />
         </span>
       </div>
-    </Link>
+    </div>
   )
 }
