@@ -6,7 +6,6 @@ import { Form } from '@base-ui/react/form'
 import * as stylex from '@stylexjs/stylex'
 import { ArrowLeftIcon, CopyIcon, MailIcon } from 'lucide-react'
 import { useTranslations } from 'next-intl'
-import { useFormStatus } from 'react-dom'
 
 import { Button } from '~/components/atoms/button'
 import { Input } from '~/components/atoms/input'
@@ -38,8 +37,6 @@ export function ContactForm() {
   const [reviewing, setReviewing] = useState(false)
   const [copied, setCopied] = useState(false)
   const reviewRef = useRef<HTMLDivElement>(null)
-
-  const formStatus = useFormStatus()
 
   useEffect(() => {
     if (reviewing) {
@@ -110,7 +107,7 @@ export function ContactForm() {
 
   const errors = { typeMismatch: t('errors.email'), valueMissing: t('errors.required') }
 
-  const handleSubmit = (formValues: Record<string, any>, eventDetails: Form.SubmitEventDetails) => {
+  const handleSubmit = (formValues: Record<string, any>, _eventDetails: Form.SubmitEventDetails) => {
     setCopied(false)
     setDraft(toDraft(formValues))
     setReviewing(true)
@@ -139,7 +136,7 @@ export function ContactForm() {
 
       <div>
         <Button type="submit" variant="primary">
-          {formStatus.pending ? t('sending...') : t('send')}
+          {t('compose')}
         </Button>
         <p {...stylex.props(styles.trailing)}>
           {t('directBefore')}{' '}
