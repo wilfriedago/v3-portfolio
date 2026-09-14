@@ -34,7 +34,12 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
-    globals: false,
+    /*
+     * Globals, so `describe`/`it`/`expect`/`vi` need no import in any test.
+     * `no-importing-vitest-globals` enforces the same thing from the lint side;
+     * `tsconfig.json` pulls in `vitest/globals` so the types follow.
+     */
+    globals: true,
     include: ['src/**/*.{test,spec}.{ts,tsx}'],
     setupFiles: ['./src/test/setup.ts'],
     // Jsdom keeps handles open past the run; forks let the worker exit cleanly.

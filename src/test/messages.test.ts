@@ -1,5 +1,3 @@
-import { describe, expect, it } from 'vitest'
-
 import de from '../../messages/de.json'
 import en from '../../messages/en.json'
 import fr from '../../messages/fr.json'

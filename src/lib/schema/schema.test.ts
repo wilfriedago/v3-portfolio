@@ -1,5 +1,4 @@
 import { type Graph, type Thing } from 'schema-dts'
-import { describe, expect, it } from 'vitest'
 
 import { organizations, profile, programmingLanguages } from '~/config/profile'
 import { site } from '~/config/site'

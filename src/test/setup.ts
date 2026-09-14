@@ -1,7 +1,6 @@
 import '@testing-library/jest-dom/vitest'
 
 import { cleanup } from '@testing-library/react'
-import { afterEach, vi } from 'vitest'
 
 // Jsdom has no layout engine and throws "Not implemented" for these. The app
 // calls them on navigation, so stub them once rather than per test.

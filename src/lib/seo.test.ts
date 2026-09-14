@@ -1,9 +1,7 @@
-import { describe, expect, it } from 'vitest'
-
 import { site } from '~/config/site'
 import { localizedAlternates, localizedUrl } from '~/lib/seo'
 
-describe(localizedUrl, () => {
+describe('localizedUrl', () => {
   it('serves the default locale without a prefix', () => {
     expect(localizedUrl('en', '/notes')).toBe(`${site.origin}/notes`)
   })
@@ -18,7 +16,7 @@ describe(localizedUrl, () => {
   })
 })
 
-describe(localizedAlternates, () => {
+describe('localizedAlternates', () => {
   it('points the canonical at the current locale, not the default', () => {
     expect(localizedAlternates('fr', '/notes').canonical).toBe(`${site.origin}/fr/notes`)
   })

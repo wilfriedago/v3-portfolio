@@ -1,6 +1,5 @@
 import { render } from '@testing-library/react'
 import { type Graph } from 'schema-dts'
-import { describe, expect, it } from 'vitest'
 
 import { JsonLd } from '~/components/atoms/json-ld'
 

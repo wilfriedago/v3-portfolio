@@ -1,5 +1,3 @@
-import { describe, expect, it } from 'vitest'
-
 import { site } from '~/config/site'
 import { routing } from '~/i18n/routing'
 import { getNoteEntries } from '~/lib/content'

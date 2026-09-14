@@ -1,5 +1,3 @@
-import { describe, expect, it } from 'vitest'
-
 import { composeMailBody, composeMailText, composeMailtoHref, type MailDraft } from '~/lib/mailto'
 
 const draft: MailDraft = {

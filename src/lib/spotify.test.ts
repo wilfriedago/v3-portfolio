@@ -1,5 +1,3 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-
 /**
  * The access token is cached in module scope, so each test imports a fresh copy
  * of the module rather than inheriting the token the last one minted.

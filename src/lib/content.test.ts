@@ -1,5 +1,3 @@
-import { describe, expect, it } from 'vitest'
-
 import { routing } from '~/i18n/routing'
 import { collectTags, getAdjacent, getWorkEntries, getNoteEntries, localesFor, slugParams } from '~/lib/content'
 
@@ -42,7 +40,7 @@ describe('content layer', () => {
   })
 })
 
-describe(getAdjacent, () => {
+describe('getAdjacent', () => {
   const entries = [{ slug: 'a' }, { slug: 'b' }, { slug: 'c' }]
 
   it('returns both neighbours in the middle', () => {
@@ -59,7 +57,7 @@ describe(getAdjacent, () => {
   })
 })
 
-describe(collectTags, () => {
+describe('collectTags', () => {
   it('de-duplicates and sorts', () => {
     expect(collectTags([{ tags: ['b', 'a'] }, { tags: ['a', 'c'] }])).toStrictEqual(['a', 'b', 'c'])
   })

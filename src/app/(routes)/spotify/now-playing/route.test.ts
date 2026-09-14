@@ -1,5 +1,3 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-
 import { type PlayingTrack, type SpotifyActivity, type Track } from '~/lib/spotify'
 
 const getSpotifyActivity = vi.fn<() => Promise<SpotifyActivity | null>>()
