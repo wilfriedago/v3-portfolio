@@ -10,8 +10,8 @@
  *
  * `prose.css`, `theme.css` and `view-transitions.css` stay unlayered on
  * purpose: unlayered rules beat layered ones, and each of the three styles
- * markup no component owns — an essay's body, the palette swap, the transition
- * pseudo-tree.
+ * markup no component owns — an essay's body, the theme toggle's icon swap, the
+ * transition pseudo-tree.
  */
 @import './tokens/primitives.css';
 @import './tokens/semantics.css';

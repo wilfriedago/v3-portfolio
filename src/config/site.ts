@@ -14,19 +14,20 @@ export interface SocialLink {
 
 export const site = {
   description:
-    'Full stack software engineer working on mission-critical information systems — backend services, distributed architecture, and the tooling around them.',
+    'Full stack software engineer working on mission-critical information systems backend services, distributed architecture, and the tooling around them.',
   email: 'hi@wilfriedago.me',
   locale: 'en',
   location: 'Cotonou, Benin',
   name: 'Wilfried Ago',
   /** No trailing slash — canonical URLs and the sitemap concatenate onto this. */
-  origin: process.env.NEXT_PUBLIC_SITE_ORIGIN ?? 'https://wilfriedago.me',
+  origin: 'https://wilfriedago.me',
   /** The portrait in the hero. Square source, cropped to the frame's 4:5. */
   portrait: '/images/portrait.webp',
-  role: 'Full Stack Software Engineer',
+  role: 'Distributed Systems Engineer',
   /** The languages and frameworks actually in daily use; the resume has the rest. */
   stack: ['Java', 'Kotlin', 'TypeScript', 'Python', 'Spring Boot', 'React'],
-  title: 'Wilfried Ago | Full Stack Software Engineer'
+  title: 'Wilfried Ago | Distributed Systems Engineer',
+  twitterHandle: '@wilfriedago_'
 } as const
 
 /**

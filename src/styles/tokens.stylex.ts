@@ -211,6 +211,43 @@ export const nav = stylex.defineVars({
   itemRadius: 'var(--nav-item-radius)'
 })
 
+export const input = stylex.defineVars({
+  bg: 'var(--input-bg)',
+  border: 'var(--input-border)',
+  borderFocus: 'var(--input-border-focus)',
+  borderHover: 'var(--input-border-hover)',
+  borderInvalid: 'var(--input-border-invalid)',
+  borderWidth: 'var(--input-border-width)',
+  fg: 'var(--input-fg)',
+  fontSize: 'var(--input-font-size)',
+  height: 'var(--input-height)',
+  paddingBlock: 'var(--input-padding-block)',
+  paddingInline: 'var(--input-padding-inline)',
+  placeholder: 'var(--input-placeholder)',
+  radius: 'var(--input-radius)'
+})
+
+export const field = stylex.defineVars({
+  descriptionFg: 'var(--field-description-fg)',
+  errorFg: 'var(--field-error-fg)',
+  gap: 'var(--field-gap)',
+  labelFg: 'var(--field-label-fg)'
+})
+
+export const checkbox = stylex.defineVars({
+  bg: 'var(--checkbox-bg)',
+  bgChecked: 'var(--checkbox-bg-checked)',
+  border: 'var(--checkbox-border)',
+  borderChecked: 'var(--checkbox-border-checked)',
+  borderHover: 'var(--checkbox-border-hover)',
+  borderInvalid: 'var(--checkbox-border-invalid)',
+  borderWidth: 'var(--checkbox-border-width)',
+  fgChecked: 'var(--checkbox-fg-checked)',
+  gap: 'var(--checkbox-gap)',
+  radius: 'var(--checkbox-radius)',
+  size: 'var(--checkbox-size)'
+})
+
 export const badge = stylex.defineVars({
   bg: 'var(--badge-bg)',
   bgHover: 'var(--badge-bg-hover)',

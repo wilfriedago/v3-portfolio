@@ -117,14 +117,7 @@
   --container-5xl: 64rem;
   --container-6xl: 72rem;
   --container-7xl: 80rem;
-
-  /*
-   * The page's own measures, which `--layout-*` in `semantics.css` reads. Not
-   * steps on the container scale above: the reading column is 42.5rem and the
-   * page 70rem, and neither is a step on a scale that doubles every few rungs.
-   */
-  --size-content-prose: 42.5rem; /* 680px */
-  --size-content-max: 70rem; /* 1120px */
+  --container-8xl: 96rem;
 
   --breakpoint-sm: 40rem;
   --breakpoint-md: 48rem;
@@ -162,15 +155,28 @@
   --radius-4xl: 2rem;
   --radius-full: calc(Infinity * 1rem);
 
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
-  --shadow-md: 0 8px 24px -12px rgb(0 0 0 / 0.7);
-  --shadow-lg: 0 18px 44px -20px rgb(0 0 0 / 0.8);
-  --shadow-glow: 0 0 0 1px rgb(163 196 107 / 0.28), 0 12px 34px -18px rgb(163 196 107 / 0.4);
+  /*
+   * The one theme-aware corner of this layer, and it is only a colour.
+   *
+   * A shadow's geometry does not change between the palettes — a card sits the
+   * same height off the page either way — but its ink does: near-black with
+   * real weight on the dark ground, a soft grey wash on the light one. That
+   * color is nested inside a composite value, so `semantics.css` cannot pair
+   * it the way it pairs the rest; `light-dark()` does it here instead, and the
+   * offsets below are written once.
+   */
 
-  --shadow-sm-light: 0 1px 2px rgb(15 18 22 / 0.06);
-  --shadow-md-light: 0 8px 24px -12px rgb(15 18 22 / 0.14);
-  --shadow-lg-light: 0 18px 44px -20px rgb(15 18 22 / 0.18);
-  --shadow-glow-light: 0 0 0 1px rgb(76 99 48 / 0.24), 0 12px 34px -18px rgb(76 99 48 / 0.28);
+  --shadow-color-low: light-dark(rgb(15 18 22 / 0.06), rgb(0 0 0 / 0.4));
+  --shadow-color-medium: light-dark(rgb(15 18 22 / 0.14), rgb(0 0 0 / 0.7));
+  --shadow-color-high: light-dark(rgb(15 18 22 / 0.18), rgb(0 0 0 / 0.8));
+  /* The glow draws a ring and casts a halo, each at its own strength. */
+  --shadow-color-glow-ring: light-dark(rgb(76 99 48 / 0.24), rgb(163 196 107 / 0.28));
+  --shadow-color-glow-cast: light-dark(rgb(76 99 48 / 0.28), rgb(163 196 107 / 0.4));
+
+  --shadow-sm: 0 1px 2px var(--shadow-color-low);
+  --shadow-md: 0 8px 24px -12px var(--shadow-color-medium);
+  --shadow-lg: 0 18px 44px -20px var(--shadow-color-high);
+  --shadow-glow: 0 0 0 1px var(--shadow-color-glow-ring), 0 12px 34px -18px var(--shadow-color-glow-cast);
 
   --blur-xs: 4px;
   --blur-sm: 8px;

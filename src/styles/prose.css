@@ -153,24 +153,19 @@
 /*
  * Shiki highlighting.
  *
- * Both palettes are compiled into every token as custom properties, and the
- * theme decides which one is read — the same `data-theme` the palette itself is
- * keyed on, so code follows the toggle rather than the OS setting. Dark is the
- * default here for the same reason it is in `semantics.css`: it is what an
- * unstamped document falls back to.
+ * Shiki compiles both palettes into every token as `--shiki-light` and
+ * `--shiki-dark`, which is the shape `light-dark()` wants, so one rule reads
+ * the right one. Code then follows `color-scheme` — the toggle when the visitor
+ * has used it, the OS otherwise — exactly as the rest of the page does.
  *
  * The `data-theme*=' '` selector is Shiki's own marker for a dual-theme block
- * (the attribute holds both theme names), so single-theme output is untouched.
+ * (the attribute holds both theme names, hence the space), so single-theme
+ * output is untouched. It has nothing to do with the `data-theme` on `<html>`.
  */
 
 .prose [data-theme*=' '],
 .prose [data-theme*=' '] span {
-  color: var(--shiki-dark);
-}
-
-:root[data-theme='light'] .prose [data-theme*=' '],
-:root[data-theme='light'] .prose [data-theme*=' '] span {
-  color: var(--shiki-light);
+  color: light-dark(var(--shiki-light), var(--shiki-dark));
 }
 
 /*

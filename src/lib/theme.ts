@@ -7,25 +7,33 @@ export type Theme = 'light' | 'dark'
 export const THEME_STORAGE_KEY = 'theme'
 
 /**
- * Stamps `data-theme` on `<html>` before the page paints.
+ * Stamps `data-theme` on `<html>` before the page paints — and only when the
+ * visitor has actually chosen a theme.
  *
- * This has to be a blocking inline script, and it has to run before the body
- * is parsed: the alternative is painting the default palette and correcting it
- * once React hydrates, which is the flash. Rendered from the layout, it
- * executes while the rest of the document is still being parsed, so the first
- * frame the browser paints already has the right theme.
+ * The system case needs no script at all: `:root` carries `color-scheme: light
+ * dark` and every colour token is a `light-dark()` pair, so an unstamped
+ * document paints the operating system's palette on the first frame. This runs
+ * for the one case CSS cannot see, a stored choice that disagrees with the
+ * system, and it has to be a blocking inline script before the body is parsed —
+ * the alternative is painting one palette and correcting it at hydration, which
+ * is the flash.
  *
- * Kept deliberately small and dependency-free — it is inlined into every HTML
- * response. `try`/`catch` because reading `localStorage` throws outright in
- * some privacy modes, and a broken theme is not worth a broken page.
+ * Kept deliberately small and dependency-free; it is inlined into every HTML
+ * response. `try`/`catch` because reading `localStorage` throws outright in some
+ * privacy modes, and there the right move is to stamp nothing and let the
+ * stylesheet follow the system.
  */
-export const THEME_INIT_SCRIPT = `try{var t=localStorage.getItem('${THEME_STORAGE_KEY}');document.documentElement.dataset.theme=t==='light'||t==='dark'?t:matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}`
+export const THEME_INIT_SCRIPT = `try{var t=localStorage.getItem('${THEME_STORAGE_KEY}');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}`
 
 /**
- * The theme the init script resolves to: an explicit choice when there is one,
- * the system preference otherwise. Mirrors `THEME_INIT_SCRIPT` exactly, down to
- * falling back to dark when storage cannot be read, so reading it back and
- * re-deriving it can never disagree. Client only.
+ * The theme the page is actually painting: an explicit choice when there is
+ * one, the system preference otherwise. The toggle needs this to label itself,
+ * which the stylesheet cannot tell it — CSS resolves the palette without ever
+ * naming the result.
+ *
+ * The two branches mirror the stylesheet exactly: a stored choice matches the
+ * `[data-theme]` rules, and everything else — including storage throwing —
+ * matches the `color-scheme: light dark` default. Client only.
  */
 export function resolveTheme(): Theme {
   try {
@@ -33,10 +41,12 @@ export function resolveTheme(): Theme {
     if (stored === 'light' || stored === 'dark') {
       return stored
     }
-    return globalThis.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
   } catch {
-    return 'dark'
+    // Storage denied. The document is unstamped and following the system, so
+    // that is what to report.
   }
+
+  return globalThis.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'
 }
 
 /** Applies a theme and remembers it as an explicit choice. Client only. */
