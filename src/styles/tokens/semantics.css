@@ -4,60 +4,81 @@
  * Purpose, not value. Every token here resolves to a primitive and answers
  * "what is this for", so a palette change happens in `primitives.css` alone.
  *
- * This is also the layer a light theme would override: redefine this block
- * under `[data-theme='light']` and nothing else in the codebase changes.
+ * This is also the only layer that knows about the two themes, and it holds
+ * both at once: a colour token is written `light-dark(light, dark)`, so the
+ * pair sits on one line and neither half can be edited without the other in
+ * view. Nothing downstream branches on the theme — `--color-bg` is `--color-bg`
+ * in both, and the browser picks a half when it substitutes the value.
+ *
+ * Which half it picks is decided by `color-scheme`, set at the foot of this
+ * file. That is the entire theme switch.
+ *
+ * Two constraints come with the function. It only takes colours, which is why
+ * `--elevation-*` below is theme-free — the pairing happens inside the shadow
+ * primitives instead. And it resolves against the `color-scheme` in force where
+ * the value is *used*, not where it is declared; since `color-scheme` is set on
+ * `:root` and inherits, that is the same thing everywhere on the page. Setting
+ * `color-scheme` on some subtree would re-resolve every token inside it, which
+ * is a feature — an always-dark panel is one declaration — but not something to
+ * do by accident.
  */
 
 :root {
-  color-scheme: dark;
-
   /* ---- Surfaces ------------------------------------------------------ */
 
-  --color-bg: var(--ink-950);
-  --color-bg-subtle: var(--ink-900);
-  --color-surface: var(--ink-800);
-  --color-surface-raised: var(--ink-700);
-  --color-surface-overlay: var(--ink-600);
+  --color-bg: light-dark(var(--ink-25), var(--ink-950));
+  --color-bg-subtle: light-dark(var(--ink-50), var(--ink-900));
+  --color-surface: light-dark(var(--ink-75), var(--ink-800));
+  /* Light lifts panels and popups to white; a hover inside one darkens instead. */
+  --color-surface-raised: light-dark(var(--ink-0), var(--ink-700));
+  --color-surface-overlay: light-dark(var(--ink-100), var(--ink-600));
 
   /* ---- Foreground ---------------------------------------------------- */
 
-  --color-fg: var(--ink-100);
-  --color-fg-muted: var(--ink-300);
+  --color-fg: light-dark(var(--ink-900), var(--ink-100));
+  --color-fg-muted: light-dark(var(--ink-500), var(--ink-300));
+  /* Warm mid-grey, and it clears AA on both grounds — one value serves both. */
   --color-fg-subtle: var(--ink-400);
-  --color-fg-on-accent: var(--ink-950);
+  --color-fg-on-accent: light-dark(var(--ink-25), var(--ink-950));
 
   /* ---- Borders ------------------------------------------------------- */
 
-  --color-border: var(--alpha-ink-09);
-  --color-border-strong: var(--alpha-ink-16);
-  --color-border-accent: var(--alpha-matcha-38);
+  --color-border: light-dark(var(--alpha-shade-08), var(--alpha-ink-09));
+  --color-border-strong: light-dark(var(--alpha-shade-14), var(--alpha-ink-16));
+  --color-border-accent: light-dark(var(--alpha-moss-32), var(--alpha-matcha-38));
 
   /* ---- Accent -------------------------------------------------------- */
 
-  --color-accent: var(--matcha-500);
-  --color-accent-hover: var(--matcha-400);
+  /*
+   * The accent walks opposite ends of the matcha ramp. 500 is the dark theme's
+   * accent and reads at 1.9:1 on a light ground, so light takes 700 and hovers
+   * to 800 — darker, where dark brightens to 400. Both directions are "more
+   * accent", which is what a hover should say.
+   */
+  --color-accent: light-dark(var(--matcha-700), var(--matcha-500));
+  --color-accent-hover: light-dark(var(--matcha-800), var(--matcha-400));
   --color-accent-dim: var(--matcha-600);
-  --color-accent-surface: var(--alpha-matcha-10);
-  --color-accent-border: var(--alpha-matcha-30);
+  --color-accent-surface: light-dark(var(--alpha-moss-12), var(--alpha-matcha-10));
+  --color-accent-border: light-dark(var(--alpha-moss-32), var(--alpha-matcha-30));
 
   /* ---- Feedback ------------------------------------------------------ */
 
-  --color-success: var(--leaf-500);
-  --color-warning: var(--amber-500);
-  --color-error: var(--clay-500);
+  --color-success: light-dark(var(--leaf-700), var(--leaf-500));
+  --color-warning: light-dark(var(--amber-700), var(--amber-500));
+  --color-error: light-dark(var(--clay-700), var(--clay-500));
 
   /* ---- Interaction --------------------------------------------------- */
 
-  --color-focus-ring: var(--matcha-500);
+  --color-focus-ring: light-dark(var(--matcha-700), var(--matcha-500));
   --focus-ring-width: var(--border-width-thick);
   --focus-ring-offset: 2px;
 
-  --color-selection-bg: var(--alpha-matcha-28);
-  --color-selection-fg: var(--ink-50);
+  --color-selection-bg: light-dark(var(--alpha-moss-22), var(--alpha-matcha-28));
+  --color-selection-fg: light-dark(var(--ink-900), var(--ink-50));
 
-  --color-scrollbar-track: var(--alpha-ink-04);
-  --color-scrollbar-thumb: var(--alpha-ink-14);
-  --color-scrollbar-thumb-hover: var(--alpha-matcha-45);
+  --color-scrollbar-track: light-dark(var(--alpha-shade-04), var(--alpha-ink-04));
+  --color-scrollbar-thumb: light-dark(var(--alpha-shade-14), var(--alpha-ink-14));
+  --color-scrollbar-thumb-hover: light-dark(var(--alpha-moss-32), var(--alpha-matcha-45));
 
   /* Opacity applied to a disabled control, so every component fades alike. */
   --disabled-opacity: 0.45;
@@ -79,8 +100,8 @@
 
   /* ---- Layout -------------------------------------------------------- */
 
-  --layout-max-width: var(--size-content-max);
-  --layout-prose-width: var(--size-content-prose);
+  --layout-max-width: var(--container-6xl);
+  --layout-prose-width: var(--container-4xl);
   --layout-gutter: var(--space-6);
 
   /* ---- Elevation ----------------------------------------------------- */
@@ -89,4 +110,32 @@
   --elevation-medium: var(--shadow-md);
   --elevation-high: var(--shadow-lg);
   --elevation-accent: var(--shadow-glow);
+}
+
+/*
+ * The theme switch, in full.
+ *
+ * `color-scheme` is what every `light-dark()` above reads, so these three
+ * declarations are the whole mechanism — there is no second palette to keep in
+ * step, and no rule anywhere else in the codebase needs to know the theme.
+ *
+ * Unstamped is the honest default: a document with no `data-theme` follows the
+ * operating system, and gets the right palette on the first frame with no
+ * script involved. `data-theme` is the visitor overriding that, stamped before
+ * paint by `src/lib/theme.ts` when — and only when — they have chosen. It also
+ * puts the UA's own chrome (form controls, the default scrollbar, `Highlight`)
+ * on the same setting the palette is on, which a bare custom property could
+ * never do.
+ */
+
+:root {
+  color-scheme: light dark;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
 }

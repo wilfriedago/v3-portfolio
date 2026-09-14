@@ -4,8 +4,6 @@
  * Components, route metadata, the sitemap, the RSS feed and the Open Graph
  * images all read from this module, so changing a name, a handle or the domain
  * is a one-line edit rather than a search across the tree.
- *
- * TODO(wilfried): the placeholders below still need your real values.
  */
 
 export interface SocialLink {
@@ -16,15 +14,20 @@ export interface SocialLink {
 
 export const site = {
   description:
-    'Software engineer. Placeholder description — one or two sentences on what you build and what you care about.',
-  email: 'wilfried.ago@bftgroup.co',
+    'Full stack software engineer working on mission-critical information systems backend services, distributed architecture, and the tooling around them.',
+  email: 'hi@wilfriedago.me',
   locale: 'en',
-  location: 'Paris',
+  location: 'Cotonou, Benin',
   name: 'Wilfried Ago',
   /** No trailing slash — canonical URLs and the sitemap concatenate onto this. */
-  origin: process.env.NEXT_PUBLIC_SITE_ORIGIN ?? 'https://example.com',
-  role: 'Software Engineer',
-  title: 'Wilfried Ago | Software Engineer'
+  origin: 'https://wilfriedago.me',
+  /** The portrait in the hero. Square source, cropped to the frame's 4:5. */
+  portrait: '/images/portrait.webp',
+  role: 'Distributed Systems Engineer',
+  /** The languages and frameworks actually in daily use; the resume has the rest. */
+  stack: ['Java', 'Kotlin', 'TypeScript', 'Python', 'Spring Boot', 'React'],
+  title: 'Wilfried Ago | Distributed Systems Engineer',
+  twitterHandle: '@wilfriedago_'
 } as const
 
 /**
@@ -45,6 +48,7 @@ export function resumeUrl(locale: string): string {
 export const socials: SocialLink[] = [
   { handle: '@wilfriedago', href: 'https://github.com/wilfriedago', label: 'GitHub' },
   { handle: 'in/wilfriedago', href: 'https://www.linkedin.com/in/wilfriedago/', label: 'LinkedIn' },
+  { handle: '@wilfriedago_', href: 'https://x.com/wilfriedago_', label: 'X' },
   { handle: site.email, href: `mailto:${site.email}`, label: 'Email' }
 ]
 

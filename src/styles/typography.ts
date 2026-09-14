@@ -75,7 +75,7 @@ export const text = stylex.create({
   heading1: {
     fontFamily: font.display,
     fontSize: { default: 'clamp(2.125rem, 6vw, 3.5rem)' },
-    fontWeight: fontWeight.regular,
+    fontWeight: fontWeight.semibold,
     letterSpacing: letterSpacing.tighter,
     lineHeight: lineHeight.tight
   },
@@ -83,7 +83,7 @@ export const text = stylex.create({
   heading2: {
     fontFamily: font.display,
     fontSize: { default: fontSize.xl3, [media.sm]: fontSize.xl2 },
-    fontWeight: fontWeight.regular,
+    fontWeight: fontWeight.semibold,
     letterSpacing: letterSpacing.tighter,
     lineHeight: lineHeight.snug
   },
@@ -91,7 +91,7 @@ export const text = stylex.create({
   heading3: {
     fontFamily: font.display,
     fontSize: { default: fontSize.xl, [media.sm]: fontSize.lg },
-    fontWeight: fontWeight.regular,
+    fontWeight: fontWeight.semibold,
     letterSpacing: letterSpacing.tight,
     lineHeight: lineHeight.snug
   },

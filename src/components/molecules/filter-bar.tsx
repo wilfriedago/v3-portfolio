@@ -2,15 +2,7 @@ import * as stylex from '@stylexjs/stylex'
 
 import { Button } from '~/components/atoms/button'
 
-import { space } from '~/styles/tokens.stylex'
-
-const styles = stylex.create({
-  bar: {
-    display: 'flex',
-    flexWrap: 'wrap',
-    gap: space.x2
-  }
-})
+import styles from './filter-bar.styles'
 
 export interface FilterOption {
   /** Stable key, and the visible label when `label` is omitted. */
@@ -22,7 +14,7 @@ export interface FilterOption {
 }
 
 interface FilterBarProps {
-  /** Describes the axis being filtered, e.g. "Filter writing by tag". */
+  /** Describes the axis being filtered, e.g. "Filter notes by tag". */
   label: string
   options: FilterOption[]
 }

@@ -1,7 +1,7 @@
 import path from 'node:path'
 
-const dev = process.env.NODE_ENV !== 'production',
-  rootDir = import.meta.dirname
+const dev = process.env.NODE_ENV !== 'production'
+const rootDir = import.meta.dirname
 
 /**
  * StyleX compiles at build time, which means a Babel pass. Next 16.0.3+ runs

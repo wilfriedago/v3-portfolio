@@ -3,16 +3,15 @@
     "label": "Primary navigation",
     "home": "{name} home",
     "work": "Work",
-    "projects": "Projects",
-    "writing": "Writing",
+    "notes": "Notes",
     "about": "About",
     "now": "Now",
     "uses": "Uses",
+    "contact": "Contact",
     "resume": "Resume",
     "resumeAria": "Resume (opens in new tab)",
-    "allProjects": "All projects",
-    "live": "Live",
     "language": "Language",
+    "lightMode": "Light mode",
     "skipToContent": "Skip to content"
   },
   "footer": {
@@ -29,57 +28,49 @@
     "caseStudies": "Case studies",
     "openSource": "Open source & projects",
     "publicWork": "Public work",
-    "writing": "Writing",
     "notes": "Notes",
     "now": "Now",
     "focusedOn": "What I'm focused on",
     "viewAllWork": "View all work",
     "viewAllProjects": "View all projects",
-    "allWriting": "All writing",
+    "allNotes": "All notes",
     "latest": "Latest: {title}"
   },
   "hero": {
-    "roleLine": "I build <strong>software that holds up</strong> — the systems, the tooling, and the interfaces on top of them.",
+    "roleLine": "I build <strong>backends that hold up when there is real money on the line</strong> — core banking, domain modelling, and the systems around them.",
     "viewResume": "View resume",
     "getInTouch": "Get in touch",
-    "photoPlaceholder": "your photo here",
     "currently": "Currently",
-    "currentlyBody": "Reworking this site, and building things worth writing about.",
-    "description": "Software engineer. Placeholder description — one or two sentences on what you build and what you care about."
+    "currentlyBody": "OpenCBS at BFT Group — an Apache Fineract-based core banking platform for microfinance institutions and banks.",
+    "description": "Full stack by trade, backend by preference: domain modelling, distributed architecture, and the unglamorous work of keeping financial data traceable."
   },
   "work": {
-    "title": "Case studies",
-    "intro": "Selected work, written up at length: the problem, the constraints, the design, and what it actually moved.",
-    "description": "Selected case studies and the systems behind them.",
-    "filterLabel": "Filter case studies by technology",
-    "empty": "No case studies yet.",
-    "emptyFiltered": "No case studies using {tech}.",
-    "backToAll": "All work",
-    "adjacent": "Adjacent case studies",
-    "readCaseStudy": "Read the case study",
-    "caseStudy": "Case study"
-  },
-  "projects": {
-    "title": "Open source & projects",
-    "intro": "Side projects and public contributions outside of work. Some are reusable tools; others are workbench repos for thinking in public.",
-    "description": "Side projects and open source contributions — tools, experiments, and public work.",
-    "filterKind": "Filter projects by kind",
-    "filterTag": "Filter projects by tag",
+    "title": "Work",
+    "intro": "Everything I have built — the case studies from the job, and the open source around them.",
+    "description": "Case studies, side projects and open source contributions.",
+    "filterKind": "Filter work by kind",
+    "filterTech": "Filter work by technology",
     "all": "All",
-    "allTags": "All tags",
+    "allTech": "All technologies",
+    "caseStudies": "Case studies",
     "personal": "Personal",
     "contribution": "Open source",
     "featured": "Featured",
-    "empty": "No projects match this filter.",
-    "backToAll": "All projects",
-    "adjacent": "Adjacent projects",
+    "empty": "Nothing here yet.",
+    "emptyFiltered": "Nothing matches this filter.",
+    "backToAll": "All work",
+    "adjacent": "Adjacent work",
+    "readCaseStudy": "Read the case study",
+    "caseStudy": "Case study",
     "viewRepo": "View repo",
     "viewPr": "View PR",
     "liveDemo": "Live demo",
     "picks": "{count, plural, one {# pick} other {# picks}}",
     "repos": "{count, plural, one {# repo} other {# repos}}",
     "contributions": "{count, plural, one {# contribution} other {# contributions}}",
+    "studies": "{count, plural, one {# case study} other {# case studies}}",
     "kind": {
+      "caseStudy": "Case study",
       "personal": "Personal project",
       "contribution": "Open source contribution"
     },
@@ -92,18 +83,19 @@
       "wip": "In progress"
     }
   },
-  "writing": {
+  "notes": {
     "title": "Notes",
     "intro": "Working notes on the things worth explaining properly — systems, tooling, and the engineering choices behind them.",
     "description": "Long-form notes on building software. No listicles.",
-    "filterLabel": "Filter writing by tag",
+    "filterLabel": "Filter notes by tag",
     "all": "All",
     "empty": "Nothing published yet.",
     "emptyFiltered": "No posts tagged #{tag}.",
-    "backToAll": "All writing",
+    "backToAll": "All notes",
     "adjacent": "Adjacent posts",
-    "newer": "← Newer",
-    "older": "Older →",
+    "onThisPage": "On this page",
+    "newer": "Newer",
+    "older": "Older",
     "readTime": "{minutes} min read"
   },
   "about": {
@@ -113,10 +105,11 @@
     "stack": "Stack",
     "elsewhere": "Elsewhere",
     "resume": "Resume",
-    "body1": "A few paragraphs about what you work on and why. What problems you find interesting, what you have shipped, and what you would want someone to know before working with you.",
-    "body2": "This is the place to be specific rather than impressive — the concrete details of what you build are more convincing than adjectives about them.",
-    "body3Before": "If you are building something interesting,",
-    "body3Link": "get in touch"
+    "body1": "Computers have been keeping me awake for as long as I can remember. It all started with a Windows XP 32(x86), P55C, 512MB RAM, and 32GB HDD. I was 13 years old, and I was hooked. I spent my days and nights learning how to make the computer do what I wanted it to do. I was a gamer, a beat-maker, a graphic-designer, a hacker, a coder, and a dreamer.",
+    "body2": "Nowadays I spend most of my time architecting, and developing APIs. I'm a software engineer by trade, but at heart, I'm still that curious kid who loves solving problems, pushing boundaries, and creating something out of nothing. Whether it's crafting elegant code, building intuitive interfaces, or optimizing performance, I thrive on bringing ideas to life and making technology more human.",
+    "body3Before": "When I'm not coding, you can find me exploring new productivity tools, reading about the latest tech trends, or listening to podcasts. I'm also a big fan of music. I'm always up for a good conversation, so feel free to",
+    "body3Link": "reach out",
+    "body3After": "if you want to chat about tech, design, or anything in between."
   },
   "now": {
     "title": "What I'm working on",
@@ -129,10 +122,34 @@
     "reading": "Reading",
     "outsideWork": "Outside work",
     "fullPage": "Full /now page",
-    "buildingBody": "This site, and the things it will eventually describe.",
-    "learningBody": "Placeholder — what you are digging into right now.",
-    "readingBody": "Placeholder — what is on the pile.",
-    "outsideBody": "Placeholder — what you do away from a screen."
+    "buildingBody": "OpenCBS at BFT Group: cash operations, teller management, and SYSCOHADA-compliant accounting for the UEMOA region. This site on the side.",
+    "learningBody": "A master's in software engineering at ESGIS, and the cloud-native track past KCNA — distributed systems, DevOps, AWS.",
+    "readingBody": "Tech trends more than books at the moment, plus a steady rotation of podcasts.",
+    "outsideBody": "Music. I was making beats long before I was shipping software."
+  },
+  "activity": {
+    "coding": "Coding",
+    "thisWeek": "{total} this week",
+    "dailyAverage": "{average} a day",
+    "stale": "WakaTime has not caught up with itself yet.",
+    "githubTitle": "Lately on GitHub",
+    "githubLink": "All activity",
+    "commits": "{count, plural, one {# commit} other {# commits}}",
+    "kind": {
+      "created": "created",
+      "forked": "forked",
+      "issue": "opened an issue in",
+      "pullRequest": "a pull request in",
+      "pushed": "pushed to",
+      "released": "released",
+      "starred": "starred"
+    },
+    "listening": "Listening now",
+    "music": "Music",
+    "recentlyPlayed": "Recently played",
+    "openTrack": "Open “{name}” on Spotify",
+    "openArtist": "Open {name} on Spotify",
+    "openAlbum": "Open the album “{name}” on Spotify"
   },
   "uses": {
     "title": "What I use",
@@ -140,12 +157,36 @@
     "introAfter": "directory.",
     "disclaimer": "Not sponsored, not affiliate-linked — just what is actually on the machine."
   },
+  "contact": {
+    "title": "Contact",
+    "description": "Write to me — the form composes the message, your own mail app sends it.",
+    "intro": "This form sends nothing on its own. It composes a message, shows you exactly what it wrote, and hands it to your own mail app — so it leaves from your address and you keep a copy of it.",
+    "name": "Your name",
+    "email": "Your email",
+    "subject": "Subject",
+    "message": "Message",
+    "errors": {
+      "email": "This does not look like an email address.",
+      "required": "This field is required."
+    },
+    "hint": "Plain text. Line breaks are kept.",
+    "compose": "Compose the message",
+    "reviewTitle": "Nothing has been sent",
+    "reviewIntro": "This is exactly what your mail app will open with. Read it over, then send it yourself.",
+    "to": "To",
+    "openMail": "Open my mail app",
+    "copy": "Copy the message",
+    "copied": "Copied to the clipboard",
+    "edit": "Back to the form",
+    "tooLong": "Some mail apps cut long links short. At this length, copying is the safer route.",
+    "directBefore": "Or write to me directly:"
+  },
   "notFound": {
     "eyebrow": "Page not found",
     "title": "This page doesn't exist.",
     "body": "It may have moved, or it may never have been here at all. Either way, there is nothing at this address.",
     "home": "Return home",
-    "writing": "Browse the writing"
+    "notes": "Browse the notes"
   },
   "error": {
     "eyebrow": "Runtime error",
@@ -154,6 +195,8 @@
     "fallback": "Something unexpected happened."
   },
   "common": {
-    "backToTop": "Back to top"
+    "backToTop": "Back to top",
+    "copyCode": "Copy code",
+    "copied": "Copied"
   }
 }

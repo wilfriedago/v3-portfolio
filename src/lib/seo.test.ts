@@ -5,12 +5,12 @@ import { localizedAlternates, localizedUrl } from '~/lib/seo'
 
 describe(localizedUrl, () => {
   it('serves the default locale without a prefix', () => {
-    expect(localizedUrl('en', '/writing')).toBe(`${site.origin}/writing`)
+    expect(localizedUrl('en', '/notes')).toBe(`${site.origin}/notes`)
   })
 
   it('prefixes every other locale', () => {
-    expect(localizedUrl('fr', '/writing')).toBe(`${site.origin}/fr/writing`)
-    expect(localizedUrl('de', '/writing')).toBe(`${site.origin}/de/writing`)
+    expect(localizedUrl('fr', '/notes')).toBe(`${site.origin}/fr/notes`)
+    expect(localizedUrl('de', '/notes')).toBe(`${site.origin}/de/notes`)
   })
 
   it('never produces a bare origin with no path', () => {
@@ -20,17 +20,17 @@ describe(localizedUrl, () => {
 
 describe(localizedAlternates, () => {
   it('points the canonical at the current locale, not the default', () => {
-    expect(localizedAlternates('fr', '/writing').canonical).toBe(`${site.origin}/fr/writing`)
+    expect(localizedAlternates('fr', '/notes').canonical).toBe(`${site.origin}/fr/notes`)
   })
 
   it('lists every language plus x-default', () => {
-    const { languages } = localizedAlternates('en', '/writing')
+    const { languages } = localizedAlternates('en', '/notes')
     expect(Object.keys(languages).toSorted()).toStrictEqual(['de', 'en', 'fr', 'x-default'])
-    expect(languages['x-default']).toBe(`${site.origin}/writing`)
+    expect(languages['x-default']).toBe(`${site.origin}/notes`)
   })
 
   it('omits languages a page has not been translated into', () => {
-    const { languages } = localizedAlternates('en', '/writing', ['en', 'fr'])
+    const { languages } = localizedAlternates('en', '/notes', ['en', 'fr'])
     expect(Object.keys(languages).toSorted()).toStrictEqual(['en', 'fr', 'x-default'])
   })
 })

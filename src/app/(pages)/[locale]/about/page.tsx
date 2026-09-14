@@ -1,15 +1,21 @@
-import  { type Metadata } from 'next'
+import { type Metadata } from 'next'
 
 import * as stylex from '@stylexjs/stylex'
+import { ArrowUpRightIcon } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 
 import { Container } from '~/components/atoms/container'
+import { JsonLd } from '~/components/atoms/json-ld'
+import { GithubActivity } from '~/components/organisms/github-activity'
 import { PageHeader } from '~/components/organisms/page-header'
 
 import { resumeUrl, site, socials } from '~/config/site'
+import { Link } from '~/i18n/navigation'
 import { routing } from '~/i18n/routing'
-import  { type Locale } from '~/i18n/routing'
+import { type Locale } from '~/i18n/routing'
+import { createProfileGraph } from '~/lib/schema'
 import { localizedAlternates, localizedUrl } from '~/lib/seo'
+import { icon } from '~/styles/icon'
 import { media } from '~/styles/media.stylex'
 import {
   color,
@@ -28,11 +34,11 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  const { locale } = await params,
-    t = await getTranslations({ locale, namespace: 'about' }),
-    tHero = await getTranslations({ locale, namespace: 'hero' }),
-    path = '/about',
-    description = tHero('description')
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'about' })
+  const tHero = await getTranslations({ locale, namespace: 'hero' })
+  const path = '/about'
+  const description = tHero('description')
 
   return {
     alternates: localizedAlternates(locale, path),
@@ -71,6 +77,9 @@ const styles = stylex.create({
   },
   link: {
     color: { ':hover': color.accentHover, default: color.accent },
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: space.x1,
     textDecorationLine: 'underline',
     textUnderlineOffset: '3px',
     transitionDuration: motion.fast,
@@ -100,24 +109,14 @@ const styles = stylex.create({
 })
 
 export default async function AboutPage({ params }: { params: Promise<{ locale: Locale }> }) {
-  const { locale } = await params,
-    t = await getTranslations({ locale, namespace: 'about' }),
-    tHero = await getTranslations({ locale, namespace: 'hero' }),
-    // Marks the site owner as a Person for search engines and knowledge panels.
-    jsonLd = {
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      address: { '@type': 'PostalAddress', addressLocality: site.location },
-      email: site.email,
-      jobTitle: site.role,
-      name: site.name,
-      sameAs: socials.filter((s) => !s.href.startsWith('mailto:')).map((s) => s.href),
-      url: site.origin
-    }
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'about' })
+  const tHero = await getTranslations({ locale, namespace: 'hero' })
+  const tActivity = await getTranslations({ locale, namespace: 'activity' })
 
   return (
     <section aria-labelledby="about-title" {...stylex.props(styles.page)}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd graph={createProfileGraph(locale, { description: tHero('description'), name: t('title') })} />
       <Container>
         <PageHeader
           eyebrow={t('title')}
@@ -133,16 +132,15 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           }
         />
 
-        {/* TODO(wilfried): replace these paragraphs with your own. */}
         <div {...stylex.props(styles.body)}>
           <p>{t('body1')}</p>
           <p>{t('body2')}</p>
           <p>
             {t('body3Before')}{' '}
-            <a href={`mailto:${site.email}`} {...stylex.props(styles.link)}>
+            <Link href="/contact" {...stylex.props(styles.link)}>
               {t('body3Link')}
-            </a>
-            .
+            </Link>{' '}
+            {t('body3After')}
           </p>
         </div>
 
@@ -154,13 +152,13 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           </dd>
 
           <dt {...stylex.props(styles.label)}>{t('stack')}</dt>
-          <dd {...stylex.props(styles.value)}>TypeScript · React {/* TODO(wilfried): your real stack */}</dd>
+          <dd {...stylex.props(styles.value)}>{site.stack.join(' · ')}</dd>
 
           <dt {...stylex.props(styles.label)}>{t('elsewhere')}</dt>
           <dd {...stylex.props(styles.value)}>
             {socials.map((social, index) => (
               <span key={social.label}>
-                {index > 0 ? ' · ' : null}
+                {index > 0 && ' · '}
                 <a
                   href={social.href}
                   target={social.href.startsWith('mailto:') ? undefined : '_blank'}
@@ -175,17 +173,21 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
           <dt {...stylex.props(styles.label)}>{t('resume')}</dt>
           <dd {...stylex.props(styles.value)}>
-            <a
+            <Link
               href={resumeUrl(locale)}
               target="_blank"
               rel="noreferrer"
               aria-label="Resume PDF (opens in new tab)"
               {...stylex.props(styles.link)}
             >
-              {resumeUrl(locale).split('/').pop()} <span aria-hidden="true">↗</span>
-            </a>
+              {resumeUrl(locale).split('/').pop()}{' '}
+              <ArrowUpRightIcon aria-hidden="true" {...stylex.props(icon.inline)} />
+            </Link>
           </dd>
         </dl>
+
+        <h2 {...stylex.props(styles.sectionTitle)}>{tActivity('githubTitle')}</h2>
+        <GithubActivity locale={locale} />
       </Container>
     </section>
   )

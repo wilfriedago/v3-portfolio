@@ -1,0 +1,35 @@
+/*
+ * Theme switching, as far as the toggle's own icons are concerned.
+ *
+ * The palette itself is `light-dark()` and `color-scheme` in
+ * `tokens/semantics.css`, and needs nothing here. This file exists because the
+ * toggle shows the *current* theme as a glyph, and swapping which of the two is
+ * displayed is a `display` change — the one thing `light-dark()` cannot do,
+ * since it only takes colours. So the swap is keyed the long way round, and
+ * mirrors the stylesheet's two states exactly:
+ *
+ *   `[data-theme]`  — the visitor chose, and the init script stamped it.
+ *   no attribute    — nobody chose, so follow the system, as the palette does.
+ *
+ * The toggle renders both icons and lets CSS pick. StyleX cannot select on an
+ * ancestor attribute, and driving it from React state instead would show the
+ * wrong icon for a frame on every load — the same flash the init script exists
+ * to avoid, just smaller.
+ */
+
+:root[data-theme='light'] .theme-toggle-moon,
+:root[data-theme='dark'] .theme-toggle-sun {
+  display: none;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) .theme-toggle-moon {
+    display: none;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .theme-toggle-sun {
+    display: none;
+  }
+}

@@ -1,4 +1,5 @@
 import * as stylex from '@stylexjs/stylex'
+import { ArrowUpRightIcon } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 
 import { Container } from '~/components/atoms/container'
@@ -6,100 +7,23 @@ import { Monogram } from '~/components/atoms/monogram'
 
 import { resumeUrl, site, socials } from '~/config/site'
 import { Link } from '~/i18n/navigation'
-import { media } from '~/styles/media.stylex'
-import { color, font, fontSize, fontWeight, letterSpacing, lineHeight, motion, space } from '~/styles/tokens.stylex'
+import { icon } from '~/styles/icon'
+
+import styles from './footer.styles'
 
 const navLinks = [
-    { href: '/work', key: 'work' },
-    { href: '/projects', key: 'projects' },
-    { href: '/writing', key: 'writing' },
-    { href: '/now', key: 'now' },
-    { href: '/uses', key: 'uses' }
-  ] as const,
-  styles = stylex.create({
-    accent: {
-      color: color.accent
-    },
-    bottom: {
-      alignItems: { default: 'center', [media.sm]: 'flex-start' },
-      borderTopColor: color.border,
-      borderTopStyle: 'solid',
-      borderTopWidth: '1px',
-      color: color.fgSubtle,
-      display: 'flex',
-      flexDirection: { default: 'row', [media.sm]: 'column' },
-      fontFamily: font.mono,
-      fontSize: fontSize.xs,
-      gap: space.x4,
-      justifyContent: 'space-between',
-      marginTop: space.x16,
-      paddingTop: space.x6
-    },
-    colophon: {
-      alignItems: 'center',
-      display: 'inline-flex',
-      gap: space.x2
-    },
-    columnTitle: {
-      color: color.fgSubtle,
-      fontFamily: font.mono,
-      fontSize: fontSize.xs3,
-      fontWeight: fontWeight.medium,
-      letterSpacing: letterSpacing.wider,
-      marginBottom: space.x4,
-      textTransform: 'uppercase'
-    },
-    footer: {
-      backgroundColor: color.bgSubtle,
-      borderTopColor: color.border,
-      borderTopStyle: 'solid',
-      borderTopWidth: '1px',
-      marginTop: space.x24,
-      paddingBlock: space.x16
-    },
-    grid: {
-      display: 'grid',
-      gap: { default: space.x16, [media.md]: space.x10 },
-      gridTemplateColumns: { default: '1.6fr 1fr 1fr', [media.md]: '1fr' }
-    },
-    link: {
-      alignItems: 'center',
-      color: { ':hover': color.accent, default: color.fgMuted },
-      display: 'inline-flex',
-      fontSize: fontSize.base,
-      gap: space.x1,
-      transitionDuration: motion.fast,
-      transitionProperty: 'color',
-      transitionTimingFunction: motion.ease
-    },
-    list: {
-      display: 'flex',
-      flexDirection: 'column',
-      gap: space.x3,
-      listStyle: 'none',
-      margin: 0,
-      padding: 0
-    },
-    mark: {
-      color: color.fgSubtle,
-      height: '16px',
-      width: '16px'
-    },
-    statement: {
-      color: color.fgMuted,
-      fontFamily: font.display,
-      fontSize: { default: fontSize.xl, [media.sm]: fontSize.lg },
-      letterSpacing: letterSpacing.tight,
-      lineHeight: lineHeight.snug,
-      maxWidth: '42ch'
-    }
-  })
+  { href: '/works', key: 'work' },
+  { href: '/notes', key: 'notes' },
+  { href: '/now', key: 'now' },
+  { href: '/uses', key: 'uses' },
+  { href: '/contact', key: 'contact' }
+] as const
 
 export function Footer() {
-  const t = useTranslations('footer'),
-    locale = useLocale(),
-    tNav = useTranslations('nav'),
-    year = new Date().getFullYear()
+  const t = useTranslations('footer')
+  const locale = useLocale()
+  const tNav = useTranslations('nav')
+  const year = new Date().getFullYear()
 
   return (
     <footer {...stylex.props(styles.footer)}>
@@ -123,11 +47,11 @@ export function Footer() {
                       href={social.href}
                       target={external ? '_blank' : undefined}
                       rel={external ? 'noreferrer' : undefined}
-                      aria-label={external ? `${social.label} ↗` : social.label}
+                      aria-label={social.label}
                       {...stylex.props(styles.link)}
                     >
                       {social.label}
-                      {external ? <span aria-hidden="true">↗</span> : null}
+                      {external && <ArrowUpRightIcon aria-hidden="true" {...stylex.props(icon.inline)} />}
                     </a>
                   </li>
                 )
@@ -155,7 +79,7 @@ export function Footer() {
                   aria-label={tNav('resumeAria')}
                   {...stylex.props(styles.link)}
                 >
-                  {tNav('resume')} <span aria-hidden="true">↗</span>
+                  {tNav('resume')} <ArrowUpRightIcon aria-hidden="true" {...stylex.props(icon.inline)} />
                 </a>
               </li>
             </ul>

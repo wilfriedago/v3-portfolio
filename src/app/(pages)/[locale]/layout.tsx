@@ -1,46 +1,32 @@
 import '~/styles/app.css'
 
-import  { type Metadata, type Viewport } from 'next'
+import { type Metadata, type Viewport } from 'next'
 import { notFound } from 'next/navigation'
+import Script from 'next/script'
 
 import * as stylex from '@stylexjs/stylex'
 import { Analytics } from '@vercel/analytics/next'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 import { NextIntlClientProvider, hasLocale } from 'next-intl'
 import { getTranslations } from 'next-intl/server'
 
 import { BackToTop } from '~/components/molecules/back-to-top'
+import { SkipLink } from '~/components/molecules/skip-link'
 import { Cursor } from '~/components/organisms/cursor'
 import { Footer } from '~/components/organisms/footer'
 import { Nav } from '~/components/organisms/nav'
 
 import { site } from '~/config/site'
 import { localeTags, routing } from '~/i18n/routing'
-import  { type Locale } from '~/i18n/routing'
-import { getLiveProjects } from '~/lib/content'
 import { localizedAlternates, localizedUrl } from '~/lib/seo'
+import { THEME_INIT_SCRIPT } from '~/lib/theme'
 import { fontVariables } from '~/styles/fonts'
-import { color, font, fontSize, layout, motion, radius, space } from '~/styles/tokens.stylex'
+import { layout } from '~/styles/tokens.stylex'
 
 const styles = stylex.create({
   main: {
     paddingTop: layout.navHeight,
     position: 'relative'
-  },
-  skipLink: {
-    backgroundColor: color.accent,
-    borderRadius: radius.sm,
-    color: color.fgOnAccent,
-    fontFamily: font.mono,
-    fontSize: fontSize.xs,
-    left: space.x4,
-    paddingBlock: space.x3,
-    paddingInline: space.x4,
-    position: 'fixed',
-    top: { ':focus': space.x4, default: '-100px' },
-    transitionDuration: motion.base,
-    transitionProperty: 'top',
-    transitionTimingFunction: motion.ease,
-    zIndex: 1000
   }
 })
 
@@ -55,12 +41,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     notFound()
   }
 
-  const t = await getTranslations({ locale, namespace: 'writing' })
+  const t = await getTranslations({ locale, namespace: 'notes' })
 
   return {
     alternates: {
       ...localizedAlternates(locale),
-      types: { 'application/rss+xml': '/feed' }
+      types: { 'application/rss+xml': '/feed.xml' }
     },
     applicationName: site.name,
     authors: [{ name: site.name, url: site.origin }],
@@ -87,46 +73,48 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 export const viewport: Viewport = {
-  colorScheme: 'dark',
-  // Matches --color-bg in src/styles/theme.css.
-  themeColor: '#0b0d10'
+  // Both palettes ship; which one applies is decided per visitor.
+  colorScheme: 'light dark',
+  // Each matches --color-bg for that theme in src/styles/tokens/semantics.css.
+  themeColor: [
+    { color: '#0b0d10', media: '(prefers-color-scheme: dark)' },
+    { color: '#faf8f5', media: '(prefers-color-scheme: light)' }
+  ]
 }
 
-export default async function LocaleLayout({
-  children,
-  params
-}: {
+interface LocaleLayoutProps {
   children: React.ReactNode
   params: Promise<{ locale: string }>
-}) {
+}
+
+export default async function LocaleLayout({ children, params }: LocaleLayoutProps) {
   const { locale } = await params
+
   if (!hasLocale(routing.locales, locale)) {
     notFound()
   }
 
-  // Opts this layout into static rendering for the locale.
-
-  const t = await getTranslations({ locale, namespace: 'nav' }),
-    liveProjects = getLiveProjects(locale as Locale).map(({ slug, title, liveUrl }) => ({
-      liveUrl,
-      slug,
-      title
-    }))
-
   return (
-    <html lang={locale} className={fontVariables}>
+    <html lang={locale} className={fontVariables} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
+        <Script
+          id="theme-init"
+          strategy="beforeInteractive"
+          type={typeof document === 'undefined' ? 'text/javascript' : 'text/plain'}
+          suppressHydrationWarning
+        >
+          {THEME_INIT_SCRIPT}
+        </Script>
         <NextIntlClientProvider>
-          <a href="#main-content" {...stylex.props(styles.skipLink)}>
-            {t('skipToContent')}
-          </a>
+          <SkipLink />
           <Cursor />
-          <Nav liveProjects={liveProjects} />
+          <Nav />
           <main id="main-content" {...stylex.props(styles.main)}>
             {children}
           </main>
           <Footer />
           <BackToTop />
+          <SpeedInsights />
           <Analytics mode={process.env.NODE_ENV === 'production' ? 'production' : 'development'} />
         </NextIntlClientProvider>
       </body>

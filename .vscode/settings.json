@@ -2,7 +2,10 @@
   "cSpell.language": "en,fr,de-de",
   "cSpell.words": [
     "Benco",
+    "eloqnt",
+    "extralight",
     "firstname",
+    "fontawesome",
     "lastname",
     "plex",
     "Sourcemind",
@@ -11,6 +14,7 @@
     "stylexjs",
     "typst",
     "velite",
+    "wawoff",
     "Wilfried",
     "wilfriedago"
   ],
@@ -18,5 +22,10 @@
     "source.fixAll.oxc": "explicit"
   },
   "editor.defaultFormatter": "oxc.oxc-vscode",
-  "editor.formatOnSave": true
+  "editor.formatOnSave": true,
+  "js/ts.preferences.autoImportFileExcludePatterns": ["lucide-react"],
+  "stylex.includedLanguages": {
+    "plaintext": "typescriptreact"
+  },
+  "stylex.useRemForFontSize": true
 }

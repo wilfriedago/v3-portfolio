@@ -19,8 +19,8 @@ import { routing } from './routing'
  * already redirected genuine locale mismatches by this point.
  */
 export default getRequestConfig(async ({ locale }) => {
-  const requested = locale ?? (await localeParam()),
-    resolved = hasLocale(routing.locales, requested) ? requested : routing.defaultLocale
+  const requested = locale ?? (await localeParam())
+  const resolved = hasLocale(routing.locales, requested) ? requested : routing.defaultLocale
 
   return {
     locale: resolved,

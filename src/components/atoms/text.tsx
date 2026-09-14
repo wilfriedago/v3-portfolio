@@ -1,9 +1,8 @@
-import  { type ElementType, type ReactNode } from 'react'
+import { type ElementType, type ReactNode } from 'react'
 
 import * as stylex from '@stylexjs/stylex'
 
-import { text } from '~/styles/typography'
-import  { type TextVariant } from '~/styles/typography'
+import { type TextVariant, text } from '~/styles/typography'
 
 /** The element each variant renders when `as` is not given. */
 const DEFAULT_ELEMENT: Record<TextVariant, ElementType> = {

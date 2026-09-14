@@ -1,33 +1,12 @@
-import  { type ReactNode } from 'react'
+import { type ReactNode } from 'react'
 
 import * as stylex from '@stylexjs/stylex'
 
 import { Text } from '~/components/atoms/text'
 
-import { media } from '~/styles/media.stylex'
-import { color, space } from '~/styles/tokens.stylex'
+import styles from './page-header.styles'
 
 // Only layout and colour live here; the type comes from the named scale.
-const styles = stylex.create({
-  children: {
-    marginTop: space.x8
-  },
-  eyebrow: {
-    color: color.accent,
-    marginBottom: space.x4
-  },
-  header: {
-    marginBottom: { default: space.x16, [media.md]: space.x12 }
-  },
-  intro: {
-    color: color.fgMuted,
-    maxWidth: '62ch'
-  },
-  title: {
-    color: color.fg,
-    marginBottom: space.x5
-  }
-})
 
 interface PageHeaderProps {
   /** Small monospace label above the title, e.g. "01 · Work". */
@@ -49,12 +28,12 @@ export function PageHeader({ eyebrow, title, titleId, intro, children }: PageHea
       <Text variant="heading1" id={titleId} style={styles.title}>
         {title}
       </Text>
-      {intro ? (
+      {intro && (
         <Text variant="lead" style={styles.intro}>
           {intro}
         </Text>
-      ) : null}
-      {children ? <div {...stylex.props(styles.children)}>{children}</div> : null}
+      )}
+      {children && <div {...stylex.props(styles.children)}>{children}</div>}
     </header>
   )
 }

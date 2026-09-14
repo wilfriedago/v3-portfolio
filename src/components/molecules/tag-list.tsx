@@ -2,18 +2,7 @@ import * as stylex from '@stylexjs/stylex'
 
 import { Badge } from '~/components/atoms/badge'
 
-import { space } from '~/styles/tokens.stylex'
-
-const styles = stylex.create({
-  list: {
-    display: 'flex',
-    flexWrap: 'wrap',
-    gap: space.x2,
-    listStyle: 'none',
-    margin: 0,
-    padding: 0
-  }
-})
+import styles from './tag-list.styles'
 
 interface TagListProps {
   tags: string[]

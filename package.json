@@ -33,14 +33,17 @@
     "i18n:review": "eloqnt review",
     "i18n:translate": "eloqnt translate",
     "test": "vitest",
+    "test:e2e": "playwright test",
     "typecheck": "tsc --noEmit",
     "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm i18n:lint",
     "resume:build": "pnpm resume:fonts && pnpm resume:build:en && pnpm resume:build:fr && pnpm resume:build:de",
-    "resume:build:en": "typst compile --font-path .fonts --ignore-system-fonts public/resume/RESUME_WILFRIED_AGO.typ public/pdf/RESUME_WILFRIED_AGO.pdf",
-    "resume:build:fr": "typst compile --font-path .fonts --ignore-system-fonts public/resume/RESUME_WILFRIED_AGO_FR.typ public/pdf/RESUME_WILFRIED_AGO_FR.pdf",
-    "resume:build:de": "typst compile --font-path .fonts --ignore-system-fonts public/resume/RESUME_WILFRIED_AGO_DE.typ public/pdf/RESUME_WILFRIED_AGO_DE.pdf",
+    "resume:build:en": "typst compile --font-path .fonts --ignore-system-fonts public/resume/RESUME_WILFRIED_AGO.typ public/pdfs/RESUME_WILFRIED_AGO.pdf",
+    "resume:build:fr": "typst compile --font-path .fonts --ignore-system-fonts public/resume/RESUME_WILFRIED_AGO_FR.typ public/pdfs/RESUME_WILFRIED_AGO_FR.pdf",
+    "resume:build:de": "typst compile --font-path .fonts --ignore-system-fonts public/resume/RESUME_WILFRIED_AGO_DE.typ public/pdfs/RESUME_WILFRIED_AGO_DE.pdf",
     "resume:fonts": "node scripts/prepare-resume-fonts.mjs",
-    "clean": "git clean -xdf out .next .velite certificates .fonts public/pdf"
+    "clean": "git clean -xdf out .next .velite certificates .fonts public/pdfs",
+    "content:sync": "node scripts/sync-vault.mjs",
+    "content:watch": "node scripts/sync-vault.mjs --watch"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
@@ -62,7 +65,9 @@
     "@fontsource/ibm-plex-sans": "^5.3.0",
     "@fontsource/ibm-plex-serif": "^5.3.0",
     "@fortawesome/fontawesome-free": "^7.3.1",
+    "@playwright/test": "^1.63.0",
     "@stylexjs/babel-plugin": "^0.19.0",
+    "@stylexjs/eslint-plugin": "^0.19.0",
     "@stylexjs/postcss-plugin": "^0.19.0",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
@@ -80,11 +85,15 @@
     "oxlint-plugin-react-doctor": "^0.9.13",
     "postcss": "^8.5.28",
     "rehype-autolink-headings": "^7.1.0",
+    "rehype-pretty-code": "^0.14.5",
     "rehype-slug": "^6.0.0",
     "remark-gfm": "^4.0.1",
+    "schema-dts": "^2.0.0",
+    "shiki": "^4.4.3",
     "typescript": "^7",
     "vitest": "^5.0.0",
-    "wawoff2": "^2.0.1"
+    "wawoff2": "^2.0.1",
+    "yaml": "^2.9.1"
   },
   "browserslist": [
     "baseline widely available"

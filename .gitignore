@@ -85,3 +85,8 @@ temp/
 *.seed
 
 certificates
+# ---- Obsidian vault import ----
+# NOTE: public/images/vault/ is deliberately NOT ignored. `pnpm content:sync`
+# copies attachments out of the vault, and the imported .mdx references them by
+# URL. Vercel builds from git and has no vault, so these have to be committed as
+# deploy artefacts — the same reason public/pdfs/ is tracked.

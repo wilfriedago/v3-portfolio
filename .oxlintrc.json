@@ -4,7 +4,8 @@
   "plugins": ["react", "react-perf", "typescript", "unicorn", "jsx-a11y", "import", "promise", "oxc", "vitest"],
   "jsPlugins": [
     { "name": "react-doctor", "specifier": "oxlint-plugin-react-doctor" },
-    { "name": "playwright", "specifier": "eslint-plugin-playwright" }
+    { "name": "playwright", "specifier": "eslint-plugin-playwright" },
+    { "name": "stylex", "specifier": "@stylexjs/eslint-plugin" }
   ],
   "categories": {
     "correctness": "error",
@@ -29,7 +30,7 @@
     "no-console": "warn",
     "no-continue": "off",
     "no-debugger": "error",
-    "one-var": "off",
+    "one-var": ["error", "never"],
     "sort-keys": "off",
     "sort-imports": "off",
     "capitalized-comments": "off",
@@ -83,7 +84,7 @@
     "import/no-unassigned-import": "off",
     "import/prefer-default-export": "off",
     "import/consistent-type-specifier-style": ["warn", "prefer-inline"],
-    "import/no-nodejs-modules": ["error", { "allow": ["node:path", "node:fs", "node:url"] }],
+    "import/no-nodejs-modules": ["error", { "allow": ["node:path", "node:fs", "node:fs/promises", "node:url"] }],
 
     // unicorn
     "unicorn/number-literal-case": "off",
@@ -128,9 +129,33 @@
     "react-doctor/no-derived-state-effect": "warn",
 
     // jsx-a11y
-    "jsx-a11y/prefer-tag-over-role": "off"
+    "jsx-a11y/prefer-tag-over-role": "off",
+
+    // stylex — the upstream plugin, hosted by oxlint's JS plugin support
+    "stylex/valid-styles": "error",
+    "stylex/no-unused": "error",
+    "stylex/no-conflicting-props": "error",
+    "stylex/no-legacy-contextual-styles": "error",
+    "stylex/no-lookahead-selectors": "error",
+    "stylex/no-nonstandard-styles": "error",
+    "stylex/valid-shorthands": "error",
+    "stylex/enforce-extension": "error",
+    // Off deliberately: this sorts by StyleX's own property priority and wants
+    // `default` ahead of its conditions, which contradicts the alphabetical
+    // order every style object in this repo is written in. Adopting it would
+    // rewrite all of them to no benefit the compiler does not already give.
+    "stylex/sort-keys": "off"
   },
   "overrides": [
+    {
+      // `valid-styles` keeps an allow-list of CSS properties that lags the
+      // platform: it rejects `animation-timeline` (scroll-driven animations)
+      // and `view-transition-class`, both of which StyleX compiles happily —
+      // the built stylesheet carries them. Scoped off here rather than
+      // downgraded everywhere, so the rule still catches typos elsewhere.
+      "files": ["src/components/organisms/cursor.styles.ts", "src/components/organisms/section.styles.ts"],
+      "rules": { "stylex/valid-styles": "off" }
+    },
     {
       "files": ["src/components/organisms/mdx.tsx"],
       "rules": {

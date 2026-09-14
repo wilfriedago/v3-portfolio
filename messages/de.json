@@ -3,22 +3,21 @@
     "label": "Hauptnavigation",
     "home": "Startseite von {name}",
     "work": "Arbeit",
-    "projects": "Projekte",
-    "writing": "Texte",
+    "notes": "Notizen",
     "about": "Über mich",
     "now": "Jetzt",
     "uses": "Werkzeuge",
+    "contact": "Kontakt",
     "resume": "Lebenslauf",
     "resumeAria": "Lebenslauf (öffnet in neuem Tab)",
-    "allProjects": "Alle Projekte",
-    "live": "Live",
     "language": "Sprache",
+    "lightMode": "Heller Modus",
     "skipToContent": "Zum Inhalt springen"
   },
   "footer": {
     "statementBefore": "Immer bereit, über",
     "statementAccent": "das Handwerk",
-    "statementAfter": "zu sprechen — Systeme, Werkzeuge und sorgfältig gebaute Software.",
+    "statementAfter": "zu sprechen Systeme, Werkzeuge und sorgfältig gebaute Software.",
     "elsewhere": "Anderswo",
     "navigate": "Navigation",
     "builtIn": "© {year} {name} · Gebaut in {location}",
@@ -29,57 +28,49 @@
     "caseStudies": "Fallstudien",
     "openSource": "Open Source & Projekte",
     "publicWork": "Öffentliche Arbeit",
-    "writing": "Texte",
     "notes": "Notizen",
     "now": "Jetzt",
     "focusedOn": "Woran ich gerade arbeite",
     "viewAllWork": "Alle Arbeiten ansehen",
     "viewAllProjects": "Alle Projekte ansehen",
-    "allWriting": "Alle Texte",
+    "allNotes": "Alle Notizen",
     "latest": "Neuestes: {title}"
   },
   "hero": {
-    "roleLine": "Ich baue <strong>Software, die hält</strong> — die Systeme, die Werkzeuge und die Oberflächen darüber.",
+    "roleLine": "Ich baue <strong>Backends, die halten, wenn echtes Geld im Spiel ist</strong> — Core Banking, Domänenmodellierung und die Systeme darum herum.",
     "viewResume": "Lebenslauf ansehen",
     "getInTouch": "Kontakt aufnehmen",
-    "photoPlaceholder": "dein Foto hier",
     "currently": "Aktuell",
-    "currentlyBody": "Ich überarbeite diese Seite und baue Dinge, über die sich zu schreiben lohnt.",
-    "description": "Softwareentwickler. Platzhaltertext — ein bis zwei Sätze darüber, was du baust und was dir wichtig ist."
+    "currentlyBody": "OpenCBS bei BFT Group — eine auf Apache Fineract basierende Core-Banking-Plattform für Mikrofinanzinstitute und Banken.",
+    "description": "Full Stack von Beruf, Backend aus Neigung: Domänenmodellierung, verteilte Architektur und die undankbare Arbeit, Finanzdaten nachvollziehbar zu halten."
   },
   "work": {
-    "title": "Fallstudien",
-    "intro": "Ausgewählte Arbeiten, ausführlich beschrieben: das Problem, die Randbedingungen, der Entwurf und was er tatsächlich bewegt hat.",
-    "description": "Ausgewählte Fallstudien und die Systeme dahinter.",
-    "filterLabel": "Fallstudien nach Technologie filtern",
-    "empty": "Noch keine Fallstudien.",
-    "emptyFiltered": "Keine Fallstudien mit {tech}.",
-    "backToAll": "Alle Arbeiten",
-    "adjacent": "Benachbarte Fallstudien",
-    "readCaseStudy": "Fallstudie lesen",
-    "caseStudy": "Fallstudie"
-  },
-  "projects": {
-    "title": "Open Source & Projekte",
-    "intro": "Nebenprojekte und öffentliche Beiträge außerhalb der Arbeit. Manches sind wiederverwendbare Werkzeuge, anderes Werkbank-Repos zum lauten Denken.",
-    "description": "Nebenprojekte und Open-Source-Beiträge — Werkzeuge, Experimente und öffentliche Arbeit.",
-    "filterKind": "Projekte nach Art filtern",
-    "filterTag": "Projekte nach Schlagwort filtern",
+    "title": "Arbeiten",
+    "intro": "Alles, was ich gebaut habe: die Fallstudien aus der Arbeit und das Open Source darum herum.",
+    "description": "Fallstudien, Nebenprojekte und Open-Source-Beiträge.",
+    "filterKind": "Arbeiten nach Art filtern",
+    "filterTech": "Arbeiten nach Technologie filtern",
     "all": "Alle",
-    "allTags": "Alle Schlagwörter",
+    "allTech": "Alle Technologien",
+    "caseStudies": "Fallstudien",
     "personal": "Persönlich",
     "contribution": "Open Source",
     "featured": "Hervorgehoben",
-    "empty": "Keine Projekte passen zu diesem Filter.",
-    "backToAll": "Alle Projekte",
-    "adjacent": "Benachbarte Projekte",
+    "empty": "Noch nichts hier.",
+    "emptyFiltered": "Nichts passt zu diesem Filter.",
+    "backToAll": "Alle Arbeiten",
+    "adjacent": "Benachbarte Arbeiten",
+    "readCaseStudy": "Fallstudie lesen",
+    "caseStudy": "Fallstudie",
     "viewRepo": "Repository ansehen",
     "viewPr": "PR ansehen",
     "liveDemo": "Live-Demo",
     "picks": "{count, plural, one {# Auswahl} other {# Auswahlen}}",
     "repos": "{count, plural, one {# Repository} other {# Repositories}}",
     "contributions": "{count, plural, one {# Beitrag} other {# Beiträge}}",
+    "studies": "{count, plural, one {# Fallstudie} other {# Fallstudien}}",
     "kind": {
+      "caseStudy": "Fallstudie",
       "personal": "Persönliches Projekt",
       "contribution": "Open-Source-Beitrag"
     },
@@ -92,18 +83,19 @@
       "wip": "In Arbeit"
     }
   },
-  "writing": {
+  "notes": {
     "title": "Notizen",
     "intro": "Arbeitsnotizen zu den Dingen, die eine ordentliche Erklärung verdienen — Systeme, Werkzeuge und die Entscheidungen dahinter.",
     "description": "Lange Notizen über das Bauen von Software. Keine Listicles.",
-    "filterLabel": "Texte nach Schlagwort filtern",
+    "filterLabel": "Notizen nach Schlagwort filtern",
     "all": "Alle",
     "empty": "Noch nichts veröffentlicht.",
     "emptyFiltered": "Keine Beiträge mit #{tag}.",
-    "backToAll": "Alle Texte",
+    "backToAll": "Alle Notizen",
     "adjacent": "Benachbarte Beiträge",
-    "newer": "← Neuer",
-    "older": "Älter →",
+    "onThisPage": "Auf dieser Seite",
+    "newer": "Neuer",
+    "older": "Älter",
     "readTime": "{minutes} Min. Lesezeit"
   },
   "about": {
@@ -113,10 +105,11 @@
     "stack": "Stack",
     "elsewhere": "Anderswo",
     "resume": "Lebenslauf",
-    "body1": "Ein paar Absätze darüber, woran du arbeitest und warum. Welche Probleme dich interessieren, was du geliefert hast, und was man vor einer Zusammenarbeit wissen sollte.",
-    "body2": "Hier ist der Ort, konkret statt beeindruckend zu sein — die Details dessen, was du baust, überzeugen mehr als Adjektive darüber.",
-    "body3Before": "Wenn du etwas Interessantes baust,",
-    "body3Link": "melde dich"
+    "body1": "Computer halten mich schon wach, so lange ich denken kann. Alles begann mit einem Windows XP 32 (x86), P55C, 512 MB RAM und 32 GB Festplatte. Ich war 13 Jahre alt und sofort süchtig. Ich habe Tage und Nächte damit verbracht, dem Computer beizubringen, was ich von ihm wollte. Ich war Gamer, Beatmaker, Grafikdesigner, Hacker, Programmierer und Träumer.",
+    "body2": "Heute verbringe ich die meiste Zeit damit, APIs zu entwerfen und zu entwickeln. Von Beruf bin ich Softwareentwickler, im Grunde aber immer noch der neugierige Junge, der Probleme löst, Grenzen verschiebt und aus nichts etwas macht. Ob eleganter Code, intuitive Oberflächen oder bessere Performance — ich lebe davon, Ideen zum Leben zu bringen und Technik menschlicher zu machen.",
+    "body3Before": "Wenn ich nicht programmiere, erkunde ich neue Produktivitätstools, lese über die neuesten Technologietrends oder höre Podcasts. Musik ist meine zweite Konstante. Für ein gutes Gespräch bin ich immer zu haben — also",
+    "body3Link": "melde dich",
+    "body3After": "wenn du über Technik, Design oder irgendetwas dazwischen sprechen möchtest."
   },
   "now": {
     "title": "Woran ich arbeite",
@@ -129,10 +122,34 @@
     "reading": "Ich lese",
     "outsideWork": "Außerhalb der Arbeit",
     "fullPage": "Vollständige /now-Seite",
-    "buildingBody": "Diese Seite, und die Dinge, die sie einmal beschreiben wird.",
-    "learningBody": "Platzhalter — worin du dich gerade vertiefst.",
-    "readingBody": "Platzhalter — was auf dem Stapel liegt.",
-    "outsideBody": "Platzhalter — was du fernab eines Bildschirms tust."
+    "buildingBody": "OpenCBS bei BFT Group: Kassengeschäfte, Schalterverwaltung und SYSCOHADA-konforme Buchhaltung für den UEMOA-Raum. Diese Seite nebenbei.",
+    "learningBody": "Ein Master in Software Engineering an der ESGIS und der Cloud-Native-Weg nach dem KCNA — verteilte Systeme, DevOps, AWS.",
+    "readingBody": "Derzeit mehr Tech-Trends als Bücher, dazu eine feste Rotation an Podcasts.",
+    "outsideBody": "Musik. Ich habe Beats gebaut, lange bevor ich Software ausgeliefert habe."
+  },
+  "activity": {
+    "coding": "Code",
+    "thisWeek": "{total} diese Woche",
+    "dailyAverage": "{average} pro Tag",
+    "stale": "WakaTime ist noch nicht auf dem aktuellen Stand.",
+    "githubTitle": "Zuletzt auf GitHub",
+    "githubLink": "Alle Aktivität",
+    "commits": "{count, plural, one {# Commit} other {# Commits}}",
+    "kind": {
+      "created": "angelegt:",
+      "forked": "geforkt:",
+      "issue": "Issue eröffnet in",
+      "pullRequest": "ein Pull Request in",
+      "pushed": "gepusht nach",
+      "released": "veröffentlicht:",
+      "starred": "markiert:"
+    },
+    "listening": "Läuft gerade",
+    "music": "Musik",
+    "recentlyPlayed": "Zuletzt gehört",
+    "openTrack": "„{name}“ auf Spotify öffnen",
+    "openArtist": "{name} auf Spotify öffnen",
+    "openAlbum": "Album „{name}“ auf Spotify öffnen"
   },
   "uses": {
     "title": "Was ich benutze",
@@ -140,12 +157,36 @@
     "introAfter": ".",
     "disclaimer": "Nicht gesponsert, keine Affiliate-Links — nur das, was wirklich auf der Maschine läuft."
   },
+  "contact": {
+    "title": "Kontakt",
+    "description": "Schreib mir — das Formular verfasst die Nachricht, deine Mail-App sendet sie.",
+    "intro": "Dieses Formular sendet von sich aus nichts. Es setzt eine Nachricht zusammen, zeigt dir genau, was darin steht, und übergibt sie deiner eigenen Mail-App — sie geht also von deiner Adresse raus und du behältst eine Kopie.",
+    "name": "Dein Name",
+    "email": "Deine E-Mail",
+    "subject": "Betreff",
+    "message": "Nachricht",
+    "errors": {
+      "email": "Das sieht nicht nach einer E-Mail-Adresse aus.",
+      "required": "Dieses Feld ist erforderlich."
+    },
+    "hint": "Reiner Text. Zeilenumbrüche bleiben erhalten.",
+    "compose": "Nachricht zusammenstellen",
+    "reviewTitle": "Es wurde nichts gesendet",
+    "reviewIntro": "Genau damit öffnet sich deine Mail-App. Lies es durch und sende es selbst.",
+    "to": "An",
+    "openMail": "Meine Mail-App öffnen",
+    "copy": "Nachricht kopieren",
+    "copied": "In die Zwischenablage kopiert",
+    "edit": "Zurück zum Formular",
+    "tooLong": "Manche Mail-Apps kürzen lange Links. Bei dieser Länge ist Kopieren der sicherere Weg.",
+    "directBefore": "Oder schreib mir direkt:"
+  },
   "notFound": {
     "eyebrow": "Seite nicht gefunden",
     "title": "Diese Seite existiert nicht.",
     "body": "Sie wurde vielleicht verschoben, oder war nie hier. So oder so: unter dieser Adresse ist nichts.",
     "home": "Zur Startseite",
-    "writing": "Texte durchsehen"
+    "notes": "Notizen durchsehen"
   },
   "error": {
     "eyebrow": "Laufzeitfehler",
@@ -154,6 +195,8 @@
     "fallback": "Etwas Unerwartetes ist passiert."
   },
   "common": {
-    "backToTop": "Nach oben"
+    "backToTop": "Nach oben",
+    "copyCode": "Code kopieren",
+    "copied": "Kopiert"
   }
 }
