@@ -17,8 +17,9 @@ import { PageHeader } from '~/components/organisms/page-header'
 import { routing } from '~/i18n/routing'
 import { type Locale } from '~/i18n/routing'
 import { collectTags, formatDate, getNoteEntries } from '~/lib/content'
+import { pageAlternates } from '~/lib/markdown/discovery'
 import { createListingGraph } from '~/lib/schema'
-import { localizedAlternates, localizedUrl } from '~/lib/seo'
+import { localizedUrl } from '~/lib/seo'
 import { titleTransitionName } from '~/lib/view-transitions'
 import { space } from '~/styles/tokens.stylex'
 
@@ -37,7 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   const path = '/notes'
 
   return {
-    alternates: localizedAlternates(locale, path),
+    alternates: pageAlternates(locale, path),
     description: t('description'),
     openGraph: { description: t('description'), title: t('title'), type: 'website', url: localizedUrl(locale, path) },
     title: t('title')

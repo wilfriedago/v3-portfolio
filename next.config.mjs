@@ -55,8 +55,19 @@ const nextConfig = {
     ]
   },
   rewrites() {
-    // Implement redirect for the locales that are not supported by the app.
-    return []
+    /*
+     * Markdown representations live at `/<page>.md`, which no route segment can
+     * express: `[slug]` would have to match `foo.md` and then be told apart
+     * from the page at `foo`. The suffix is stripped here instead, and one
+     * catch-all handler under `/md/` answers for every page and every locale.
+     *
+     * `beforeFiles` runs ahead of the page tree, so `/works/foo.md` reaches the
+     * handler rather than matching `[locale]/works/[slug]` with a locale of
+     * "works". The i18n proxy has already passed on it — its matcher skips
+     * anything with an extension — so the locale prefix arrives intact for the
+     * handler to read.
+     */
+    return { beforeFiles: [{ destination: '/md/:path', source: String.raw`/:path(.*)\.md` }] }
   }
 }
 

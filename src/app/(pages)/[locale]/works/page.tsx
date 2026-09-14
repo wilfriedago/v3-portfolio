@@ -18,8 +18,9 @@ import { WorkCard } from '~/components/organisms/work-card'
 import { routing } from '~/i18n/routing'
 import { type Locale } from '~/i18n/routing'
 import { type Work, type WorkKind, collectTech, getWorkEntries } from '~/lib/content'
+import { pageAlternates } from '~/lib/markdown/discovery'
 import { createListingGraph } from '~/lib/schema'
-import { localizedAlternates, localizedUrl } from '~/lib/seo'
+import { localizedUrl } from '~/lib/seo'
 import { titleTransitionName } from '~/lib/view-transitions'
 import { media } from '~/styles/media.stylex'
 import { color, font, fontSize, letterSpacing, space } from '~/styles/tokens.stylex'
@@ -99,7 +100,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   const path = '/works'
 
   return {
-    alternates: localizedAlternates(locale, path),
+    alternates: pageAlternates(locale, path),
     description: t('description'),
     openGraph: { description: t('description'), title: t('title'), type: 'website', url: localizedUrl(locale, path) },
     title: t('title')

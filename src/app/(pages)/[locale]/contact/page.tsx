@@ -10,8 +10,9 @@ import { PageHeader } from '~/components/organisms/page-header'
 
 import { routing } from '~/i18n/routing'
 import { type Locale } from '~/i18n/routing'
+import { pageAlternates } from '~/lib/markdown/discovery'
 import { createContactGraph } from '~/lib/schema'
-import { localizedAlternates, localizedUrl } from '~/lib/seo'
+import { localizedUrl } from '~/lib/seo'
 import { layout, section, space } from '~/styles/tokens.stylex'
 
 export function generateStaticParams() {
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   const description = t('description')
 
   return {
-    alternates: localizedAlternates(locale, path),
+    alternates: pageAlternates(locale, path),
     description,
     openGraph: { description, title: t('title'), type: 'website', url: localizedUrl(locale, path) },
     title: t('title')

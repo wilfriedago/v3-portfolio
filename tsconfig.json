@@ -21,7 +21,7 @@
     "noUncheckedIndexedAccess": true,
     /* `node` is listed because naming any type package disables the automatic
        inclusion of the rest, and `process`/`Buffer` are used server-side. */
-    "types": ["node", "vitest/globals"],
+    "types": ["node", "vitest/globals", "webmcp-types"],
     "paths": {
       "~/*": ["./src/*"]
     },

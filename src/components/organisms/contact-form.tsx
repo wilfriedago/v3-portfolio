@@ -14,6 +14,7 @@ import { Field } from '~/components/molecules/field'
 
 import { site } from '~/config/site'
 import { composeMailBody, composeMailText, composeMailtoHref, MAILTO_LIMIT, type MailDraft } from '~/lib/mailto'
+import { useContactFormTool } from '~/lib/webmcp/contact-tool'
 import { icon } from '~/styles/icon'
 import { text } from '~/styles/typography'
 
@@ -37,6 +38,14 @@ export function ContactForm() {
   const [reviewing, setReviewing] = useState(false)
   const [copied, setCopied] = useState(false)
   const reviewRef = useRef<HTMLDivElement>(null)
+  const formRef = useRef<HTMLFormElement>(null)
+
+  /*
+   * Offers an agent the same form, through the same validation. Registers only
+   * where WebMCP exists and only while this component is mounted; in every
+   * other browser it is one property lookup and nothing else.
+   */
+  useContactFormTool(formRef)
 
   useEffect(() => {
     if (reviewing) {
@@ -114,7 +123,7 @@ export function ContactForm() {
   }
 
   return (
-    <Form onFormSubmit={handleSubmit} {...stylex.props(styles.form)}>
+    <Form ref={formRef} onFormSubmit={handleSubmit} {...stylex.props(styles.form)}>
       <div {...stylex.props(styles.row)}>
         <Field name="name" label={t('name')} errors={errors}>
           <Input type="text" autoComplete="name" required defaultValue={draft.name} />

@@ -13,8 +13,9 @@ import { resumeUrl, site, socials } from '~/config/site'
 import { Link } from '~/i18n/navigation'
 import { routing } from '~/i18n/routing'
 import { type Locale } from '~/i18n/routing'
+import { pageAlternates } from '~/lib/markdown/discovery'
 import { createProfileGraph } from '~/lib/schema'
-import { localizedAlternates, localizedUrl } from '~/lib/seo'
+import { localizedUrl } from '~/lib/seo'
 import { icon } from '~/styles/icon'
 import { media } from '~/styles/media.stylex'
 import {
@@ -41,7 +42,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   const description = tHero('description')
 
   return {
-    alternates: localizedAlternates(locale, path),
+    alternates: pageAlternates(locale, path),
     description,
     openGraph: { description, title: t('title'), type: 'profile', url: localizedUrl(locale, path) },
     title: t('title')
@@ -173,11 +174,18 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
           <dt {...stylex.props(styles.label)}>{t('resume')}</dt>
           <dd {...stylex.props(styles.value)}>
+            {/*
+              The name has to start with the filename the link actually shows.
+              An `aria-label` of "Resume PDF" over visible text reading
+              "RESUME_WILFRIED_AGO.pdf" is two different names for one link —
+              the case WCAG 2.5.3 exists for, and the reason someone using
+              voice control could not ask for it by what they can see.
+            */}
             <Link
               href={resumeUrl(locale)}
               target="_blank"
               rel="noreferrer"
-              aria-label="Resume PDF (opens in new tab)"
+              aria-label={`${resumeUrl(locale).split('/').pop()} — resume PDF (opens in new tab)`}
               {...stylex.props(styles.link)}
             >
               {resumeUrl(locale).split('/').pop()}{' '}

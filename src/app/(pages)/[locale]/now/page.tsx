@@ -14,8 +14,9 @@ import { PageHeader } from '~/components/organisms/page-header'
 import { NOW_DATE, site } from '~/config/site'
 import { routing } from '~/i18n/routing'
 import { type Locale } from '~/i18n/routing'
+import { pageAlternates } from '~/lib/markdown/discovery'
 import { createSimplePageGraph } from '~/lib/schema'
-import { localizedAlternates, localizedUrl } from '~/lib/seo'
+import { localizedUrl } from '~/lib/seo'
 import { isSpotifyConfigured } from '~/lib/spotify'
 import { media } from '~/styles/media.stylex'
 import { color, font, fontSize, letterSpacing, lineHeight, motion, space } from '~/styles/tokens.stylex'
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: L
   const path = '/now'
 
   return {
-    alternates: localizedAlternates(locale, path),
+    alternates: pageAlternates(locale, path),
     description: DESCRIPTION,
     openGraph: { description: DESCRIPTION, title: t('now'), type: 'website', url: localizedUrl(locale, path) },
     title: t('now')

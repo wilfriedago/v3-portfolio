@@ -20,8 +20,9 @@ import { Mdx } from '~/components/organisms/mdx'
 import { site } from '~/config/site'
 import { type Locale } from '~/i18n/routing'
 import { formatDate, getAdjacent, getNote, getNoteEntries, localesFor, slugParams } from '~/lib/content'
+import { pageAlternates } from '~/lib/markdown/discovery'
 import { createNoteGraph } from '~/lib/schema'
-import { localizedAlternates, localizedUrl } from '~/lib/seo'
+import { localizedUrl } from '~/lib/seo'
 import { titleTransitionName } from '~/lib/view-transitions'
 import { icon } from '~/styles/icon'
 import { color, font, fontSize, motion, space } from '~/styles/tokens.stylex'
@@ -66,7 +67,7 @@ export async function generateMetadata({ params }: { params: Promise<NextPagePar
   return {
     title: entry.title,
     description: entry.excerpt,
-    alternates: localizedAlternates(locale, entry.permalink, translated),
+    alternates: pageAlternates(locale, entry.permalink, translated),
     openGraph: {
       authors: [site.name],
       description: entry.excerpt,

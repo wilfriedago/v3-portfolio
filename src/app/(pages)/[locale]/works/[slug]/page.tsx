@@ -21,8 +21,9 @@ import { Mdx } from '~/components/organisms/mdx'
 import { site } from '~/config/site'
 import { type Locale } from '~/i18n/routing'
 import { getAdjacent, getWork, getWorkEntries, localesFor, slugParams, yearOf } from '~/lib/content'
+import { pageAlternates } from '~/lib/markdown/discovery'
 import { createWorkGraph } from '~/lib/schema'
-import { localizedAlternates, localizedUrl } from '~/lib/seo'
+import { localizedUrl } from '~/lib/seo'
 import { titleTransitionName } from '~/lib/view-transitions'
 import { kindMessageKey } from '~/lib/work'
 import { icon } from '~/styles/icon'
@@ -67,7 +68,7 @@ export async function generateMetadata({
 
   const translated = localesFor('works', slug)
   return {
-    alternates: localizedAlternates(locale, entry.permalink, translated),
+    alternates: pageAlternates(locale, entry.permalink, translated),
     description: entry.description,
     openGraph: {
       authors: [site.name],

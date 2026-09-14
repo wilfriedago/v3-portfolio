@@ -60,6 +60,16 @@ const shared = {
   draft: s.boolean().default(false),
   featured: s.boolean().default(false),
   order: s.number().optional(),
+  /**
+   * The body exactly as written, before MDX compilation.
+   *
+   * `code` is the same prose compiled to a React component, which is the one
+   * form that cannot be turned back into text. The Markdown representations
+   * under `/*.md` serve this instead, so the agent-readable copy of an entry
+   * and the rendered page are the same words from the same file rather than
+   * two documents that have to be kept in step by hand.
+   */
+  raw: s.raw(),
   title: s.string().max(120)
 }
 const notes = defineCollection({

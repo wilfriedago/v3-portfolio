@@ -1,6 +1,6 @@
 import { type Graph, type ItemListLeaf, type ListItemLeaf } from 'schema-dts'
 
-import { site } from '~/config/site'
+import { resumeUrl, site } from '~/config/site'
 import { type Locale } from '~/i18n/routing'
 import { type Note, type Work } from '~/lib/content'
 import { createArticleSchema, createCaseStudySchema } from '~/lib/schema/article'
@@ -67,9 +67,23 @@ export function createHomeGraph(locale: Locale, copy: PageCopy): Graph {
   return createGraph(createPageSchema({ about: [PERSON_ID], locale, path: '', ...copy }))
 }
 
-/** `/about`: the one page whose subject is the person himself. */
+/**
+ * `/about`: the one page whose subject is the person himself.
+ *
+ * It carries the resume as a `significantLink`, which is where a consumer
+ * looking for the CV finds it. The URL is the locale's own PDF, the same one
+ * the page links and `/llms.txt` names.
+ */
 export function createProfileGraph(locale: Locale, copy: PageCopy): Graph {
-  return createGraph(createProfilePageSchema({ locale, mainEntity: PERSON_ID, path: '/about', ...copy }))
+  return createGraph(
+    createProfilePageSchema({
+      locale,
+      mainEntity: PERSON_ID,
+      path: '/about',
+      significantLink: [`${site.origin}${resumeUrl(locale)}`],
+      ...copy
+    })
+  )
 }
 
 /** `/now` and `/uses`: pages that describe the person without being a profile. */

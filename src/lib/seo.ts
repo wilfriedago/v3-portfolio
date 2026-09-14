@@ -46,3 +46,22 @@ export function localizedAlternates(locale: Locale, path = '', availableLocales:
 
   return { canonical: localizedUrl(locale, path), languages }
 }
+
+/**
+ * The Markdown representation of a page, as `<canonical>.md`.
+ *
+ * llms.txt v2 allows either `page.md` or `page.html.md`; this site has no
+ * extensions on its routes, so the first form is the only one that reads
+ * naturally. Built from `canonicalUrl` so a representation can never be
+ * advertised at a URL that disagrees with the page's own canonical — the
+ * `rel="alternate"` link and the entry in `/llms.txt` are the same string.
+ *
+ * The home page has no Markdown representation: `/llms.txt` is the orientation
+ * document for the site as a whole, which is what a home page would have been.
+ */
+export function markdownUrl(locale: Locale, path: string): string {
+  return `${canonicalUrl(locale, path)}.md`
+}
+
+/** Where `rel="describedby"` points, for every page on the site. */
+export const LLMS_TXT_URL = `${site.origin}/llms.txt`

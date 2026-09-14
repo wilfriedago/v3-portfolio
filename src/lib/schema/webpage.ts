@@ -16,6 +16,17 @@ export interface PageDescriptor {
   breadcrumb?: string
   /** `@id`s of entities the page discusses without being solely about them. */
   about?: readonly string[]
+  /**
+   * Absolute URLs of the page's most important outbound links.
+   *
+   * Used for exactly one thing: pointing `/about` at the resume PDF. Schema.org
+   * has no `Person.resume`, and inventing one would put a property in the graph
+   * that no consumer understands; `significantLink` is the vocabulary's own way
+   * to say "this is the link on this page that matters", which is true of the
+   * resume and is what makes the download findable without a human reading the
+   * page first.
+   */
+  significantLink?: readonly string[]
 }
 
 /**
@@ -35,7 +46,8 @@ function pageProperties(page: PageDescriptor) {
     ...(page.description && { description: page.description }),
     ...(page.breadcrumb && { breadcrumb: ref(page.breadcrumb) }),
     ...(page.mainEntity && { mainEntity: ref(page.mainEntity) }),
-    ...(page.about && page.about.length > 0 && { about: page.about.map(ref) })
+    ...(page.about && page.about.length > 0 && { about: page.about.map(ref) }),
+    ...(page.significantLink && page.significantLink.length > 0 && { significantLink: [...page.significantLink] })
   }
 }
 
