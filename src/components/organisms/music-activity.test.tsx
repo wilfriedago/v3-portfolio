@@ -121,3 +121,72 @@ describe('MusicActivity', () => {
     expect(screen.queryByText(t.listening)).not.toBeInTheDocument()
   })
 })
+
+/**
+ * The three states this component has, which used to be two.
+ *
+ * "Waiting for the first response" and "there is nothing to show" rendered the
+ * same `null`, so the block appeared out of nowhere once Spotify answered and
+ * pushed everything below it down the page. They are distinct now, and the
+ * distinction is what these check — including the case that would bring the
+ * shimmer back forever if it were got wrong.
+ */
+describe('MusicActivity while loading', () => {
+  /** A fetch that never settles, which is the state the skeleton exists for. */
+  function renderPending() {
+    vi.stubGlobal('fetch', vi.fn<typeof fetch>().mockReturnValue(new Promise(() => {}) as never))
+    return render(
+      <NextIntlClientProvider locale="en" messages={en}>
+        <MusicActivity />
+      </NextIntlClientProvider>
+    )
+  }
+
+  it('shows a placeholder rather than an empty gap', () => {
+    const { container } = renderPending()
+
+    expect(container).not.toBeEmptyDOMElement()
+    expect(container.querySelector('[aria-busy="true"]')).toBeInTheDocument()
+  })
+
+  it('hides the placeholder from assistive technology, having nothing to say', () => {
+    const { container } = renderPending()
+
+    // The captions inside are real words; announcing them before they are true
+    // would promise a track that may never arrive.
+    expect(container.firstElementChild).toHaveAttribute('aria-hidden', 'true')
+    expect(screen.queryByRole('link')).not.toBeInTheDocument()
+  })
+
+  it('stands in for the rows it is about to show', () => {
+    const { container } = renderPending()
+
+    // One now-playing block plus the recent rows, so the box is the right size
+    // before the data decides what goes in it.
+    expect(container.querySelectorAll('li')).toHaveLength(3)
+  })
+
+  it('gives way to the content once it arrives', async () => {
+    const { container } = renderWith({ playing: PLAYING, recent: [] })
+
+    expect(await screen.findByText('Track 0')).toBeInTheDocument()
+    expect(container.querySelector('[aria-busy="true"]')).not.toBeInTheDocument()
+  })
+
+  it('gets out of the way when the request fails, rather than shimmering forever', async () => {
+    vi.stubGlobal('fetch', vi.fn<typeof fetch>().mockRejectedValue(new Error('offline')))
+    const { container } = render(
+      <NextIntlClientProvider locale="en" messages={en}>
+        <MusicActivity />
+      </NextIntlClientProvider>
+    )
+
+    await waitFor(() => expect(container).toBeEmptyDOMElement())
+  })
+
+  it('gets out of the way when the response carries nothing', async () => {
+    const { container } = renderWith({ playing: null, recent: [] })
+
+    await waitFor(() => expect(container).toBeEmptyDOMElement())
+  })
+})

@@ -67,8 +67,61 @@ const styles = stylex.create({
     transitionProperty: 'color',
     transitionTimingFunction: motion.ease
   },
+  /*
+   * A pointer target has to be at least 24px in each direction. These links are
+   * small by design — a track title at 14px, an artist at 12px — so the box is
+   * grown around the text rather than the text being made bigger: the widget
+   * looks the same and the tap area clears WCAG 2.5.8.
+   *
+   * Applied separately from `link` because `title` sets `display: block` for
+   * its ellipsis and is merged before it; a `display` on `link` would win and
+   * take the truncation with it.
+   */
+  inlineTarget: {
+    alignItems: 'center',
+    display: 'inline-flex',
+    minHeight: '24px'
+  },
   list: { display: 'grid', gap: space.x3, listStyle: 'none', margin: 0, padding: 0 },
   /** The one thing on the page that says "right now". */
+  /*
+   * The placeholder shown while the first response is in flight.
+   *
+   * The sizing is not guessed. Each placeholder line reuses the very style the
+   * text it stands in for uses — `title`, `titleLarge`, `artist` — and holds a
+   * non-breaking space, so its line box is the real line box by construction
+   * rather than by a pixel figure that drifts the next time a font size moves.
+   * The visible bar is positioned out of flow inside it and therefore adds no
+   * height at all. Loading and loaded measure the same, which is the only thing
+   * a skeleton is actually for: this block sits far enough down `/now` to shove
+   * the page under someone mid-read if it changed size.
+   *
+   * The shimmer is one opacity animation. `global.css` already flattens every
+   * animation under `prefers-reduced-motion`, so there is no second query here.
+   */
+  placeholder: {
+    animationDuration: '1.6s',
+    animationIterationCount: 'infinite',
+    animationName: stylex.keyframes({ '50%': { opacity: 0.45 } }),
+    animationTimingFunction: motion.ease
+  },
+  /** Carries a real line box, with its text made invisible. */
+  skeletonSlot: {
+    color: 'transparent',
+    position: 'relative',
+    userSelect: 'none'
+  },
+  /** The bar itself: out of flow, so the slot's height is untouched. */
+  skeletonBar: {
+    backgroundColor: color.surfaceOverlay,
+    borderRadius: radius.sm,
+    insetBlock: '28%',
+    insetInlineStart: 0,
+    position: 'absolute'
+  },
+  skeletonBarWide: { width: '74%' },
+  skeletonBarMedium: { width: '62%' },
+  skeletonBarNarrow: { width: '38%' },
   pulse: {
     animationDuration: '2s',
     animationIterationCount: 'infinite',
@@ -98,10 +151,13 @@ const styles = stylex.create({
    * which is already a block.
    */
   title: {
+    alignItems: 'center',
     color: color.fg,
     display: 'block',
     fontSize: fontSize.sm,
     margin: 0,
+    // See `inlineTarget`: the same 24px floor, kept compatible with the ellipsis.
+    minHeight: '24px',
     maxWidth: '100%',
     overflow: 'hidden',
     textOverflow: 'ellipsis',
