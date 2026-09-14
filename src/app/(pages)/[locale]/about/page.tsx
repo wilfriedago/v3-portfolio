@@ -5,6 +5,7 @@ import { ArrowUpRightIcon } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 
 import { Container } from '~/components/atoms/container'
+import { JsonLd } from '~/components/atoms/json-ld'
 import { GithubActivity } from '~/components/organisms/github-activity'
 import { PageHeader } from '~/components/organisms/page-header'
 
@@ -12,6 +13,7 @@ import { resumeUrl, site, socials } from '~/config/site'
 import { Link } from '~/i18n/navigation'
 import { routing } from '~/i18n/routing'
 import { type Locale } from '~/i18n/routing'
+import { createProfileGraph } from '~/lib/schema'
 import { localizedAlternates, localizedUrl } from '~/lib/seo'
 import { icon } from '~/styles/icon'
 import { media } from '~/styles/media.stylex'
@@ -75,6 +77,9 @@ const styles = stylex.create({
   },
   link: {
     color: { ':hover': color.accentHover, default: color.accent },
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: space.x1,
     textDecorationLine: 'underline',
     textUnderlineOffset: '3px',
     transitionDuration: motion.fast,
@@ -108,21 +113,10 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   const t = await getTranslations({ locale, namespace: 'about' })
   const tHero = await getTranslations({ locale, namespace: 'hero' })
   const tActivity = await getTranslations({ locale, namespace: 'activity' })
-  // Marks the site owner as a Person for search engines and knowledge panels.
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    address: { '@type': 'PostalAddress', addressLocality: site.location },
-    email: site.email,
-    jobTitle: site.role,
-    name: site.name,
-    sameAs: socials.filter((s) => !s.href.startsWith('mailto:')).map((s) => s.href),
-    url: site.origin
-  }
 
   return (
     <section aria-labelledby="about-title" {...stylex.props(styles.page)}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd graph={createProfileGraph(locale, { description: tHero('description'), name: t('title') })} />
       <Container>
         <PageHeader
           eyebrow={t('title')}
@@ -179,7 +173,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
 
           <dt {...stylex.props(styles.label)}>{t('resume')}</dt>
           <dd {...stylex.props(styles.value)}>
-            <a
+            <Link
               href={resumeUrl(locale)}
               target="_blank"
               rel="noreferrer"

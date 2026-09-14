@@ -11,6 +11,20 @@ export function localizedUrl(locale: string, path = ''): string {
 }
 
 /**
+ * The absolute URL a page advertises as its own, exactly as Next writes it.
+ *
+ * `trailingSlash` is off, so Next normalises the site root's canonical and
+ * `og:url` from `https://host/` to `https://host`. Structured data has to say
+ * the same thing: a `WebPage` whose `url` carries a slash the `<link rel=
+ * "canonical">` does not is two URLs for one page, which is the exact ambiguity
+ * a canonical exists to remove.
+ */
+export function canonicalUrl(locale: Locale, path = ''): string {
+  const url = localizedUrl(locale, path)
+  return url.endsWith('/') ? url.slice(0, -1) : url
+}
+
+/**
  * Canonical and `hreflang` alternates for one page.
  *
  * Both are absolute: a relative canonical would be resolved against

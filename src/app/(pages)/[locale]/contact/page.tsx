@@ -4,11 +4,13 @@ import * as stylex from '@stylexjs/stylex'
 import { getTranslations } from 'next-intl/server'
 
 import { Container } from '~/components/atoms/container'
+import { JsonLd } from '~/components/atoms/json-ld'
 import { ContactForm } from '~/components/organisms/contact-form'
 import { PageHeader } from '~/components/organisms/page-header'
 
 import { routing } from '~/i18n/routing'
 import { type Locale } from '~/i18n/routing'
+import { createContactGraph } from '~/lib/schema'
 import { localizedAlternates, localizedUrl } from '~/lib/seo'
 import { layout, section, space } from '~/styles/tokens.stylex'
 
@@ -48,6 +50,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
 
   return (
     <section aria-labelledby="contact-title" {...stylex.props(styles.page)}>
+      <JsonLd graph={createContactGraph(locale, { description: t('description'), name: t('title') })} />
       <Container>
         <PageHeader eyebrow={tNav('contact')} title={t('title')} titleId="contact-title" intro={t('intro')} />
 

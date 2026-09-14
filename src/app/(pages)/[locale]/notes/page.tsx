@@ -7,6 +7,7 @@ import { getTranslations } from 'next-intl/server'
 
 import { Container } from '~/components/atoms/container'
 import { EmptyState } from '~/components/atoms/empty-state'
+import { JsonLd } from '~/components/atoms/json-ld'
 import { PageTransition } from '~/components/atoms/page-transition'
 import { FilterBar } from '~/components/molecules/filter-bar'
 import { type FilterOption } from '~/components/molecules/filter-bar'
@@ -16,6 +17,7 @@ import { PageHeader } from '~/components/organisms/page-header'
 import { routing } from '~/i18n/routing'
 import { type Locale } from '~/i18n/routing'
 import { collectTags, formatDate, getNoteEntries } from '~/lib/content'
+import { createListingGraph } from '~/lib/schema'
 import { localizedAlternates, localizedUrl } from '~/lib/seo'
 import { titleTransitionName } from '~/lib/view-transitions'
 import { space } from '~/styles/tokens.stylex'
@@ -69,6 +71,15 @@ export default async function NoteIndexPage({
   return (
     <PageTransition>
       <section aria-labelledby="notes-index-title" {...stylex.props(styles.page)}>
+        {/* The unfiltered collection: a filtered view canonicalises to this page. */}
+        <JsonLd
+          graph={createListingGraph(
+            locale,
+            '/notes',
+            { description: t('description'), name: t('title') },
+            all.map((entry) => ({ name: entry.title, path: entry.permalink }))
+          )}
+        />
         <Container>
           <PageHeader eyebrow={tNav('notes')} title={t('title')} titleId="notes-index-title" intro={t('intro')}>
             <FilterBar label={t('filterLabel')} options={filters} />

@@ -6,6 +6,7 @@ import { ArrowUpRightIcon } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 
 import { Container } from '~/components/atoms/container'
+import { JsonLd } from '~/components/atoms/json-ld'
 import { PageTransition } from '~/components/atoms/page-transition'
 import { Prose } from '~/components/atoms/prose'
 import { ReadingProgress } from '~/components/atoms/reading-progress'
@@ -19,13 +20,13 @@ import { Mdx } from '~/components/organisms/mdx'
 import { site } from '~/config/site'
 import { type Locale } from '~/i18n/routing'
 import { formatDate, getAdjacent, getNote, getNoteEntries, localesFor, slugParams } from '~/lib/content'
+import { createNoteGraph } from '~/lib/schema'
 import { localizedAlternates, localizedUrl } from '~/lib/seo'
 import { titleTransitionName } from '~/lib/view-transitions'
 import { icon } from '~/styles/icon'
 import { color, font, fontSize, motion, space } from '~/styles/tokens.stylex'
 
 const styles = stylex.create({
-  /** Anchors the absolutely positioned table of contents. */
   column: {
     position: 'relative'
   },
@@ -43,16 +44,16 @@ const styles = stylex.create({
   page: { paddingBlock: space.x16 }
 })
 
-/** Runs once per locale; returns only the slugs that exist in that language. */
 export function generateStaticParams({ params }: { params: { locale: Locale } }) {
   return slugParams('notes', params.locale)
 }
 
-export async function generateMetadata({
-  params
-}: {
-  params: Promise<{ locale: Locale; slug: string }>
-}): Promise<Metadata> {
+export interface NextPageParams {
+  locale: Locale
+  slug: string
+}
+
+export async function generateMetadata({ params }: { params: Promise<NextPageParams> }): Promise<Metadata> {
   const { locale, slug } = await params
   const entry = getNote(locale, slug)
   if (!entry) {
@@ -60,11 +61,12 @@ export async function generateMetadata({
   }
 
   const url = localizedUrl(locale, entry.permalink)
-  // Only advertise the languages this post has actually been translated into.
   const translated = localesFor('notes', slug)
+
   return {
-    alternates: localizedAlternates(locale, entry.permalink, translated),
+    title: entry.title,
     description: entry.excerpt,
+    alternates: localizedAlternates(locale, entry.permalink, translated),
     openGraph: {
       authors: [site.name],
       description: entry.excerpt,
@@ -74,13 +76,17 @@ export async function generateMetadata({
       type: 'article',
       url
     },
-    title: entry.title,
-    twitter: { card: 'summary_large_image', description: entry.excerpt, title: entry.title }
+    twitter: {
+      card: 'summary_large_image',
+      description: entry.excerpt,
+      title: entry.title
+    }
   }
 }
 
-export default async function NoteDetailPage({ params }: { params: Promise<{ locale: Locale; slug: string }> }) {
+export default async function NoteDetailPage({ params }: { params: Promise<NextPageParams> }) {
   const { locale, slug } = await params
+
   const entry = getNote(locale, slug)
   if (!entry) {
     notFound()
@@ -93,29 +99,13 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ loc
     entry.pypiUrl ? { href: entry.pypiUrl, label: 'PyPI' } : null,
     entry.repo ? { href: entry.repo, label: 'GitHub' } : null
   ].filter((item) => item !== null)
-  // Tells Google this is an article, who wrote it and when the structured
-  // data that plain meta tags cannot express.
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
-    author: { '@type': 'Person', name: site.name, url: site.origin },
-    dateModified: entry.date,
-    datePublished: entry.date,
-    description: entry.excerpt,
-    headline: entry.title,
-    inLanguage: locale,
-    keywords: entry.tags.join(', '),
-    mainEntityOfPage: `${site.origin}${entry.permalink}`,
-    wordCount: entry.metadata.wordCount
-  }
 
   return (
     <PageTransition>
       <article {...stylex.props(styles.page)}>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <JsonLd graph={createNoteGraph(locale, entry, { name: t('title'), path: '/notes' })} />
         <ReadingProgress />
-        {/* Narrow: header and prose share one reading column. The contents sit
-            in the gutter beside it, and fold into the flow when there is none. */}
+
         <Container narrow style={styles.column}>
           <TableOfContents entries={entry.toc} />
 
