@@ -157,6 +157,13 @@
       "rules": { "stylex/valid-styles": "off" }
     },
     {
+      // Build scripts, run by node and never bundled for a browser. The rule
+      // exists to keep node builtins out of shipped code, which is not what
+      // these are.
+      "files": ["scripts/**"],
+      "rules": { "import/no-nodejs-modules": "off" }
+    },
+    {
       "files": ["src/components/organisms/mdx.tsx"],
       "rules": {
         "no-new-func": "off",
