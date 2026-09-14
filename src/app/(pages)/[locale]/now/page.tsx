@@ -6,13 +6,17 @@ import * as stylex from '@stylexjs/stylex'
 import { getTranslations } from 'next-intl/server'
 
 import { Container } from '~/components/atoms/container'
+import { JsonLd } from '~/components/atoms/json-ld'
 import { CodingActivity } from '~/components/organisms/coding-activity'
+import { MusicActivity } from '~/components/organisms/music-activity'
 import { PageHeader } from '~/components/organisms/page-header'
 
 import { NOW_DATE, site } from '~/config/site'
 import { routing } from '~/i18n/routing'
 import { type Locale } from '~/i18n/routing'
+import { createSimplePageGraph } from '~/lib/schema'
 import { localizedAlternates, localizedUrl } from '~/lib/seo'
+import { isSpotifyConfigured } from '~/lib/spotify'
 import { media } from '~/styles/media.stylex'
 import { color, font, fontSize, letterSpacing, lineHeight, motion, space } from '~/styles/tokens.stylex'
 
@@ -64,6 +68,27 @@ const styles = stylex.create({
     transitionTimingFunction: motion.ease
   },
   list: { display: 'grid', gap: 0 },
+  /**
+   * The measured rows, side by side.
+   *
+   * The prose rows above read as label-then-answer across the page, which is
+   * why they keep the 160px gutter. These two are not answers to a question —
+   * they are two live readouts — so they sit as a pair of columns with their
+   * labels on top, and collapse to one column before the cards inside them
+   * would have to.
+   */
+  measured: {
+    borderTopColor: color.border,
+    borderTopStyle: 'solid',
+    borderTopWidth: '1px',
+    display: 'grid',
+    gap: { default: space.x10, [media.md]: space.x8 },
+    gridTemplateColumns: { default: '1fr 1fr', [media.md]: '1fr' },
+    paddingBlock: space.x8
+  },
+  measuredBlock: { alignContent: 'start', display: 'grid', gap: space.x5 },
+  /** One readout on its own has no pair to balance against. */
+  measuredSingle: { gridTemplateColumns: '1fr' },
   page: { paddingBlock: space.x20 }
 })
 
@@ -76,16 +101,19 @@ export default async function NowPage({ params }: { params: Promise<{ locale: Lo
     { label: t('building'), value: <p>{t('buildingBody')}</p> },
     { label: t('learning'), value: <p>{t('learningBody')}</p> },
     { label: t('reading'), value: <p>{t('readingBody')}</p> },
-    { label: t('outsideWork'), value: <p>{t('outsideBody')}</p> },
-    /*
-     * Measured rather than written: this row is the only one on the page that
-     * cannot go stale. It disappears entirely when WakaTime has nothing to say.
-     */
-    { label: tActivity('coding'), value: <CodingActivity /> }
+    { label: t('outsideWork'), value: <p>{t('outsideBody')}</p> }
   ]
+
+  /*
+   * Music is omitted outright when no credentials are configured, so an
+   * unconfigured deploy shows no labelled gap — and coding then has the band to
+   * itself rather than sitting in half of it.
+   */
+  const hasMusic = isSpotifyConfigured()
 
   return (
     <section aria-labelledby="now-title" {...stylex.props(styles.page)}>
+      <JsonLd graph={createSimplePageGraph(locale, '/now', { description: DESCRIPTION, name: t('title') })} />
       <Container>
         <PageHeader
           eyebrow={tNav('now')}
@@ -111,6 +139,19 @@ export default async function NowPage({ params }: { params: Promise<{ locale: Lo
               <div {...stylex.props(styles.body)}>{entry.value}</div>
             </div>
           ))}
+
+          <div {...stylex.props(styles.measured, !hasMusic && styles.measuredSingle)}>
+            <div {...stylex.props(styles.measuredBlock)}>
+              <p {...stylex.props(styles.label)}>{tActivity('coding')}</p>
+              <CodingActivity />
+            </div>
+            {hasMusic && (
+              <div {...stylex.props(styles.measuredBlock)}>
+                <p {...stylex.props(styles.label)}>{tActivity('music')}</p>
+                <MusicActivity />
+              </div>
+            )}
+          </div>
         </div>
 
         <p {...stylex.props(styles.footer)}>{t('lastUpdated', { date: NOW_DATE.split(' · ')[0] ?? '' })}</p>
