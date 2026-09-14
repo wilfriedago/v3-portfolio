@@ -1,21 +1,12 @@
 import { describe, expect, it } from 'vitest'
 
 import { routing } from '~/i18n/routing'
-import {
-  collectTags,
-  getAdjacent,
-  getProjectEntries,
-  getWorkEntries,
-  getNoteEntries,
-  localesFor,
-  slugParams
-} from '~/lib/content'
+import { collectTags, getAdjacent, getWorkEntries, getNoteEntries, localesFor, slugParams } from '~/lib/content'
 
 describe('content layer', () => {
   it.each(routing.locales)('exposes entries for %s', (locale) => {
     expect(getNoteEntries(locale).length).toBeGreaterThan(0)
     expect(getWorkEntries(locale).length).toBeGreaterThan(0)
-    expect(getProjectEntries(locale).length).toBeGreaterThan(0)
   })
 
   it.each(routing.locales)('only returns %s entries for that locale', (locale) => {
@@ -36,8 +27,8 @@ describe('content layer', () => {
   })
 
   it('titles differ between locales, proving content is not shared', () => {
-    const en = getNoteEntries('en')[0],
-      fr = getNoteEntries('fr')[0]
+    const en = getNoteEntries('en')[0]
+    const fr = getNoteEntries('fr')[0]
     expect(en?.slug).toBe(fr?.slug)
     expect(en?.title).not.toBe(fr?.title)
   })

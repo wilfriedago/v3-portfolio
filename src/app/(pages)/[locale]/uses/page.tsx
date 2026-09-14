@@ -5,11 +5,13 @@ import { ArrowUpRightIcon } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 
 import { Container } from '~/components/atoms/container'
+import { JsonLd } from '~/components/atoms/json-ld'
 import { PageHeader } from '~/components/organisms/page-header'
 
 import { site } from '~/config/site'
 import { routing } from '~/i18n/routing'
 import { type Locale } from '~/i18n/routing'
+import { createSimplePageGraph } from '~/lib/schema'
 import { localizedAlternates, localizedUrl } from '~/lib/seo'
 import { icon } from '~/styles/icon'
 import { media } from '~/styles/media.stylex'
@@ -22,9 +24,9 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  const { locale } = await params,
-    t = await getTranslations({ locale, namespace: 'uses' }),
-    path = '/uses'
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'uses' })
+  const path = '/uses'
 
   return {
     alternates: localizedAlternates(locale, path),
@@ -142,11 +144,12 @@ const groups: { title: string; items: UsesItem[] }[] = [
  * opinionated — the note on each entry matters more than the entry itself.
  */
 export default async function UsesPage({ params }: { params: Promise<{ locale: Locale }> }) {
-  const { locale } = await params,
-    t = await getTranslations({ locale, namespace: 'uses' })
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'uses' })
 
   return (
     <section aria-labelledby="uses-title" {...stylex.props(styles.page)}>
+      <JsonLd graph={createSimplePageGraph(locale, '/uses', { description: DESCRIPTION, name: t('title') })} />
       <Container>
         <PageHeader
           eyebrow={t('title')}

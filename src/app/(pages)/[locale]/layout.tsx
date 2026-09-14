@@ -2,6 +2,7 @@ import '~/styles/app.css'
 
 import { type Metadata, type Viewport } from 'next'
 import { notFound } from 'next/navigation'
+import Script from 'next/script'
 
 import * as stylex from '@stylexjs/stylex'
 import { Analytics } from '@vercel/analytics/next'
@@ -17,33 +18,15 @@ import { Nav } from '~/components/organisms/nav'
 
 import { site } from '~/config/site'
 import { localeTags, routing } from '~/i18n/routing'
-import { type Locale } from '~/i18n/routing'
-import { getLiveProjects } from '~/lib/content'
 import { localizedAlternates, localizedUrl } from '~/lib/seo'
 import { THEME_INIT_SCRIPT } from '~/lib/theme'
 import { fontVariables } from '~/styles/fonts'
-import { color, font, fontSize, layout, motion, radius, space } from '~/styles/tokens.stylex'
+import { layout } from '~/styles/tokens.stylex'
 
 const styles = stylex.create({
   main: {
     paddingTop: layout.navHeight,
     position: 'relative'
-  },
-  skipLink: {
-    backgroundColor: color.accent,
-    borderRadius: radius.sm,
-    color: color.fgOnAccent,
-    fontFamily: font.mono,
-    fontSize: fontSize.xs,
-    left: space.x4,
-    paddingBlock: space.x3,
-    paddingInline: space.x4,
-    position: 'fixed',
-    top: { ':focus': space.x4, default: '-100px' },
-    transitionDuration: motion.base,
-    transitionProperty: 'top',
-    transitionTimingFunction: motion.ease,
-    zIndex: 1000
   }
 })
 
@@ -63,7 +46,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     alternates: {
       ...localizedAlternates(locale),
-      types: { 'application/rss+xml': '/feed' }
+      types: { 'application/rss+xml': '/feed.xml' }
     },
     applicationName: site.name,
     authors: [{ name: site.name, url: site.origin }],
@@ -111,21 +94,21 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
     notFound()
   }
 
-  const liveProjects = getLiveProjects(locale as Locale).map(({ slug, title, liveUrl }) => ({
-    liveUrl,
-    slug,
-    title
-  }))
-
   return (
     <html lang={locale} className={fontVariables} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
-        {/* First thing in the document: sets the palette before anything paints. */}
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <Script
+          id="theme-init"
+          strategy="beforeInteractive"
+          type={typeof document === 'undefined' ? 'text/javascript' : 'text/plain'}
+          suppressHydrationWarning
+        >
+          {THEME_INIT_SCRIPT}
+        </Script>
         <NextIntlClientProvider>
           <SkipLink />
           <Cursor />
-          <Nav liveProjects={liveProjects} />
+          <Nav />
           <main id="main-content" {...stylex.props(styles.main)}>
             {children}
           </main>

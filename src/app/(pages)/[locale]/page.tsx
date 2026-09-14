@@ -2,6 +2,7 @@ import * as stylex from '@stylexjs/stylex'
 import { ArrowRightIcon } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 
+import { JsonLd } from '~/components/atoms/json-ld'
 import { PageTransition } from '~/components/atoms/page-transition'
 import { NoteItem } from '~/components/molecules/note-item'
 import { Hero } from '~/components/organisms/hero'
@@ -10,11 +11,12 @@ import { ProjectCard } from '~/components/organisms/project-card'
 import { Section } from '~/components/organisms/section'
 import { WorkCard } from '~/components/organisms/work-card'
 
-import { NOW_DATE } from '~/config/site'
+import { NOW_DATE, site } from '~/config/site'
 import { Link } from '~/i18n/navigation'
 import { routing } from '~/i18n/routing'
 import { type Locale } from '~/i18n/routing'
-import { formatDate, getProjectEntries, getWorkEntries, getNoteEntries } from '~/lib/content'
+import { formatDate, getWorkEntries, getNoteEntries } from '~/lib/content'
+import { createHomeGraph } from '~/lib/schema'
 import { titleTransitionName } from '~/lib/view-transitions'
 import { icon } from '~/styles/icon'
 import { media } from '~/styles/media.stylex'
@@ -53,32 +55,35 @@ export function generateStaticParams() {
 }
 
 export default async function HomePage({ params }: { params: Promise<{ locale: Locale }> }) {
-  const { locale } = await params,
-    t = await getTranslations({ locale, namespace: 'home' }),
-    tWork = await getTranslations({ locale, namespace: 'work' }),
-    tNotes = await getTranslations({ locale, namespace: 'notes' }),
-    tNow = await getTranslations({ locale, namespace: 'now' }),
-    featuredWork = getWorkEntries(locale)
-      .filter((entry) => entry.featured)
-      .slice(0, 3),
-    [primaryWork, ...secondaryWork] = featuredWork,
-    featuredProjects = getProjectEntries(locale)
-      .filter((entry) => entry.featured)
-      .slice(0, 3),
-    latestNotes = getNoteEntries(locale).slice(0, 3),
-    // Sections are numbered by what actually renders, so an empty collection
-    // never leaves a gap in the sequence.
-    sections = [
-      featuredWork.length > 0 && 'work',
-      featuredProjects.length > 0 && 'projects',
-      latestNotes.length > 0 && 'notes',
-      'now'
-    ].filter((value): value is string => Boolean(value)),
-    numberOf = (id: string) => String(sections.indexOf(id) + 1).padStart(2, '0')
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'home' })
+  const tWork = await getTranslations({ locale, namespace: 'work' })
+  const tNotes = await getTranslations({ locale, namespace: 'notes' })
+  const tNow = await getTranslations({ locale, namespace: 'now' })
+  /*
+   * Work and projects are one collection now, but the home page still shows
+   * them as two sections: a case study wants the long editorial card, a repo
+   * wants the compact one, and `kind` is what tells them apart.
+   */
+  const featured = getWorkEntries(locale).filter((entry) => entry.featured)
+  const featuredWork = featured.filter((entry) => entry.kind === 'case-study').slice(0, 3)
+  const [primaryWork, ...secondaryWork] = featuredWork
+  const featuredProjects = featured.filter((entry) => entry.kind !== 'case-study').slice(0, 3)
+  const latestNotes = getNoteEntries(locale).slice(0, 3)
+  // Sections are numbered by what actually renders, so an empty collection
+  // never leaves a gap in the sequence.
+  const sections = [
+    featuredWork.length > 0 && 'work',
+    featuredProjects.length > 0 && 'projects',
+    latestNotes.length > 0 && 'notes',
+    'now'
+  ].filter((value): value is string => Boolean(value))
+  const numberOf = (id: string) => String(sections.indexOf(id) + 1).padStart(2, '0')
 
   return (
     <PageTransition>
       <>
+        <JsonLd graph={createHomeGraph(locale, { description: site.description, name: site.title })} />
         <Hero latest={latestNotes[0]} />
 
         {featuredWork.length > 0 && (
@@ -87,8 +92,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
               {primaryWork && (
                 <WorkCard
                   href={primaryWork.permalink}
-                  transitionName={titleTransitionName('work', primaryWork.slug)}
-                  eyebrow={primaryWork.eyebrow}
+                  transitionName={titleTransitionName('works', primaryWork.slug)}
+                  eyebrow={primaryWork.eyebrow ?? tWork('caseStudy')}
                   title={primaryWork.title}
                   description={primaryWork.description}
                   tech={primaryWork.tech}
@@ -102,10 +107,10 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
                   {secondaryWork.map((entry) => (
                     <WorkCard
                       key={entry.slug}
-                      transitionName={titleTransitionName('work', entry.slug)}
+                      transitionName={titleTransitionName('works', entry.slug)}
                       variant="small"
                       href={entry.permalink}
-                      eyebrow={entry.eyebrow}
+                      eyebrow={entry.eyebrow ?? tWork('caseStudy')}
                       title={entry.title}
                       description={entry.description}
                       tech={entry.tech}
@@ -118,7 +123,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
               )}
             </div>
             <div {...stylex.props(styles.sectionFooter)}>
-              <Link href="/work" transitionTypes={['nav-forward']} {...stylex.props(styles.footerLink)}>
+              <Link href="/works" transitionTypes={['nav-forward']} {...stylex.props(styles.footerLink)}>
                 {t('viewAllWork')} <ArrowRightIcon aria-hidden="true" {...stylex.props(icon.inline)} />
               </Link>
             </div>
@@ -133,7 +138,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
               ))}
             </div>
             <div {...stylex.props(styles.sectionFooter)}>
-              <Link href="/projects" transitionTypes={['nav-forward']} {...stylex.props(styles.footerLink)}>
+              <Link href="/works?kind=personal" transitionTypes={['nav-forward']} {...stylex.props(styles.footerLink)}>
                 {t('viewAllProjects')} <ArrowRightIcon aria-hidden="true" {...stylex.props(icon.inline)} />
               </Link>
             </div>

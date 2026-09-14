@@ -4,10 +4,24 @@ import { type Locale } from '~/i18n/routing'
 
 /** The default locale is served unprefixed; the others carry their prefix. */
 export function localizedUrl(locale: string, path = ''): string {
-  const prefix = locale === routing.defaultLocale ? '' : `/${locale}`,
-    suffix = `${prefix}${path}`
+  const prefix = locale === routing.defaultLocale ? '' : `/${locale}`
+  const suffix = `${prefix}${path}`
   // The home page in the default locale would otherwise be a bare origin.
   return `${site.origin}${suffix === '' ? '/' : suffix}`
+}
+
+/**
+ * The absolute URL a page advertises as its own, exactly as Next writes it.
+ *
+ * `trailingSlash` is off, so Next normalises the site root's canonical and
+ * `og:url` from `https://host/` to `https://host`. Structured data has to say
+ * the same thing: a `WebPage` whose `url` carries a slash the `<link rel=
+ * "canonical">` does not is two URLs for one page, which is the exact ambiguity
+ * a canonical exists to remove.
+ */
+export function canonicalUrl(locale: Locale, path = ''): string {
+  const url = localizedUrl(locale, path)
+  return url.endsWith('/') ? url.slice(0, -1) : url
 }
 
 /**

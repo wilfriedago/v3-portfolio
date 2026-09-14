@@ -3,15 +3,13 @@
     "label": "Navigation principale",
     "home": "Accueil de {name}",
     "work": "Travaux",
-    "projects": "Projets",
     "notes": "Notes",
     "about": "À propos",
     "now": "Maintenant",
     "uses": "Outils",
+    "contact": "Contact",
     "resume": "CV",
     "resumeAria": "CV (ouvre dans un nouvel onglet)",
-    "allProjects": "Tous les projets",
-    "live": "En ligne",
     "language": "Langue",
     "lightMode": "Mode clair",
     "skipToContent": "Aller au contenu"
@@ -39,47 +37,40 @@
     "latest": "Dernier : {title}"
   },
   "hero": {
-    "roleLine": "Je construis des <strong>logiciels qui tiennent</strong> — les systèmes, l'outillage, et les interfaces au-dessus.",
+    "roleLine": "Je construis des <strong>backends qui tiennent quand il y a de l'argent en jeu</strong> — core banking, modélisation métier, et les systèmes autour.",
     "viewResume": "Voir le CV",
     "getInTouch": "Me contacter",
-    "photoPlaceholder": "votre photo ici",
     "currently": "En ce moment",
-    "currentlyBody": "Je refais ce site, et je construis des choses qui méritent d'être racontées.",
-    "description": "Ingénieur logiciel. Description d'exemple — une ou deux phrases sur ce que vous construisez et ce qui compte pour vous."
+    "currentlyBody": "OpenCBS chez BFT Group — une plateforme de core banking basée sur Apache Fineract, pour les institutions de microfinance et les banques.",
+    "description": "Full stack de métier, backend par goût : modélisation de domaines, architecture distribuée, et le travail ingrat qui garde les données financières traçables."
   },
   "work": {
-    "title": "Études de cas",
-    "intro": "Une sélection de travaux, racontés en détail : le problème, les contraintes, la conception, et ce que cela a réellement changé.",
-    "description": "Une sélection d'études de cas et les systèmes qui les sous-tendent.",
-    "filterLabel": "Filtrer les études de cas par technologie",
-    "empty": "Aucune étude de cas pour l'instant.",
-    "emptyFiltered": "Aucune étude de cas utilisant {tech}.",
-    "backToAll": "Tous les travaux",
-    "adjacent": "Études de cas voisines",
-    "readCaseStudy": "Lire l'étude de cas",
-    "caseStudy": "Étude de cas"
-  },
-  "projects": {
-    "title": "Open source & projets",
-    "intro": "Projets personnels et contributions publiques en dehors du travail. Certains sont des outils réutilisables ; d'autres des dépôts d'expérimentation.",
-    "description": "Projets personnels et contributions open source — outils, expériences et travaux publics.",
-    "filterKind": "Filtrer les projets par type",
-    "filterTag": "Filtrer les projets par étiquette",
+    "title": "Travaux",
+    "intro": "Tout ce que j'ai construit : les études de cas issues du travail, et l'open source autour.",
+    "description": "Études de cas, projets personnels et contributions open source.",
+    "filterKind": "Filtrer les travaux par type",
+    "filterTech": "Filtrer les travaux par technologie",
     "all": "Tous",
-    "allTags": "Toutes les étiquettes",
+    "allTech": "Toutes les technologies",
+    "caseStudies": "Études de cas",
     "personal": "Personnel",
     "contribution": "Open source",
     "featured": "En vedette",
-    "empty": "Aucun projet ne correspond à ce filtre.",
-    "backToAll": "Tous les projets",
-    "adjacent": "Projets voisins",
+    "empty": "Rien pour l'instant.",
+    "emptyFiltered": "Rien ne correspond à ce filtre.",
+    "backToAll": "Tous les travaux",
+    "adjacent": "Travaux voisins",
+    "readCaseStudy": "Lire l'étude de cas",
+    "caseStudy": "Étude de cas",
     "viewRepo": "Voir le dépôt",
     "viewPr": "Voir la PR",
     "liveDemo": "Démo",
     "picks": "{count, plural, one {# sélection} other {# sélections}}",
     "repos": "{count, plural, one {# dépôt} other {# dépôts}}",
     "contributions": "{count, plural, one {# contribution} other {# contributions}}",
+    "studies": "{count, plural, one {# étude de cas} other {# études de cas}}",
     "kind": {
+      "caseStudy": "Étude de cas",
       "personal": "Projet personnel",
       "contribution": "Contribution open source"
     },
@@ -102,6 +93,7 @@
     "emptyFiltered": "Aucun article étiqueté #{tag}.",
     "backToAll": "Toutes les notes",
     "adjacent": "Articles voisins",
+    "onThisPage": "Sur cette page",
     "newer": "Plus récent",
     "older": "Plus ancien",
     "readTime": "{minutes} min de lecture"
@@ -113,10 +105,11 @@
     "stack": "Stack",
     "elsewhere": "Ailleurs",
     "resume": "CV",
-    "body1": "Quelques paragraphes sur ce que vous faites et pourquoi. Les problèmes qui vous intéressent, ce que vous avez livré, et ce qu'il faut savoir avant de travailler avec vous.",
-    "body2": "C'est l'endroit où être précis plutôt qu'impressionnant — les détails concrets convainquent mieux que les adjectifs.",
-    "body3Before": "Si vous construisez quelque chose d'intéressant,",
-    "body3Link": "écrivez-moi"
+    "body1": "Les ordinateurs m'ont tenu éveillé depuis que je me souvienne. Tout a commencé avec un Windows XP 32(x86), P55C, 512 Mo de RAM et un disque dur de 32 Go. J'avais 13 ans, et j'étais fasciné. Je passais mes jours et mes nuits à apprendre à faire faire à l'ordinateur ce que je voulais. J'étais un gamer, un beatmaker, un graphiste, un hacker, un développeur et un rêveur.",
+    "body2": "Aujourd'hui, je passe la plupart de mon temps à concevoir et à développer des API. Je suis ingénieur logiciel de profession, mais au fond, je suis toujours ce gamin curieux qui aime résoudre des problèmes, repousser les limites et créer quelque chose à partir de rien. Que ce soit en écrivant du code élégant, en construisant des interfaces intuitives ou en optimisant les performances, j'adore donner vie aux idées et rendre la technologie plus humaine.",
+    "body3Before": "Quand je ne code pas, vous pouvez me trouver en train d'explorer de nouveaux outils de productivité, de lire les dernières tendances technologiques ou d'écouter des podcasts. Je suis aussi un grand amateur de musique. Je suis toujours ouvert à une bonne conversation, alors n'hésitez pas à",
+    "body3Link": "me contacter",
+    "body3After": "si vous voulez discuter de technologie, de design ou de tout autre sujet."
   },
   "now": {
     "title": "Ce sur quoi je travaille",
@@ -129,16 +122,64 @@
     "reading": "Je lis",
     "outsideWork": "Hors travail",
     "fullPage": "Page /now complète",
-    "buildingBody": "Ce site, et les choses qu'il décrira un jour.",
-    "learningBody": "Exemple — ce que vous creusez en ce moment.",
-    "readingBody": "Exemple — ce qui est sur la pile.",
-    "outsideBody": "Exemple — ce que vous faites loin d'un écran."
+    "buildingBody": "OpenCBS chez BFT Group : opérations de caisse, gestion des guichets et comptabilité conforme au SYSCOHADA pour la zone UEMOA. Ce site, à côté.",
+    "learningBody": "Un master en génie logiciel à l'ESGIS, et la suite du parcours cloud-native après le KCNA — systèmes distribués, DevOps, AWS.",
+    "readingBody": "Les tendances tech plus que des livres en ce moment, et une rotation régulière de podcasts.",
+    "outsideBody": "La musique. Je faisais des beats bien avant d'écrire du code en production."
+  },
+  "activity": {
+    "coding": "Code",
+    "thisWeek": "{total} cette semaine",
+    "dailyAverage": "{average} par jour",
+    "stale": "WakaTime n'a pas encore rattrapé son retard.",
+    "githubTitle": "Dernièrement sur GitHub",
+    "githubLink": "Toute l’activité",
+    "commits": "{count, plural, one {# commit} other {# commits}}",
+    "kind": {
+      "created": "création de",
+      "forked": "fork de",
+      "issue": "ouverture d’un ticket dans",
+      "pullRequest": "une pull request dans",
+      "pushed": "push sur",
+      "released": "publication de",
+      "starred": "étoile à"
+    },
+    "listening": "En écoute",
+    "music": "Musique",
+    "recentlyPlayed": "Écoutés récemment",
+    "openTrack": "Ouvrir « {name} » sur Spotify",
+    "openArtist": "Ouvrir {name} sur Spotify",
+    "openAlbum": "Ouvrir l’album « {name} » sur Spotify"
   },
   "uses": {
     "title": "Ce que j'utilise",
     "introBefore": "Les outils derrière le travail — matériel, logiciels, et les petits choix qui s'accumulent. Fait partie de l'annuaire",
     "introAfter": ".",
     "disclaimer": "Sans sponsor ni lien affilié — juste ce qui tourne vraiment sur la machine."
+  },
+  "contact": {
+    "title": "Contact",
+    "description": "Écrivez-moi — le formulaire compose le message, votre messagerie l'envoie.",
+    "intro": "Ce formulaire n'envoie rien de lui-même. Il compose un message, vous montre exactement ce qu'il a écrit, puis le confie à votre application de messagerie — il part donc de votre adresse et vous en gardez une copie.",
+    "name": "Votre nom",
+    "email": "Votre e-mail",
+    "subject": "Objet",
+    "message": "Message",
+    "errors": {
+      "email": "Cela ne ressemble pas à une adresse e-mail.",
+      "required": "Ce champ est obligatoire."
+    },
+    "hint": "Texte brut. Les retours à la ligne sont conservés.",
+    "compose": "Composer le message",
+    "reviewTitle": "Rien n'a été envoyé",
+    "reviewIntro": "Voici exactement ce que votre messagerie va ouvrir. Relisez, puis envoyez-le vous-même.",
+    "to": "À",
+    "openMail": "Ouvrir ma messagerie",
+    "copy": "Copier le message",
+    "copied": "Copié dans le presse-papiers",
+    "edit": "Revenir au formulaire",
+    "tooLong": "Certaines messageries tronquent les liens trop longs. À cette taille, mieux vaut copier.",
+    "directBefore": "Ou écrivez-moi directement :"
   },
   "notFound": {
     "eyebrow": "Page introuvable",
@@ -154,6 +195,8 @@
     "fallback": "Une erreur inattendue s'est produite."
   },
   "common": {
-    "backToTop": "Retour en haut"
+    "backToTop": "Retour en haut",
+    "copyCode": "Copier le code",
+    "copied": "Copié"
   }
 }

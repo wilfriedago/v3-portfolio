@@ -4,30 +4,7 @@ import { useEffect, useRef } from 'react'
 
 import * as stylex from '@stylexjs/stylex'
 
-import { color } from '~/styles/tokens.stylex'
-
-const styles = stylex.create({
-  bar: {
-    backgroundImage: `linear-gradient(90deg, ${color.accentDim}, ${color.accent})`,
-    borderEndEndRadius: '2px',
-    borderStartEndRadius: '2px',
-    height: '100%',
-    transform: 'scaleX(0)',
-    transformOrigin: 'left',
-    willChange: 'transform'
-  },
-  track: {
-    height: '2px',
-    left: 0,
-    pointerEvents: 'none',
-    position: 'fixed',
-    right: 0,
-    // Pinned out of the page snapshot; see view-transitions.css.
-    viewTransitionName: 'persistent-reading-progress',
-    top: 0,
-    zIndex: 1001
-  }
-})
+import styles from './reading-progress.styles'
 
 /** A thin accent stroke across the top of the viewport that fills as you read. */
 export function ReadingProgress() {
@@ -42,9 +19,9 @@ export function ReadingProgress() {
     let raf = 0
     function update() {
       raf = 0
-      const doc = document.documentElement,
-        max = doc.scrollHeight - window.innerHeight,
-        progress = max > 0 ? Math.min(window.scrollY / max, 1) : 0
+      const doc = document.documentElement
+      const max = doc.scrollHeight - window.innerHeight
+      const progress = max > 0 ? Math.min(window.scrollY / max, 1) : 0
       bar!.style.transform = `scaleX(${progress})`
     }
     function schedule() {

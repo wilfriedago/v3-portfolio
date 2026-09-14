@@ -7,6 +7,7 @@ import { getTranslations } from 'next-intl/server'
 
 import { Container } from '~/components/atoms/container'
 import { EmptyState } from '~/components/atoms/empty-state'
+import { JsonLd } from '~/components/atoms/json-ld'
 import { PageTransition } from '~/components/atoms/page-transition'
 import { FilterBar } from '~/components/molecules/filter-bar'
 import { type FilterOption } from '~/components/molecules/filter-bar'
@@ -16,6 +17,7 @@ import { PageHeader } from '~/components/organisms/page-header'
 import { routing } from '~/i18n/routing'
 import { type Locale } from '~/i18n/routing'
 import { collectTags, formatDate, getNoteEntries } from '~/lib/content'
+import { createListingGraph } from '~/lib/schema'
 import { localizedAlternates, localizedUrl } from '~/lib/seo'
 import { titleTransitionName } from '~/lib/view-transitions'
 import { space } from '~/styles/tokens.stylex'
@@ -30,9 +32,9 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }): Promise<Metadata> {
-  const { locale } = await params,
-    t = await getTranslations({ locale, namespace: 'notes' }),
-    path = '/notes'
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'notes' })
+  const path = '/notes'
 
   return {
     alternates: localizedAlternates(locale, path),
@@ -49,26 +51,35 @@ export default async function NoteIndexPage({
   params: Promise<{ locale: Locale }>
   searchParams: Promise<{ tag?: string }>
 }) {
-  const { locale } = await params,
-    t = await getTranslations({ locale, namespace: 'notes' }),
-    tNav = await getTranslations({ locale, namespace: 'nav' }),
-    { tag: selectedTag } = await searchParams,
-    all = getNoteEntries(locale),
-    entries = selectedTag ? all.filter((entry) => entry.tags.includes(selectedTag)) : all,
-    filters: FilterOption[] = [
-      { active: !selectedTag, href: '/notes', label: t('all'), value: 'all' },
-      ...collectTags(all).map((tag) => ({
-        value: tag,
-        label: `#${tag}`,
-        // An active chip toggles the filter back off.
-        href: selectedTag === tag ? '/notes' : `/notes?tag=${encodeURIComponent(tag)}`,
-        active: selectedTag === tag
-      }))
-    ]
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'notes' })
+  const tNav = await getTranslations({ locale, namespace: 'nav' })
+  const { tag: selectedTag } = await searchParams
+  const all = getNoteEntries(locale)
+  const entries = selectedTag ? all.filter((entry) => entry.tags.includes(selectedTag)) : all
+  const filters: FilterOption[] = [
+    { active: !selectedTag, href: '/notes', label: t('all'), value: 'all' },
+    ...collectTags(all).map((tag) => ({
+      value: tag,
+      label: `#${tag}`,
+      // An active chip toggles the filter back off.
+      href: selectedTag === tag ? '/notes' : `/notes?tag=${encodeURIComponent(tag)}`,
+      active: selectedTag === tag
+    }))
+  ]
 
   return (
     <PageTransition>
       <section aria-labelledby="notes-index-title" {...stylex.props(styles.page)}>
+        {/* The unfiltered collection: a filtered view canonicalises to this page. */}
+        <JsonLd
+          graph={createListingGraph(
+            locale,
+            '/notes',
+            { description: t('description'), name: t('title') },
+            all.map((entry) => ({ name: entry.title, path: entry.permalink }))
+          )}
+        />
         <Container>
           <PageHeader eyebrow={tNav('notes')} title={t('title')} titleId="notes-index-title" intro={t('intro')}>
             <FilterBar label={t('filterLabel')} options={filters} />

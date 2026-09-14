@@ -90,15 +90,51 @@
 
   /* ---- Input --------------------------------------------------------- */
 
+  /*
+   * Shared by the single-line input and the textarea, which differ only in
+   * how their block size is decided: the input takes `--input-height`, the
+   * textarea grows with its content and uses `--input-padding-block`.
+   */
   --input-height: var(--button-height-md);
   --input-radius: var(--radius-sm);
   --input-padding-inline: var(--space-3);
+  --input-padding-block: var(--space-3);
+  --input-border-width: var(--border-width-thin);
+  --input-font-size: var(--font-size-base);
   --input-bg: var(--color-surface);
   --input-fg: var(--color-fg);
   --input-placeholder: var(--color-fg-subtle);
   --input-border: var(--color-border);
   --input-border-hover: var(--color-border-strong);
   --input-border-focus: var(--color-accent);
+  --input-border-invalid: var(--color-error);
+
+  /* ---- Field --------------------------------------------------------- */
+
+  /* The chrome around a control: its label, its help text, its error. */
+  --field-gap: var(--space-2);
+  --field-label-fg: var(--color-fg-subtle);
+  --field-description-fg: var(--color-fg-subtle);
+  --field-error-fg: var(--color-error);
+
+  /* ---- Checkbox ------------------------------------------------------ */
+
+  /*
+   * Sized in rem rather than em: a checkbox next to a small label and one
+   * next to a large label should still be the same box, because the tick is
+   * a fixed piece of chrome rather than a glyph in the sentence.
+   */
+  --checkbox-size: 1.125rem; /* 18px */
+  --checkbox-radius: var(--radius-xs);
+  --checkbox-border-width: var(--border-width-thin);
+  --checkbox-gap: var(--space-3);
+  --checkbox-bg: var(--color-surface);
+  --checkbox-bg-checked: var(--color-accent);
+  --checkbox-fg-checked: var(--color-fg-on-accent);
+  --checkbox-border: var(--color-border);
+  --checkbox-border-hover: var(--color-border-strong);
+  --checkbox-border-checked: var(--color-accent);
+  --checkbox-border-invalid: var(--color-error);
 
   /* ---- Badge / tag --------------------------------------------------- */
 

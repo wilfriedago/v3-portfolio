@@ -24,3 +24,23 @@ can never drift from the actual text.
 
 `liveUrl`, `liveLabel`, `repo` and `pypiUrl` attach links to a post. Setting
 `draft: true` hides an entry from the index without deleting it.
+
+## Code is highlighted at build time
+
+Shiki runs in the content pipeline, so a sample arrives as coloured markup with
+no highlighter in the browser:
+
+```ts
+export function localeFrom(path: string): string {
+  const segments = path.replaceAll('\\', '/').split('/')
+  const index = segments.findLastIndex((segment) => COLLECTION_DIRS.has(segment))
+
+  if (index < 1) {
+    throw new Error(`Cannot infer a locale from ${path}`)
+  }
+
+  return segments[index - 1]
+}
+```
+
+Both palettes are compiled into the markup, and the theme toggle picks one.

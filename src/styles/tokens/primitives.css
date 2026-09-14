@@ -1,18 +1,4 @@
-/*
- * Layer 1 — primitives.
- *
- * Raw values with no opinion about where they are used. A primitive names a
- * value ("green 400"), never a purpose ("accent"). Nothing outside
- * `semantics.css` should reference these directly: a component reaching for
- * `--ink-300` instead of `--color-fg-muted` is what makes a palette impossible
- * to change later.
- */
-
 :root {
-  /* ---- Palette ------------------------------------------------------- */
-
-  /* Neutrals. A cool near-black ground through to a warm off-white, so the
-     page never reads as pure grey and long-form text never glares. */
   --ink-950: #0b0d10;
   --ink-900: #0f1216;
   --ink-800: #14181d;
@@ -27,28 +13,20 @@
   --ink-25: #faf8f5;
   --ink-0: #ffffff;
 
-  /* Matcha. The single accent hue the site is built on. */
-  /* 700 and 800 exist for the light theme: 500 reads at 1.9:1 on an off-white
-     ground, so a light page needs the deep end of the ramp to stay legible. */
   --matcha-800: #3c4f26;
   --matcha-700: #4c6330;
   --matcha-600: #5f7a3c;
   --matcha-500: #a3c46b;
   --matcha-400: #bcd98a;
 
-  /* Status hues, reserved for badges and feedback. */
   --leaf-500: #7fb069;
   --amber-500: #d0a84e;
   --clay-500: #d9705e;
 
-  /* The same three hues darkened for a light ground, where the 500s land
-     between 2.1:1 and 3.1:1 and cannot carry text. */
   --leaf-700: #4a7a38;
   --amber-700: #8a6a1e;
   --clay-700: #a4402f;
 
-  /* Alpha ramps. Hairlines and tints are alpha over the ground rather than
-     solid greys, so they hold up on any surface elevation. */
   --alpha-ink-04: rgb(232 230 225 / 0.04);
   --alpha-ink-09: rgb(232 230 225 / 0.09);
   --alpha-ink-14: rgb(232 230 225 / 0.14);
@@ -59,8 +37,6 @@
   --alpha-matcha-38: rgb(163 196 107 / 0.38);
   --alpha-matcha-45: rgb(163 196 107 / 0.45);
 
-  /* Light-theme counterparts: the same idea inverted, dark ink and deep matcha
-     laid over a light ground rather than light ink over a dark one. */
   --alpha-shade-04: rgb(15 18 22 / 0.04);
   --alpha-shade-08: rgb(15 18 22 / 0.08);
   --alpha-shade-14: rgb(15 18 22 / 0.14);
@@ -68,45 +44,86 @@
   --alpha-moss-22: rgb(76 99 48 / 0.22);
   --alpha-moss-32: rgb(76 99 48 / 0.32);
 
-  /* ---- Typography ---------------------------------------------------- */
-
-  /* The IBM Plex variables come from next/font — see src/styles/fonts.ts. Each
-     already carries its metric-matched fallback ahead of these stacks. */
   --font-family-sans: var(--font-ibm-plex-sans), -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --font-family-serif: var(--font-ibm-plex-serif), Georgia, 'Times New Roman', serif;
   --font-family-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --font-size-4xs: 0.5625rem; /* 9px — chevrons and micro-labels only */
-  --font-size-3xs: 0.625rem; /* 10px */
-  --font-size-2xs: 0.6875rem; /* 11px */
-  --font-size-xs: 0.75rem; /* 12px */
-  --font-size-sm: 0.8125rem; /* 13px */
-  --font-size-base: 0.9375rem; /* 15px */
-  --font-size-md: 1rem; /* 16px */
-  --font-size-lg: 1.125rem; /* 18px */
-  --font-size-xl: 1.3125rem; /* 21px */
-  --font-size-2xl: 1.625rem; /* 26px */
-  --font-size-3xl: 2rem; /* 32px */
-  --font-size-4xl: 2.625rem; /* 42px */
-  --font-size-5xl: 3.5rem; /* 56px */
+  --font-size-4xs: 0.5625rem;
+  --font-size-4xs--line-height: calc(1 / 0.5625);
+  --font-size-3xs: 0.625rem;
+  --font-size-3xs--line-height: calc(1.125 / 0.625);
+  --font-size-2xs: 0.6875rem;
+  --font-size-2xs--line-height: calc(1.125 / 0.6875);
+  --font-size-xs: 0.75rem;
+  --font-size-xs--line-height: calc(1 / 0.75);
+  --font-size-sm: 0.875rem;
+  --font-size-sm--line-height: calc(1.25 / 0.875);
+  --font-size-base: 1rem;
+  --font-size-base--line-height: calc(1.5 / 1);
+  --font-size-lg: 1.125rem;
+  --font-size-lg--line-height: calc(1.75 / 1.125);
+  --font-size-xl: 1.25rem;
+  --font-size-xl--line-height: calc(1.75 / 1.25);
+  --font-size-2xl: 1.5rem;
+  --font-size-2xl--line-height: calc(2 / 1.5);
+  --font-size-3xl: 1.875rem;
+  --font-size-3xl--line-height: calc(2.25 / 1.875);
+  --font-size-4xl: 2.25rem;
+  --font-size-4xl--line-height: calc(2.5 / 2.25);
+  --font-size-5xl: 3rem;
+  --font-size-5xl--line-height: 1;
+  --font-size-6xl: 3.75rem;
+  --font-size-6xl--line-height: 1;
+  --font-size-7xl: 4.5rem;
+  --font-size-7xl--line-height: 1;
+  --font-size-8xl: 6rem;
+  --font-size-8xl--line-height: 1;
+  --font-size-9xl: 8rem;
+  --font-size-9xl--line-height: 1;
 
+  --font-weight-thin: 100;
+  --font-weight-extralight: 200;
+  --font-weight-light: 300;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --font-weight-black: 900;
 
-  --line-height-none: 1;
-  --line-height-tight: 1.15;
-  --line-height-snug: 1.3;
+  --line-height-tight: 1.25;
+  --line-height-snug: 1.375;
   --line-height-normal: 1.5;
-  --line-height-relaxed: 1.7;
+  --line-height-relaxed: 1.625;
+  --line-height-loose: 2;
 
-  --letter-spacing-tighter: -0.03em;
-  --letter-spacing-tight: -0.015em;
-  --letter-spacing-normal: 0;
-  --letter-spacing-wide: 0.04em;
-  --letter-spacing-wider: 0.12em;
+  --letter-spacing-tighter: -0.05em;
+  --letter-spacing-tight: -0.025em;
+  --letter-spacing-normal: 0em;
+  --letter-spacing-wide: 0.025em;
+  --letter-spacing-wider: 0.05em;
+  --letter-spacing-widest: 0.1em;
 
-  /* ---- Space --------------------------------------------------------- */
+  --container-3xs: 16rem;
+  --container-2xs: 18rem;
+  --container-xs: 20rem;
+  --container-sm: 24rem;
+  --container-md: 28rem;
+  --container-lg: 32rem;
+  --container-xl: 36rem;
+  --container-2xl: 42rem;
+  --container-3xl: 48rem;
+  --container-4xl: 56rem;
+  --container-5xl: 64rem;
+  --container-6xl: 72rem;
+  --container-7xl: 80rem;
+  --container-8xl: 96rem;
+
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
 
   --space-0: 0;
   --space-1: 0.25rem; /* 4px */
@@ -123,36 +140,57 @@
   --space-24: 6rem; /* 96px */
   --space-32: 8rem; /* 128px */
 
-  /* ---- Border -------------------------------------------------------- */
-
   --border-width-none: 0;
   --border-width-thin: 1px;
   --border-width-thick: 2px;
 
   --radius-none: 0;
-  --radius-xs: 3px;
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 18px;
-  --radius-full: 999px;
+  --radius-xs: 0.125rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+  --radius-4xl: 2rem;
+  --radius-full: calc(Infinity * 1rem);
 
-  /* ---- Elevation ----------------------------------------------------- */
+  /*
+   * The one theme-aware corner of this layer, and it is only a colour.
+   *
+   * A shadow's geometry does not change between the palettes — a card sits the
+   * same height off the page either way — but its ink does: near-black with
+   * real weight on the dark ground, a soft grey wash on the light one. That
+   * color is nested inside a composite value, so `semantics.css` cannot pair
+   * it the way it pairs the rest; `light-dark()` does it here instead, and the
+   * offsets below are written once.
+   */
 
-  /* Dark UI reads elevation from hairlines and glow more than drop shadow. */
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
-  --shadow-md: 0 8px 24px -12px rgb(0 0 0 / 0.7);
-  --shadow-lg: 0 18px 44px -20px rgb(0 0 0 / 0.8);
-  --shadow-glow: 0 0 0 1px rgb(163 196 107 / 0.28), 0 12px 34px -18px rgb(163 196 107 / 0.4);
+  --shadow-color-low: light-dark(rgb(15 18 22 / 0.06), rgb(0 0 0 / 0.4));
+  --shadow-color-medium: light-dark(rgb(15 18 22 / 0.14), rgb(0 0 0 / 0.7));
+  --shadow-color-high: light-dark(rgb(15 18 22 / 0.18), rgb(0 0 0 / 0.8));
+  /* The glow draws a ring and casts a halo, each at its own strength. */
+  --shadow-color-glow-ring: light-dark(rgb(76 99 48 / 0.24), rgb(163 196 107 / 0.28));
+  --shadow-color-glow-cast: light-dark(rgb(76 99 48 / 0.28), rgb(163 196 107 / 0.4));
 
-  /* A light page reads elevation from the shadow itself, so these are the same
-     geometry at a fraction of the opacity — the dark set would look like soot. */
-  --shadow-sm-light: 0 1px 2px rgb(15 18 22 / 0.06);
-  --shadow-md-light: 0 8px 24px -12px rgb(15 18 22 / 0.14);
-  --shadow-lg-light: 0 18px 44px -20px rgb(15 18 22 / 0.18);
-  --shadow-glow-light: 0 0 0 1px rgb(76 99 48 / 0.24), 0 12px 34px -18px rgb(76 99 48 / 0.28);
+  --shadow-sm: 0 1px 2px var(--shadow-color-low);
+  --shadow-md: 0 8px 24px -12px var(--shadow-color-medium);
+  --shadow-lg: 0 18px 44px -20px var(--shadow-color-high);
+  --shadow-glow: 0 0 0 1px var(--shadow-color-glow-ring), 0 12px 34px -18px var(--shadow-color-glow-cast);
 
-  /* ---- Motion -------------------------------------------------------- */
+  --blur-xs: 4px;
+  --blur-sm: 8px;
+  --blur-md: 12px;
+  --blur-lg: 16px;
+  --blur-xl: 24px;
+  --blur-2xl: 40px;
+  --blur-3xl: 64px;
+
+  --perspective-dramatic: 100px;
+  --perspective-near: 300px;
+  --perspective-normal: 500px;
+  --perspective-midrange: 800px;
+  --perspective-distant: 1200px;
 
   --duration-fast: 120ms;
   --duration-base: 200ms;
@@ -160,17 +198,53 @@
   --easing-standard: cubic-bezier(0.22, 0.61, 0.36, 1);
   --easing-decelerate: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* ---- Layout -------------------------------------------------------- */
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
 
-  --size-content-max: 1120px;
-  --size-content-prose: 680px;
+  --animate-spin: spin 1s linear infinite;
+  --animate-ping: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-pulse: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-bounce: bounce 1s infinite;
+}
 
-  /*
-   * Breakpoints are declared here for the record, but CSS custom properties
-   * cannot be used inside a media query condition. The queries themselves live
-   * in `media.stylex.ts`; these two definitions must be changed together.
-   */
-  --breakpoint-sm: 640px;
-  --breakpoint-md: 900px;
-  --breakpoint-lg: 1120px;
+/*
+ * The animations `--animate-*` above name. Kept at the top level because that
+ * is where `@keyframes` is legal: nesting them inside `:root` is Tailwind's
+ * `@theme` idiom, and its compiler hoists them out — without it the browser
+ * discards the block and every one of those tokens names an animation that
+ * does not exist.
+ */
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ping {
+  75%,
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes bounce {
+  0%,
+  100% {
+    transform: translateY(-25%);
+    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+  }
+
+  50% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
 }

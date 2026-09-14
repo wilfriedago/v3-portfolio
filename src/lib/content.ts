@@ -3,11 +3,12 @@ import { type Locale } from '~/i18n/routing'
 // The only module that reaches into Velite's generated output directly. A
 // Relative path rather than an alias so bundler resolution can never be
 // Ambiguous; everything else imports from here.
-import { projects as rawProjects, work as rawWork, notes as rawNotes } from '../../.velite'
+import { works as rawWorks, notes as rawNotes } from '../../.velite'
 
 export type Note = (typeof rawNotes)[number]
-export type Work = (typeof rawWork)[number]
-export type Project = (typeof rawProjects)[number]
+export type Work = (typeof rawWorks)[number]
+/** What an entry is: employed work, a personal build, or an upstream contribution. */
+export type WorkKind = Work['kind']
 
 /** Drafts are visible in `velite dev` output but never on the site. */
 const published = <T extends { draft: boolean }>(entries: T[]): T[] => entries.filter((e) => !e.draft)
@@ -33,33 +34,26 @@ function byOrderThen<T extends { order?: number }>(entries: T[], fallback: (a: T
 }
 
 const newestFirst = (a: { date: string }, b: { date: string }) =>
-    new Date(b.date).valueOf() - new Date(a.date).valueOf(),
-  forLocale = <T extends { locale: string }>(entries: T[], locale: Locale): T[] =>
-    entries.filter((e) => e.locale === locale)
+  new Date(b.date).valueOf() - new Date(a.date).valueOf()
+const forLocale = <T extends { locale: string }>(entries: T[], locale: Locale): T[] =>
+  entries.filter((e) => e.locale === locale)
 
 export function getNoteEntries(locale: Locale): Note[] {
   return forLocale(published(rawNotes), locale).toSorted(newestFirst)
 }
 
+/** Case studies and projects in one list, newest first unless pinned by `order`. */
 export function getWorkEntries(locale: Locale): Work[] {
-  return byOrderThen(forLocale(published(rawWork), locale), newestFirst)
+  return byOrderThen(forLocale(published(rawWorks), locale), newestFirst)
 }
-
-export function getProjectEntries(locale: Locale): Project[] {
-  return byOrderThen(forLocale(published(rawProjects), locale), (a, b) => b.year - a.year)
-}
-
-/** Anything with a live URL is surfaced in the nav dropdown, data-driven. */
-export const getLiveProjects = (locale: Locale): Project[] => getProjectEntries(locale).filter((e) => e.liveUrl)
 
 export const getNote = (locale: Locale, slug: string) => getNoteEntries(locale).find((e) => e.slug === slug)
 export const getWork = (locale: Locale, slug: string) => getWorkEntries(locale).find((e) => e.slug === slug)
-export const getProject = (locale: Locale, slug: string) => getProjectEntries(locale).find((e) => e.slug === slug)
 
-export type CollectionName = 'notes' | 'work' | 'projects'
+export type CollectionName = 'notes' | 'works'
 
 /**
- * The identifying fields shared by all three collections. Narrowing to this
+ * The identifying fields shared by both collections. Narrowing to this
  * before combining them keeps TypeScript from widening the union of full entry
  * shapes, which have nothing else in common.
  */
@@ -71,13 +65,7 @@ interface Identity {
 const pick = ({ locale, slug }: Identity): Identity => ({ locale, slug })
 
 function identities(collection: CollectionName): Identity[] {
-  if (collection === 'notes') {
-    return published(rawNotes).map(pick)
-  }
-  if (collection === 'work') {
-    return published(rawWork).map(pick)
-  }
-  return published(rawProjects).map(pick)
+  return collection === 'notes' ? published(rawNotes).map(pick) : published(rawWorks).map(pick)
 }
 
 /**
@@ -108,6 +96,9 @@ export function collectTags(entries: { tags: string[] }[]): string[] {
 export function collectTech(entries: { tech: string[] }[]): string[] {
   return [...new Set(entries.flatMap((e) => e.tech))].toSorted((a, b) => a.localeCompare(b))
 }
+
+/** The year a work entry is filed under, for the compact card's metadata line. */
+export const yearOf = (entry: Work): number => new Date(entry.date).getUTCFullYear()
 
 export interface Adjacent<T> {
   prev?: T
