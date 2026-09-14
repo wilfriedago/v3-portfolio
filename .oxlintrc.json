@@ -153,7 +153,7 @@
       // and `view-transition-class`, both of which StyleX compiles happily —
       // the built stylesheet carries them. Scoped off here rather than
       // downgraded everywhere, so the rule still catches typos elsewhere.
-      "files": ["src/components/organisms/cursor.tsx", "src/components/organisms/section.tsx"],
+      "files": ["src/components/organisms/cursor.styles.ts", "src/components/organisms/section.styles.ts"],
       "rules": { "stylex/valid-styles": "off" }
     },
     {

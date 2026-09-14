@@ -9,28 +9,8 @@ import { useTranslations } from 'next-intl'
 
 import { applyTheme, hasExplicitChoice, resolveTheme, type Theme } from '~/lib/theme'
 import { icon } from '~/styles/icon'
-import { color, font, fontSize, motion, radius, space } from '~/styles/tokens.stylex'
 
-const styles = stylex.create({
-  toggle: {
-    alignItems: 'center',
-    backgroundColor: { ':hover': color.surface, default: 'transparent' },
-    borderColor: { ':hover': color.border, default: 'transparent' },
-    borderRadius: radius.md,
-    borderStyle: 'solid',
-    borderWidth: '1px',
-    color: { ':hover': color.fg, default: color.fgMuted },
-    cursor: 'pointer',
-    display: 'inline-flex',
-    fontFamily: font.mono,
-    fontSize: fontSize.sm,
-    justifyContent: 'center',
-    padding: space.x2,
-    transitionDuration: motion.fast,
-    transitionProperty: 'color, background-color, border-color',
-    transitionTimingFunction: motion.ease
-  }
-})
+import styles from './theme-toggle.styles'
 
 /** Merges a stable class — the CSS icon swap needs one — with StyleX's. */
 function iconProps(swapClass: string) {
@@ -41,28 +21,37 @@ function iconProps(swapClass: string) {
 /**
  * Switches between the dark and light palettes.
  *
- * Which palette a visitor starts in is not decided here: the init script has
- * already stamped `data-theme` from their stored choice, or from the system
- * preference if they have never chosen. This only flips it, and remembers that
- * the flip was deliberate.
+ * Which palette a visitor starts in is not decided here. The stylesheet follows
+ * the system by default, and the init script overrides that with `data-theme`
+ * when they have chosen before. This only makes a choice, and records that it
+ * was one.
  *
- * Both icons are always rendered and CSS hides one (see `styles/theme.css`),
- * so the visible state comes from the same attribute the palette does and
- * cannot disagree with it on the first frame.
+ * Both icons are always rendered and CSS hides one (see `styles/theme.css`) on
+ * the same two signals the palette itself resolves on, so the glyph cannot
+ * disagree with the colours on the first frame.
  */
 export function ThemeToggle() {
   const t = useTranslations('nav')
-  // Derive the theme the same way the init script did, so `aria-pressed`
-  // agrees with the painted palette from the first client render rather than a
-  // pass later. The server cannot know it and renders the default.
+  // Resolve the painted theme the way the stylesheet does, so `aria-pressed`
+  // agrees with it from the first client render rather than a pass later. This
+  // is the one thing CSS cannot hand over: it picks a palette without naming
+  // the choice. The server cannot know it and renders the default.
   const [theme, setTheme] = useState<Theme>(() => (typeof document === 'undefined' ? 'dark' : resolveTheme()))
 
-  // Keeps the attribute the palette is keyed on in step with the state. Only
-  // ever a no-op except in development, where Strict Mode's remount resets
-  // `<html>` to the attributes React manages from JSX and so drops the one the
-  // init script stamped.
+  // Keeps `<html>` in step with the state, and with what the attribute means:
+  // present only when the visitor has chosen. While they have not, the document
+  // stays unstamped and the stylesheet follows the system on its own.
+  //
+  // Mostly a no-op — `applyTheme` already stamps on a click. It earns its keep
+  // in development, where Strict Mode's remount resets `<html>` to the
+  // attributes React manages from JSX and so drops the one the init script
+  // stamped.
   useLayoutEffect(() => {
-    document.documentElement.dataset.theme = theme
+    if (hasExplicitChoice()) {
+      document.documentElement.dataset.theme = theme
+    } else {
+      delete document.documentElement.dataset.theme
+    }
   }, [theme])
 
   useEffect(() => {
@@ -70,7 +59,8 @@ export function ThemeToggle() {
       return undefined
     }
 
-    // No choice made yet, so keep following the system if it changes mid-visit.
+    // No choice made yet. The palette and the icon already follow the system on
+    // their own; this keeps `aria-pressed` with them when it changes mid-visit.
     const media = globalThis.matchMedia('(prefers-color-scheme: light)')
     const follow = (event: MediaQueryListEvent) => setTheme(event.matches ? 'light' : 'dark')
 
@@ -80,8 +70,6 @@ export function ThemeToggle() {
 
   return (
     <Toggle
-      // The server cannot know the theme, so the first client render is allowed
-      // to correct `aria-pressed` without React calling it a mismatch.
       suppressHydrationWarning
       aria-label={t('lightMode')}
       pressed={theme === 'light'}
