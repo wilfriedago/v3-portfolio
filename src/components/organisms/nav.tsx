@@ -1,17 +1,14 @@
 'use client'
 
 import * as stylex from '@stylexjs/stylex'
-import { ArrowUpRightIcon } from 'lucide-react'
-import { useLocale, useTranslations } from 'next-intl'
+import { useTranslations } from 'next-intl'
 
-import { Button } from '~/components/atoms/button'
 import { Monogram } from '~/components/atoms/monogram'
 import { LanguageSwitcher } from '~/components/molecules/language-switcher'
 import { ThemeToggle } from '~/components/molecules/theme-toggle'
 
-import { resumeUrl, site } from '~/config/site'
+import { site } from '~/config/site'
 import { Link, usePathname } from '~/i18n/navigation'
-import { icon } from '~/styles/icon'
 
 import styles from './nav.styles'
 
@@ -25,7 +22,6 @@ const items = [
 
 export function Nav() {
   const t = useTranslations('nav')
-  const locale = useLocale()
   const pathname = usePathname()
 
   /** A section is current when the URL is that page or anything beneath it. */
@@ -53,13 +49,6 @@ export function Nav() {
               </Link>
             </li>
           ))}
-
-          <li>
-            <Button href={resumeUrl(locale)} external variant="outline" size="sm" label={t('resumeAria')}>
-              {t('resume')}
-              <ArrowUpRightIcon aria-hidden="true" {...stylex.props(icon.inline)} />
-            </Button>
-          </li>
 
           <li>
             <LanguageSwitcher />

@@ -22,7 +22,7 @@ export const site = {
   /** No trailing slash — canonical URLs and the sitemap concatenate onto this. */
   origin: 'https://wilfriedago.me',
   /** The portrait in the hero. Square source, cropped to the frame's 4:5. */
-  portrait: '/images/portrait.webp',
+  portrait: '/me.webp',
   role: 'Distributed Systems Engineer',
   /** The languages and frameworks actually in daily use; the resume has the rest. */
   stack: ['Java', 'Kotlin', 'TypeScript', 'Python', 'Spring Boot', 'React'],
@@ -36,9 +36,9 @@ export const site = {
  * English CV.
  */
 export const resumeUrls = {
-  de: '/pdfs/RESUME_WILFRIED_AGO_DE.pdf',
-  en: '/pdfs/RESUME_WILFRIED_AGO.pdf',
-  fr: '/pdfs/RESUME_WILFRIED_AGO_FR.pdf'
+  en: '/RESUME_WILFRIED_AGO_SENIOR_SOFTWARE_ENGINEER.pdf',
+  fr: '/CV_WILFRIED_AGO_INGENIEUR_LOGICIEL_SENIOR.pdf',
+  de: '/LEBENSLAUF_WILFRIED_AGO_SENIOR_SOFTWARE_ENGINEER.pdf'
 } as const
 
 export function resumeUrl(locale: string): string {

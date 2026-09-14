@@ -1,4 +1,4 @@
-#import "style.typ": *
+#import "./style.typ": *
 
 #let accent = rgb("#004f90")
 
@@ -9,14 +9,14 @@
     positions: ("Full Stack Software Engineer",),
     custom: (
       (
-        icon: "envelope",
-        text: "hi@wilfriedago.me",
-        link: "mailto:hi@wilfriedago.me",
-      ),
-      (
         icon: "phone",
         text: "+229 01 62 00 09 75",
         link: "tel:+2290162000975",
+      ),
+      (
+        icon: "envelope",
+        text: "hi@wilfriedago.me",
+        link: "mailto:hi@wilfriedago.me",
       ),
       (
         icon: "link",
@@ -209,7 +209,3 @@ Curious and rigorous, I continually expand my expertise in DevOps, distributed s
   "Platforms and tools",
   ("Git", "Docker", "Kubernetes", "Jira", "Figma", "Amazon Web Services (AWS)"),
 )
-
-= Interests
-
-DevSecOps, Resilient Systems Design, AI, Mobile Development, AWS Certifications, Data Engineering, Clean Code, Data Science, Music.

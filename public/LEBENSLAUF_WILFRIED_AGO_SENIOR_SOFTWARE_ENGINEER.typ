@@ -1,4 +1,4 @@
-#import "style.typ": *
+#import "./style.typ": *
 
 #let accent = rgb("#004f90")
 
@@ -7,20 +7,16 @@
     firstname: "Wilfried Kirin",
     lastname: "AGO",
     positions: ("Full-Stack-Softwareentwickler",),
-    // Icons mirror the legacy \faEnvelope[regular] / \faPhone* / \faLink /
-    // \faLinkedinIn / \faGithub, including their \small and \footnotesize sizes.
     custom: (
+      (
+        icon: "phone",
+        text: "+229 01 62 00 09 75",
+        link: "tel:+2290162000975",
+      ),
       (
         icon: "envelope",
         text: "hi@wilfriedago.me",
         link: "mailto:hi@wilfriedago.me",
-      ),
-      (
-        icon: "phone",
-        solid: true,
-        size: 8pt,
-        text: "+229 01 62 00 09 75",
-        link: "tel:+2290162000975",
       ),
       (
         icon: "link",
@@ -213,7 +209,3 @@ Neugierig und gründlich, vertiefe ich mein Wissen kontinuierlich in den Bereich
   "Plattformen und Werkzeuge",
   ("Git", "Docker", "Kubernetes", "Jira", "Figma", "Amazon Web Services (AWS)"),
 )
-
-= Interessen
-
-DevSecOps, Entwurf resilienter Systeme, KI, Mobile-Entwicklung, AWS-Zertifizierungen, Data Engineering, Clean Code, Data Science, Musik.

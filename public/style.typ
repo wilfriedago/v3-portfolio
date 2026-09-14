@@ -121,9 +121,7 @@
 ) = {
   set document(
     author: author.firstname + " " + author.lastname,
-    title: if language == "fr" { "Curriculum Vitae" } else if language == "de" { "Lebenslauf" } else {
-      "Resume"
-    },
+    title: if language == "fr" { "Curriculum Vitae" } else if language == "de" { "Lebenslauf" } else { "Resume" },
     description: description,
     keywords: keywords,
   )
@@ -204,7 +202,7 @@
       font: font-serif,
       fill: accent-color,
       size: 28pt,
-      weight: "semibold",
+      weight: "bold",
       author.firstname + " " + author.lastname,
     )
     #v(calibrated.header-name-gap)
