@@ -10,7 +10,6 @@ import { expect, test } from '@playwright/test'
  * happy — a browser is the only thing that can see it.
  */
 
-/** Matches `--size-content-max` and `--size-content-prose` in the primitives. */
 const PAGE_WIDTH = 1120
 const PROSE_WIDTH = 680
 

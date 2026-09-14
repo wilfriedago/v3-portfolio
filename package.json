@@ -41,7 +41,9 @@
     "resume:build:fr": "typst compile --font-path .fonts --ignore-system-fonts public/resume/RESUME_WILFRIED_AGO_FR.typ public/pdfs/RESUME_WILFRIED_AGO_FR.pdf",
     "resume:build:de": "typst compile --font-path .fonts --ignore-system-fonts public/resume/RESUME_WILFRIED_AGO_DE.typ public/pdfs/RESUME_WILFRIED_AGO_DE.pdf",
     "resume:fonts": "node scripts/prepare-resume-fonts.mjs",
-    "clean": "git clean -xdf out .next .velite certificates .fonts public/pdfs"
+    "clean": "git clean -xdf out .next .velite certificates .fonts public/pdfs",
+    "content:sync": "node scripts/sync-vault.mjs",
+    "content:watch": "node scripts/sync-vault.mjs --watch"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
@@ -86,10 +88,12 @@
     "rehype-pretty-code": "^0.14.5",
     "rehype-slug": "^6.0.0",
     "remark-gfm": "^4.0.1",
+    "schema-dts": "^2.0.0",
     "shiki": "^4.4.3",
     "typescript": "^7",
     "vitest": "^5.0.0",
-    "wawoff2": "^2.0.1"
+    "wawoff2": "^2.0.1",
+    "yaml": "^2.9.1"
   },
   "browserslist": [
     "baseline widely available"

@@ -3,6 +3,7 @@
   "cSpell.words": [
     "Benco",
     "eloqnt",
+    "extralight",
     "firstname",
     "fontawesome",
     "lastname",
@@ -22,5 +23,9 @@
   },
   "editor.defaultFormatter": "oxc.oxc-vscode",
   "editor.formatOnSave": true,
-  "js/ts.preferences.autoImportFileExcludePatterns": ["lucide-react"]
+  "js/ts.preferences.autoImportFileExcludePatterns": ["lucide-react"],
+  "stylex.includedLanguages": {
+    "plaintext": "typescriptreact"
+  },
+  "stylex.useRemForFontSize": true
 }

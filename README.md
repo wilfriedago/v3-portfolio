@@ -20,16 +20,18 @@ gitignored and never edited by hand.
 
 ## Commands
 
-| Command          | What it does                                 |
-| ---------------- | -------------------------------------------- |
-| `pnpm dev`       | Dev server, with Velite watching `contents/` |
-| `pnpm build`     | Production build                             |
-| `pnpm start`     | Serve the production build                   |
-| `pnpm test`      | Vitest                                       |
-| `pnpm lint`      | Oxlint                                       |
-| `pnpm format`    | Oxfmt (`format:check` to verify only)        |
-| `pnpm typecheck` | `tsc --noEmit`                               |
-| `pnpm check`     | format check + lint + typecheck              |
+| Command              | What it does                                   |
+| -------------------- | ---------------------------------------------- |
+| `pnpm dev`           | Dev server, with Velite watching `contents/`   |
+| `pnpm build`         | Production build                               |
+| `pnpm start`         | Serve the production build                     |
+| `pnpm test`          | Vitest                                         |
+| `pnpm lint`          | Oxlint                                         |
+| `pnpm format`        | Oxfmt (`format:check` to verify only)          |
+| `pnpm typecheck`     | `tsc --noEmit`                                 |
+| `pnpm check`         | format check + lint + typecheck                |
+| `pnpm content:sync`  | Import published notes from the Obsidian vault |
+| `pnpm content:watch` | The same, re-running as the vault changes      |
 
 ## Content
 
@@ -57,15 +59,60 @@ surfaced automatically in the nav's Projects dropdown.
 Essays can use the diagram components in `src/components/mdx-diagrams.tsx`
 without importing them — they are provided to MDX automatically.
 
+### Writing in Obsidian
+
+`contents/` can be written by hand, or imported from an Obsidian vault by
+`scripts/sync-vault.mjs`. A note opts in with frontmatter:
+
+```yaml
+publish: true
+collection: notes # notes | work | projects
+locale: en # en | fr | de, defaults to en
+```
+
+Nothing is ever swept in by folder — a vault holds private material, and the
+failure mode of a folder rule is publishing something by accident. Run
+`pnpm content:sync`, or `pnpm content:watch` beside `pnpm dev` to have
+Velite rebuild as you type. The vault path defaults to the iCloud Obsidian
+directory; `OBSIDIAN_VAULT` overrides it.
+
+The importer resolves Obsidian syntax as it writes, so the `.mdx` that lands in
+`contents/` is plain and reviewable in a diff:
+
+| In the vault                              | In `contents/`                                     |
+| ----------------------------------------- | -------------------------------------------------- |
+| `[[Note]]` pointing at a published note   | a link to its permalink                            |
+| `[[Note]]` pointing at an unpublished one | its label as plain text                            |
+| `![[image.png]]`                          | copied to `public/images/vault/<slug>/` and linked |
+| `![[Note]]`                               | a link — MDX cannot transclude                     |
+| `> [!note] Title`                         | a blockquote with a bolded lead                    |
+| `==highlight==`                           | `<mark>`                                           |
+| `%%comment%%`, `^block-id`                | removed                                            |
+| `Array<string>`, `{braces}` in prose      | escaped, so MDX does not read them as markup       |
+
+A link to an _unpublished_ note degrades to text rather than a dead URL, because
+the alternative discloses the title of a private note. Resolution happens here
+rather than in the MDX pipeline because only this script holds the vault index —
+which is what knows whether a link target is published at all.
+
+Required frontmatter is checked before writing, so an error names the vault file
+rather than the generated one. `contents/.vault-sync.json` records what was
+written: unpublishing a note deletes its output on the next run, and files absent
+from the manifest are hand-authored and never touched.
+
+Templates for each collection live in the vault at `90 System/Templates/`.
+
 ## Components
 
 Atomic design, without `templates` or `pages` — Next layouts and routes already
 fill those roles:
 
 - **`atoms/`** — UI primitives: `Button`, `Badge`, `Icon`, `Text`, `Container`,
-  `Prose`, `Monogram`, `PhotoFrame`, `EmptyState`, `ReadingProgress`.
+  `Prose`, `Monogram`, `PhotoFrame`, `EmptyState`, `ReadingProgress`, and the
+  form controls `Input`, `Textarea`, `Checkbox`.
 - **`molecules/`** — small compositions: `TagList`, `FilterBar`, `BackLink`,
-  `AdjacentNav`, `Stat`, `StatusCard`, `WritingItem`, `LanguageSwitcher`.
+  `AdjacentNav`, `Stat`, `StatusCard`, `WritingItem`, `LanguageSwitcher`,
+  `Field`.
 - **`organisms/`** — page sections: `Nav`, `Footer`, `Hero`, `Section`,
   `PageHeader`, `ArticleHeader`, the cards, `Cursor`, `Mdx`.
 
@@ -77,6 +124,34 @@ organism would invert the layering.
 `ghost`, sizes `sm` / `md` / `lg`, rendering a `button`, a locale-aware `Link`
 or a plain anchor depending on props. Its prop surface is deliberately narrow
 rather than a DOM passthrough — widen it when something concrete needs it.
+
+## Forms
+
+Base UI, and no form library. `Form` turns off native validation, runs every
+field's constraints on submit, moves focus to the first field that failed, and
+hands the values over as an object — which is the whole of what the one form on
+this site needs.
+
+The controls are atoms; `Field` is the molecule that binds one of them to its
+label, its help text and its error. The wiring that usually gets written by hand
+— `htmlFor`, `aria-describedby`, ids threaded between four elements — comes from
+the composition instead:
+
+```tsx
+<Form onFormSubmit={(values) => …}>
+  <Field name="email" label={t('email')} errors={{ typeMismatch: t('errors.email') }}>
+    <Input type="email" autoComplete="email" required />
+  </Field>
+</Form>
+```
+
+Pass `Field` a message per constraint. Without one it falls back to the
+browser's own text, which is in the _browser's_ language rather than the page's
+— a mismatch worth avoiding on a site that ships in three.
+
+`Input` and `Textarea` share their box through `src/styles/control.ts`, and
+every colour, radius and measure comes from the `input`, `field` and `checkbox`
+component tokens.
 
 ## Design tokens
 
