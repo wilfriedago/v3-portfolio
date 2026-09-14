@@ -6,6 +6,7 @@ import { ArrowUpRightIcon } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 
 import { Container } from '~/components/atoms/container'
+import { JsonLd } from '~/components/atoms/json-ld'
 import { PageTransition } from '~/components/atoms/page-transition'
 import { Prose } from '~/components/atoms/prose'
 import { ReadingProgress } from '~/components/atoms/reading-progress'
@@ -19,9 +20,11 @@ import { Mdx } from '~/components/organisms/mdx'
 
 import { site } from '~/config/site'
 import { type Locale } from '~/i18n/routing'
-import { getAdjacent, getProject, getProjectEntries, localesFor, slugParams } from '~/lib/content'
+import { getAdjacent, getWork, getWorkEntries, localesFor, slugParams, yearOf } from '~/lib/content'
+import { createWorkGraph } from '~/lib/schema'
 import { localizedAlternates, localizedUrl } from '~/lib/seo'
 import { titleTransitionName } from '~/lib/view-transitions'
+import { kindMessageKey } from '~/lib/work'
 import { icon } from '~/styles/icon'
 import { color, font, fontSize, motion, space } from '~/styles/tokens.stylex'
 
@@ -48,7 +51,7 @@ const styles = stylex.create({
 })
 
 export function generateStaticParams({ params }: { params: { locale: Locale } }) {
-  return slugParams('projects', params.locale)
+  return slugParams('works', params.locale)
 }
 
 export async function generateMetadata({
@@ -57,19 +60,20 @@ export async function generateMetadata({
   params: Promise<{ locale: Locale; slug: string }>
 }): Promise<Metadata> {
   const { locale, slug } = await params
-  const entry = getProject(locale, slug)
+  const entry = getWork(locale, slug)
   if (!entry) {
     return {}
   }
 
-  const translated = localesFor('projects', slug)
+  const translated = localesFor('works', slug)
   return {
     alternates: localizedAlternates(locale, entry.permalink, translated),
     description: entry.description,
     openGraph: {
       authors: [site.name],
       description: entry.description,
-      tags: entry.tags,
+      publishedTime: entry.date,
+      tags: entry.tech,
       title: entry.title,
       type: 'article',
       url: localizedUrl(locale, entry.permalink)
@@ -79,64 +83,74 @@ export async function generateMetadata({
   }
 }
 
-export default async function ProjectDetailPage({ params }: { params: Promise<{ locale: Locale; slug: string }> }) {
+export default async function WorkDetailPage({ params }: { params: Promise<{ locale: Locale; slug: string }> }) {
   const { locale, slug } = await params
-  const entry = getProject(locale, slug)
+  const entry = getWork(locale, slug)
   if (!entry) {
     notFound()
   }
 
-  const t = await getTranslations({ locale, namespace: 'projects' })
-  const { prev, next } = getAdjacent(getProjectEntries(locale), entry.slug)
+  const t = await getTranslations({ locale, namespace: 'work' })
+  const { prev, next } = getAdjacent(getWorkEntries(locale), entry.slug)
+  const isCaseStudy = entry.kind === 'case-study'
   const isContribution = entry.kind === 'contribution'
+  /*
+   * A case study's eyebrow already names the employer and the role; anything
+   * else falls back to what kind of thing it is.
+   */
+  const eyebrow = entry.eyebrow ?? t(`kind.${kindMessageKey(entry.kind)}`)
+  const sourceHref = isContribution ? (entry.prUrl ?? entry.link) : (entry.repo ?? entry.link)
 
   return (
     <PageTransition>
       <article {...stylex.props(styles.page)}>
+        <JsonLd graph={createWorkGraph(locale, entry, { name: t('title'), path: '/works' })} />
         <ReadingProgress />
         {/* Narrow: header and prose share one reading column. */}
         <Container narrow>
-          <BackLink href="/projects">{t('backToAll')}</BackLink>
+          <BackLink href="/works">{t('backToAll')}</BackLink>
 
           <ArticleHeader
-            transitionName={titleTransitionName('projects', entry.slug)}
-            eyebrow={t(`kind.${entry.kind}`)}
+            transitionName={titleTransitionName('works', entry.slug)}
+            eyebrow={eyebrow}
             title={entry.title}
             description={entry.description}
             diagram={entry.diagram && <WorkDiagram {...entry.diagram} />}
             meta={
               <>
-                <TagList tags={entry.tags} prefix="#" hrefFor={(tag) => `/projects?tag=${encodeURIComponent(tag)}`} />
-                <div {...stylex.props(styles.sideMeta)}>
-                  <span>{entry.year}</span>
-                  {entry.status && <span>{t(`status.${entry.status}`)}</span>}
-                  {entry.upstream && <span>{entry.upstream}</span>}
+                <TagList tags={entry.tech} hrefFor={(tech) => `/works?tech=${encodeURIComponent(tech)}`} />
+                {/*
+                 * A case study is a piece of writing and carries no links of its
+                 * own; everything else points at the code it describes.
+                 */}
+                {!isCaseStudy && (
+                  <div {...stylex.props(styles.sideMeta)}>
+                    <span>{yearOf(entry)}</span>
+                    {entry.status && <span>{t(`status.${entry.status}`)}</span>}
+                    {entry.upstream && <span>{entry.upstream}</span>}
 
-                  {isContribution && entry.prUrl ? (
-                    <a href={entry.prUrl} target="_blank" rel="noreferrer" {...stylex.props(styles.link)}>
-                      {t('viewPr')}
-                      {entry.prNumber ? ` #${entry.prNumber}` : ''}{' '}
-                      <ArrowUpRightIcon aria-hidden="true" {...stylex.props(icon.inline)} />
-                    </a>
-                  ) : (
-                    <a href={entry.repo ?? entry.link} target="_blank" rel="noreferrer" {...stylex.props(styles.link)}>
-                      {t('viewRepo')} <ArrowUpRightIcon aria-hidden="true" {...stylex.props(icon.inline)} />
-                    </a>
-                  )}
+                    {sourceHref && (
+                      <a href={sourceHref} target="_blank" rel="noreferrer" {...stylex.props(styles.link)}>
+                        {isContribution ? t('viewPr') : t('viewRepo')}
+                        {isContribution && entry.prNumber ? ` #${entry.prNumber}` : ''}{' '}
+                        <ArrowUpRightIcon aria-hidden="true" {...stylex.props(icon.inline)} />
+                      </a>
+                    )}
 
-                  {entry.liveUrl && (
-                    <a href={entry.liveUrl} target="_blank" rel="noreferrer" {...stylex.props(styles.link)}>
-                      {entry.liveLabel ?? t('liveDemo')}{' '}
-                      <ArrowUpRightIcon aria-hidden="true" {...stylex.props(icon.inline)} />
-                    </a>
-                  )}
+                    {entry.liveUrl && (
+                      <a href={entry.liveUrl} target="_blank" rel="noreferrer" {...stylex.props(styles.link)}>
+                        {entry.liveLabel ?? t('liveDemo')}{' '}
+                        <ArrowUpRightIcon aria-hidden="true" {...stylex.props(icon.inline)} />
+                      </a>
+                    )}
 
-                  {entry.pypiUrl && (
-                    <a href={entry.pypiUrl} target="_blank" rel="noreferrer" {...stylex.props(styles.link)}>
-                      PyPI package <ArrowUpRightIcon aria-hidden="true" {...stylex.props(icon.inline)} />
-                    </a>
-                  )}
-                </div>
+                    {entry.pypiUrl && (
+                      <a href={entry.pypiUrl} target="_blank" rel="noreferrer" {...stylex.props(styles.link)}>
+                        PyPI package <ArrowUpRightIcon aria-hidden="true" {...stylex.props(icon.inline)} />
+                      </a>
+                    )}
+                  </div>
+                )}
               </>
             }
             stat={entry.stat && <Stat number={entry.stat.number} label={entry.stat.label} />}

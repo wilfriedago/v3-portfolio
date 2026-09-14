@@ -32,9 +32,26 @@ const nextConfig = {
   },
 
   async redirects() {
+    /*
+     * `/work` and `/projects` became one `/works` collection. Both old indexes
+     * and every old entry URL keep working, in every language: redirects run
+     * before the i18n proxy, so the locale prefix has to be matched here rather
+     * than left to next-intl.
+     */
+    const moved = [
+      ['/work', '/works'],
+      ['/work/:slug', '/works/:slug'],
+      ['/projects', '/works'],
+      ['/projects/:slug', '/works/:slug']
+    ]
+
     return [
       // The legacy path points at the current feed route.
-      { destination: '/feed.xml', permanent: true, source: '/rss.xml' }
+      { destination: '/feed.xml', permanent: true, source: '/rss.xml' },
+      ...moved.flatMap(([source, destination]) => [
+        { destination, permanent: true, source },
+        { destination: `/:locale${destination}`, permanent: true, source: `/:locale(fr|de)${source}` }
+      ])
     ]
   },
   rewrites() {
