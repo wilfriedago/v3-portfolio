@@ -1,4 +1,4 @@
-#import "./style.typ": *
+#import "@local/simple-resume:0.1.0": *
 
 #let accent = rgb("#004f90")
 

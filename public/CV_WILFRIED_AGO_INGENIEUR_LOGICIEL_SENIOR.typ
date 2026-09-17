@@ -1,6 +1,4 @@
-#import "./style.typ": *
-
-#let accent = rgb("#004f90")
+#import "@local/simple-resume:0.1.0": *
 
 #show: original-resume.with(
   author: (
@@ -20,7 +18,6 @@
       ),
       (
         icon: "link",
-        solid: true,
         text: "wilfriedago.me",
         link: "https://wilfriedago.me/about",
       ),
@@ -61,9 +58,7 @@
   description: "Curriculum Vitae de Wilfried Kirin AGO",
   date: "Août 2026",
   language: "fr",
-  accent-color: accent,
-  paper-size: "us-letter",
-  font: font-sans,
+  paper-size: "us-letter"
 )
 
 = Profil
@@ -72,17 +67,14 @@ Ingénieur Logiciel Full Stack spécialisé dans la conception et l'évolution d
 
 Mon travail se situe à l'interface entre exigences fonctionnelles et implémentation technique : analyse métier, modélisation des domaines complexes, conception de modules scalables et intégration de systèmes hétérogènes. J'accorde une importance particulière à la qualité du code, à la traçabilité des données et à la résilience des architectures.
 
-Curieux et rigoureux, je développe continuellement mes compétences en DevOps, systèmes distribués et ingénierie logicielle avancée, avec l'objectif de concevoir des solutions durables, maintenables et orientées impact.
-
-= Expériences professionnelles
+= Expériences
 
 #resume-entry(
   title: "BFT Group",
   title-link: "https://www.bftgroup.co",
   location: "Cotonou, Bénin",
   date: "Août 2024 - Aujourd’hui",
-  description: "Développeur Backend",
-  accent-color: accent,
+  description: "Développeur Backend"
 )
 
 #compact-item[
@@ -98,8 +90,7 @@ Curieux et rigoureux, je développe continuellement mes compétences en DevOps, 
   title-link: "https://www.agencebenco.com",
   location: "Cotonou, Bénin",
   date: "Nov. 2023 - Juil. 2024",
-  description: "Développeur Web Full Stack",
-  accent-color: accent,
+  description: "Développeur Web Full Stack"
 )
 
 #compact-item[
@@ -112,8 +103,7 @@ Curieux et rigoureux, je développe continuellement mes compétences en DevOps, 
   title-link: "https://tec-sarl.com",
   location: "Cotonou, Bénin",
   date: "Déc. 2022 - Mars 2023",
-  description: "Développeur Web Full Stack (Stagiaire)",
-  accent-color: accent,
+  description: "Développeur Web Full Stack (Stagiaire)"
 )
 
 #compact-item[
@@ -121,15 +111,14 @@ Curieux et rigoureux, je développe continuellement mes compétences en DevOps, 
   - Développement d'une application de gestion pour les centres de collecte et de don de sang, permettant le suivi des stocks sanguins, des donneurs et des bénéficiaires.
 ]
 
-= Formation
+= Formations
 
 #resume-entry(
   title: "ESGIS Bénin",
   title-link: "https://www.esgis.bj",
   location: "Cotonou, Bénin",
-  date: "Sept. 2024 - Aujourd’hui",
-  description: [Master en Informatique – *Génie Logiciel*],
-  accent-color: accent,
+  date: "Sept. 2024 - Juil. 2026",
+  description: [Master en Informatique – *Génie Logiciel*]
 )
 
 #compact-item[
@@ -143,8 +132,7 @@ Curieux et rigoureux, je développe continuellement mes compétences en DevOps, 
   title-link: "https://www.esgis.bj",
   location: "Cotonou, Bénin",
   date: "Sept. 2019 - Juil. 2023",
-  description: [Licence en Informatique – *Génie Logiciel*],
-  accent-color: accent,
+  description: [Licence en Informatique – *Génie Logiciel*]
 )
 
 #compact-item[
@@ -159,8 +147,7 @@ Curieux et rigoureux, je développe continuellement mes compétences en DevOps, 
   title: "KCNA: Kubernetes and Cloud Native Associate",
   title-link: "https://www.credly.com/badges/e99396c3-43b5-4321-a1f7-696b73392eef",
   location: link("https://www.linuxfoundation.org")[The Linux Foundation],
-  date: "Sept. 2025",
-  accent-color: accent,
+  date: "Sept. 2025"
 )
 
 #compact-item[
@@ -172,8 +159,7 @@ Curieux et rigoureux, je développe continuellement mes compétences en DevOps, 
   title: "Atlassian Agile Project Management Professional",
   title-link: "https://www.linkedin.com/learning/certificates/3641196a6d114fc22ee9ee4694f40736c055b190dc9902d28be4a59da62a29de",
   location: link("https://atlassian.com")[Atlassian],
-  date: "Oct. 2024",
-  accent-color: accent,
+  date: "Oct. 2024"
 )
 
 #compact-item[
@@ -185,8 +171,7 @@ Curieux et rigoureux, je développe continuellement mes compétences en DevOps, 
   title: "Java Back-End Software Engineer",
   title-link: "https://drive.google.com/file/d/1p2F7vVcioV4jVB-sIhdQ14Cp2n9rPnu-/view",
   location: link("https://sourcemind.com")[Sourcemind],
-  date: "Nov. 2023",
-  accent-color: accent,
+  date: "Nov. 2023"
 )
 
 #compact-item[
@@ -194,7 +179,7 @@ Curieux et rigoureux, je développe continuellement mes compétences en DevOps, 
   - Formation organisée par #link("https://sourcemind.com/benin")[Sourcemind] en partenariat avec #link("https://webbfontaine.com")[Webb Fontaine], combinant expertise technique et compétences professionnelles du secteur IT.
 ]
 
-= Compétences techniques
+= Compétences
 
 #resume-skill-item(
   "Langages de programmation",
